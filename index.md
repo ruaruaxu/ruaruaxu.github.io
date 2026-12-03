@@ -937,11 +937,13 @@ layout: homepage
 
 I use geospatial data and artificial intelligence to study **environmental hazards, public health, and socioeconomic conditions across places and populations**. My current work focuses on *adapting, interpreting, and evaluating* **geospatial foundation models** and **vision-language models** for these domains, with particular attention to their reliability and alignment with human and societal needs. Broadly, my research connects *geospatial AI* and *trustworthy AI* with *urban, environmental, and socioeconomic research*, with the goal of advancing scientific understanding and informing planning and policy in support of human well-being.
 
+My recent work spans three interconnected areas:
+
 - **Environmental Hazards & Health:** human exposure to and health impacts of heat ([Commun. Earth Environ., 2026](https://doi.org/10.1038/s43247-026-03952-8)), air pollution, wildfire, flooding, and compound hazards ([SCS, 2025](https://doi.org/10.1016/j.scs.2025.106411)).
 
 - **Urban & Socioeconomic Conditions:** spatial disparities in urban perception ([Cities, 2025](https://doi.org/10.1016/j.cities.2025.106278)), poverty and wealth, urban renewal, and access to healthcare and public services.
 
-- **Trustworthy Foundation Models for Spatial Research:** LLM alignment for spatial and aesthetical understanding ([ACL, 2025](https://aclanthology.org/2025.acl-long.567/)), geospatial applications and interpretability.
+- **Trustworthy Foundation Models for Spatial Research:** LLM alignment for spatial and aesthetic understanding ([ACL, 2025](https://aclanthology.org/2025.acl-long.567/)), geospatial foundation model applications and interpretability (SAEarth, [GitHub](https://github.com/ruaruaxu/saearth)).
 
 Previously, I received my M.Arch. from [Tsinghua University](https://www.tsinghua.edu.cn/en/) in 2025 and my B.Eng. from [Tongji University](https://caup.tongji.edu.cn/caupen/main.htm) with the highest distinction, along with a minor in Finance from [Fudan University](https://www.fudan.edu.cn/en/) in 2023. I also worked as a researcher intern at Tsinghua [FIB-Lab](https://fi.ee.tsinghua.edu.cn/) ([Department of Electronic Engineering](https://www.ee.tsinghua.edu.cn/en/)), planning and architectural intern at [THUDPI](http://www.thupdi.com/) and [THAD](https://www.thad.com.cn/), contributing to two built projects, and equity research intern at [Kaiyuan Securities Research Institute](https://www.kysec.cn/index.php?m=content&c=index&a=lists&catid=107).
 
