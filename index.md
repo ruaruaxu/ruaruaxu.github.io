@@ -945,7 +945,7 @@ I develop **trustworthy AI** for research on **environmental hazards and public 
 
 Previously, I earned my M.Arch. from [Tsinghua University](https://www.tsinghua.edu.cn/en/) in 2025, focusing on urban informatics, and my B.Eng. in Architecture with highest distinction from [Tongji University](https://caup.tongji.edu.cn/caupen/main.htm) in 2023, along with a minor in Finance from [Fudan University](https://www.fudan.edu.cn/en/). I also worked as a researcher intern at Tsinghua [FIB-Lab](https://fi.ee.tsinghua.edu.cn/) ([Department of Electronic Engineering](https://www.ee.tsinghua.edu.cn/en/)), planning and architectural intern at [THUDPI](http://www.thupdi.com/) and [THAD](https://www.thad.com.cn/), contributing to two built projects, and equity research intern at [Kaiyuan Securities Research Institute](https://www.kysec.cn/index.php?m=content&c=index&a=lists&catid=107).
 
-I’m so lucky to have worked with and learned from many wonderful people! [**\[🏅 My collaborators & mentors\]**](./people).
+I’m so lucky to have worked with and learned from many wonderful people! **[\[🏅 My collaborators & mentors\]](./people)**.
 <br>
 
 
