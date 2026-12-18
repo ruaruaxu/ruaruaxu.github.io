@@ -82,10 +82,10 @@ Full-text PDFs of all publications are available for download **here**.<br>
       </div>
     <div class="links">
       {% if link.pdf %} 
-      <a href="{{ link.pdf }}" class="btn btn-sm z-depth-0" role="button" target="_blank">PDF</a>
+      <a href="{{ link.pdf }}" class="btn btn-sm z-depth-0" role="button" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"></i> PDF</a>
       {% endif %}
       {% if link.page %}
-      <a href="{{ link.page }}" class="btn btn-sm z-depth-0" role="button" target="_blank">Website</a>
+      <a href="{{ link.page }}" class="btn btn-sm z-depth-0" role="button" target="_blank"><i class="fas fa-globe" aria-hidden="true"></i> Website</a>
       {% endif %}
       {% if link.code %} 
       <a href="{{ link.code }}" class="btn btn-sm z-depth-0 pub-link-code" role="button" target="_blank"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
