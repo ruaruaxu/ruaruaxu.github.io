@@ -8,7 +8,6 @@ main:
     pdf: https://arxiv.org/pdf/2612.27330
     code: https://github.com/ruaruaxu/saearth
     page: https://saearth.wenruixu.com
-    page_label: Concept Explorer
     image: ./assets/img/publication/saearth.png
     image_alt: SAEarth workflow showing sparse decomposition of Earth embeddings and interpretation of the resulting features by an LLM agent
 
