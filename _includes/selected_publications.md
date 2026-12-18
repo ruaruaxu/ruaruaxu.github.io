@@ -15,8 +15,8 @@
   </div>
   <div class="col-sm-9" style="position: relative;padding-right: 15px;padding-left: 20px;">
       <div class="title">
-        {% if link.doi %}
-        <a href="{{ link.doi }}"><span class="publication-title">{{ link.title }}</span></a>
+        {% if link.doi or link.arxiv %}
+        <a href="{{ link.doi | default: link.arxiv }}"><span class="publication-title">{{ link.title }}</span></a>
         {% else %}
         <span class="publication-title">{{ link.title }}</span>
         {% endif %}
@@ -25,11 +25,14 @@
       <div class="periodical"><em>{{ link.journal }}</em>
       </div>
     <div class="links">
+      {% if link.arxiv %}
+      <a href="{{ link.arxiv }}" class="btn btn-sm z-depth-0" role="button" target="_blank">arXiv</a>
+      {% endif %}
       {% if link.pdf %} 
       <a href="{{ link.pdf }}" class="btn btn-sm z-depth-0" role="button" target="_blank">PDF</a>
       {% endif %}
       {% if link.page %}
-      <a href="{{ link.page }}" class="btn btn-sm z-depth-0" role="button" target="_blank">Website</a>
+      <a href="{{ link.page }}" class="btn btn-sm z-depth-0" role="button" target="_blank">{{ link.page_label | default: "Website" }}</a>
       {% endif %}
       {% if link.code %} 
       <a href="{{ link.code }}" class="btn btn-sm z-depth-0 pub-link-code" role="button" target="_blank"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
