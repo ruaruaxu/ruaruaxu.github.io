@@ -20,7 +20,7 @@ def save(src,name,side,q):
         im=im.convert('RGB'); im.thumbnail((side,side),Image.LANCZOS); im.save(out,quality=q,method=6)
     return Image.open(out).size
 # ---------------------------------------------------------------- publications
-VEN=r'^(Association of Computational Linguistics \(ACL\) Main|Communications Earth & Environment|Frontiers of Architectural Research|Sustainable Cities and Society|Cities|Academy of Management Proceedings|arXiv Preprint)'
+VEN=r'^(Association for Computational Linguistics \(ACL\) Main|Communications Earth & Environment|Frontiers of Architectural Research|Sustainable Cities and Society|Cities|Academy of Management Proceedings|arXiv Preprint)'
 def venue(j):
     j=re.sub(VEN,r'<i>\1</i>',j).replace('&','&amp;')
     return j.replace('under review at Nature Cities','under review at <i>Nature Cities</i>')
@@ -98,7 +98,8 @@ def people():
         if l.startswith('### '): out.append('<h3>'+l[4:]+'</h3>')
         elif l: out.append('<p>'+mdl(l)+'</p>')
     return ''.join(out)+('</ul>' if ul else '')
-PEOPLE=people()
+# text between the tags only, so that addresses stay as they are
+PEOPLE=re.sub(r'>([^<]+)',lambda m:'>'+re.sub('([\u4e00-\u9fff]+)',r'<span lang="zh-Hans">\1</span>',m[1]),people())
 # ---------------------------------------------------------------- photographs, in order going east from the page
 import unicodedata
 ORDER=[('Hawaii','hawaii','Hawaii',-155.4,19.55),('Point Reyes','point-reyes','Point Reyes',-122.88,38.07),('San Francisco','san-francisco','San Francisco',-122.42,37.77),('Mount Diablo','mount-diablo','Mount Diablo',-121.91,37.88),

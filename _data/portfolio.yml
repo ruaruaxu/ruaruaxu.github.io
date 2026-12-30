@@ -437,7 +437,7 @@
     - title: Campus Courtyards
       description: |
         Xicheng, Beijing, China.
-        Completed renovation (2024). Honglian Primary School renovation based on the spatial type of campus courtyards. Site research in December 2022 and design proposal in November 2023.
+        Honglian Primary School renovation based on the spatial type of campus courtyards. Site research in December 2022 and design proposal in November 2023.
       aspect: 1920 / 1080
       image: /assets/img/portfolio/honglian-primary-school/cover.webp
       image_large: /assets/img/portfolio/honglian-primary-school/page-1.webp
@@ -635,17 +635,17 @@
   subtitle: California
   country: United States
   kind: Photography
-  photo_title: Golden Bridge
+  photo_title: Golden Gate Bridge
   image: /assets/img/portfolio/500px-1125123232.webp
   image_large: /assets/img/portfolio/500px-1125123232.webp
-  alt: Golden Bridge by Wenrui Xu on 500px.com
+  alt: Golden Gate Bridge by Wenrui Xu on 500px.com
   description: San Francisco, California, USA.
   count: 9
   aspect: 4672 / 7008
   source_url: https://500px.com/p/ruaruaxu/galleries/2025-san-francisco
   source_label: View on 500px
   photos:
-    - title: Golden Bridge
+    - title: Golden Gate Bridge
       description: San Francisco, CA, USA.
       aspect: 4672 / 7008
       image: /assets/img/portfolio/500px-1125123232.webp
@@ -1299,7 +1299,7 @@
   image: /assets/img/portfolio/shangsheng-xinsuo/cover.webp
   image_large: /assets/img/portfolio/shangsheng-xinsuo/page-2.webp
   alt: Entrance plaza plan from the Shangsheng Xinsuo case study
-  description: Changning, Shanghai, China.
+  description: "Changning, Shanghai, China.\nShangsheng Xinsuo entrance plaza case study. Drawings and analysis by Wenrui Xu."
   count: 6
   aspect: 1600 / 1800
   photos:
@@ -1872,6 +1872,6 @@
       aspect: "767 / 511"
       image: "/assets/img/portfolio/lhatse-dream-classroom/completed-classroom.webp"
     - title: "Before Renovation — Existing Space and School Requirements"
-      description: "Lhatse, Shigatse, Tibet, China.\nPage 4 of the original proposal records the existing classroom and the school’s requirements. The approximately 67 m² room was to accommodate independent study, lessons, reading, and discussion."
+      description: "Lhatse, Shigatse, Tibet, China.\nThe existing classroom and the school’s requirements. The approximately 67 m² room was to accommodate independent study, lessons, reading, and discussion."
       aspect: "1600 / 900"
       image: "/assets/img/portfolio/lhatse-dream-classroom/before-renovation.webp"

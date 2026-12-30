@@ -29,7 +29,7 @@ const reach=(v,b)=>{if(v.c<.004)return 180;const f0=v.c*v.lat*D,k=-Math.tan(f0)*
 /* a region between two meridians on every parallel, as one smooth outline; half(b) gives its half width around the longitude m */
 function belt(P,v,m,half){const p=new Path2D,top=v.c>.7?mix(1,1/v.c,ramp(.75,.97,v.c)):1,at=(l,b)=>P(v.lon+clamp(l,-179.999,179.999),Math.abs(b)==90?b*top:b);
  for(const d of m===null?[0]:[-360,0,360]){let L=[],R=[];const flush=()=>{if(L.length>1){const row=(b,a,e)=>{const n=Math.max(2,Math.ceil(Math.abs(e-a)/4)),o=[];for(let i=0;i<=n;i++)o.push(at(mix(a,e,i/n),b));return o},first=L[0],last=L[L.length-1],q=[...L.map(x=>at(x[1],x[0])),...row(last[0],last[1],R[R.length-1][1]),...R.map(x=>at(x[1],x[0])).reverse(),...row(first[0],R[0][1],first[1])];q.forEach((x,i)=>i?p.lineTo(x[0],x[1]):p.moveTo(x[0],x[1]));p.closePath()}L=[];R=[]};
-  for(let b=-90,st=v.c>.8?.25:1;b<=90;b+=st){const w=reach(v,clamp(b,-89.99,89.99)),h=half(b),a=m===null?-w:Math.max(m-h+d,-w),e=m===null?w:Math.min(m+h+d,w);if(w>0&&h>0&&e>a){L.push([b,a]);R.push([b,e])}else flush()}flush()}
+  for(let b=-90,st=.25;b<=90;b+=st){const w=reach(v,clamp(b,-89.99,89.99)),h=half(b),a=m===null?-w:Math.max(m-h+d,-w),e=m===null?w:Math.min(m+h+d,w);if(w>0&&h>0&&e>a){L.push([b,a]);R.push([b,e])}else flush()}flush()}
  return p}
 const seaShape=(P,v)=>{if(v.c>.996){const p=new Path2D;p.arc(v.x,v.y,v.s/D/v.c,0,7);return p}return belt(P,v,null,()=>180)};
 const nightShape=(P,v,o)=>belt(P,v,w180(o.lon+180-v.lon),b=>{const t=Math.tan(clamp(b,-89.99,89.99)*D)*Math.tan(o.lat*D);return t>=1?0:t<=-1?180:Math.acos(t)/D});

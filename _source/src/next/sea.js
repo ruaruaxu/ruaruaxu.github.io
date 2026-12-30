@@ -3,7 +3,7 @@ const marks=$('#marks'),MK=[],mouse={x:-999,y:-999,on:0};
 for(const d of DESIGN)MK.push({k:'design',lon:d.lon,lat:d.lat,t:d.name,h:'#design/'+d.id,off:{xicheng:[12,-9],changning:[12,-9]}[d.id]||[0,0]});
 for(const f of FAV)MK.push({k:'fav',lon:f.lon,lat:f.lat,t:f.t,h:f.h,egg:f.k,lang:f.lang,off:[0,0]});
 for(const b of BEEN)MK.push({k:'been',lon:b.lon,lat:b.lat,t:b.t,h:b.h,off:[0,0]});
-for(const m of MK){const e=m.e=document.createElement('a');e.className='mk '+m.k;if(m.h)e.href=m.h;e.draggable=false;if(m.lang)e.lang=m.lang;e.innerHTML='<i></i><span></span>';e.lastChild.textContent=m.t;marks.append(e);e.addEventListener('focus',()=>{if(sea.on&&e.matches(':focus-visible'))sea.look(m.lon,m.lat)})}
+for(const m of MK){const e=m.e=document.createElement('a');e.className='mk '+m.k;if(m.h)e.href=m.h;e.draggable=false;if(m.lang)e.lang=m.lang;e.innerHTML='<i></i><span></span>';e.lastChild.textContent=m.t;marks.append(e);e.addEventListener('focus',()=>sea.reach(e,m))}
 /* the place under a point of the window, at any stage between the flat map and the globe */
 function under(x,y){if(v.c<.004)return[v.lon+(x-v.x)/v.s,v.lat-(y-v.y)/v.s/v.q];const R=v.s/(D*v.c),X=(x-v.x)/R,Y=(v.y-y)/R/v.q,r=Math.hypot(X,Y);if(r>.88)return null;const c=Math.asin(r),f0=v.c*v.lat*D,f=Math.asin(Math.cos(c)*Math.sin(f0)+(r?Y*Math.sin(c)*Math.cos(f0)/r:0)),l=Math.atan2(X*Math.sin(c),r*Math.cos(f0)*Math.cos(c)-Y*Math.sin(f0)*Math.sin(c));return[v.lon+l/D/v.c,f/D/v.c]}
 /* The page has two sizes. Scrolled out to the globe and back, it shrinks and grows on one and the same way. Once the map itself is moved or
@@ -12,13 +12,13 @@ function under(x,y){if(v.c<.004)return[v.lon+(x-v.x)/v.s,v.lat-(y-v.y)/v.s/v.q];
 const PULLED=120;
 /* where + and - stop: the globe, the whole world laid flat, the ocean at the page's own size, a country and its neighbors, a few cities.
    The wheel and two fingers go anywhere between them */
-const STOPS=[-1,-.42,0,.8,Math.log(5)];
+const STOPS=[-1,-.5,0,.8,Math.log(5)];
 const sea={on:0,gone:0,aim:1,fresh:0,v:[0,0],goal:null,ink:0,
- enter(){if(this.on)return;const p=pullAt(scrollY);this.on=1;this.ink=1;this.goal=null;this.gone=0;root.classList.add('atsea');gliding++;glide.busy=0;go({at:1},900);
+ enter(){if(this.on)return;const p=pullAt(scrollY);this.on=1;this.t0=performance.now();this.ink=1;this.goal=null;this.gone=0;root.classList.add('atsea');gliding++;glide.busy=0;go({at:1},900);
   if(p){this.fresh=1;set({far:p,chip:0,ox:0,oy:0,z:1,slon:0,slat:0});scrollTo(0,E);if(p>.9)this.to(-1,W/2,H/2)}else{this.fresh=0;if(!desk&&!S.oy)go({oy:Math.max(0,(90-this.la0())*s0*Q-cy)},900)}},
  leave(){if(!this.on&&!S.ox&&!S.oy&&!S.far)return;this.on=0;this.ink=0;this.goal=null;this.m=null;root.classList.remove('atsea');this.v=[0,0];if(scrollY>E)scrollTo(0,E);const o={ox:0,oy:0,z:1,at:0,far:0,chip:0};if(S.hang>.98)set({...o,slon:0,slat:0,ink:0});else go(o,1100)},
  la0:()=>mix(TOPLAT,ENDLAT,clamp(scrollY/E,0,1)),
- by(dx,dy){const u=s0*Q*S.z,per=360*s0*S.z;let x=S.ox+dx;if(x>per/2)x-=per;if(x<-per/2)x+=per;const la=this.la0(),hi=(84-la)*u-cy,lo=H-cy-(la+78)*u;set({ox:x,oy:clamp(S.oy+dy,Math.min(lo,0),Math.max(hi,0))})},
+ by(dx,dy){const u=s0*Q*S.z,per=360*s0*S.z;let x=S.ox+dx;if(x>per/2)x-=per;if(x<-per/2)x+=per;const la=this.la0(),hi=(84-la)*u-cy,lo=H-cy-(la+78)*u;/* a world shorter than the window stands in its middle, once the page is out of the way */const mid=(lo+hi)/2,h=lo>hi?S.chip:0;set({ox:x,oy:clamp(S.oy+dy,mix(Math.min(lo,0),mid,h),mix(Math.max(hi,0),mid,h))})},
  /* from now on the center of the window is what is kept */
  sync(){if(S.far>0){set({slon:w180(v.lon-LONC),slat:v.lat-GLAT});this.look(v.lon,v.lat)}},
  center(){const u=s0*S.z;return[LONP-S.ox/u,this.la0()+(cy+S.oy-H*.49)/u/Q]},
@@ -26,15 +26,21 @@ const sea={on:0,gone:0,aim:1,fresh:0,v:[0,0],goal:null,ink:0,
  /* depth: 0 is the page at its own size, above it is closer, below it (to -1) the map curls into the globe */
  depth:()=>S.far>0?-S.far:Math.log(S.z),
  /* move the map under the hand; the same at every depth */
- pan(dx,dy){if(!S.far)return this.by(dx,dy);const lon=v.lon-dx/v.s,lat=clamp(v.lat+dy/v.s/v.q,-80,80);set({slon:w180(lon-LONC),slat:lat-GLAT});this.look(lon,lat)},
+ pan(dx,dy){if(!S.far)return this.by(dx,dy);/* while it is flat the map keeps filling the window, or stands in its middle; the globe turns freely */const w=ramp(.5,.7,S.far),u=v.s*v.q,hi=90-v.y/u,lo=-90+(H-v.y)/u,mid=(lo+hi)/2,lon=v.lon-dx/v.s,lat=clamp(v.lat+dy/u,mix(lo>hi?mid:lo,-80,w),mix(lo>hi?mid:hi,80,w));set({slon:w180(lon-LONC),slat:lat-GLAT});this.look(lon,lat)},
  /* change depth and keep the place under the pointer where it is. While fresh, the way back to the page is exactly the way out */
- dive(d,x=W/2,y=H/2,aim=1){d=clamp(d,-1,Math.log(5));const c0=this.depth(),far0=S.far,paper=aim&&far0>0&&d>=0&&onPaper(x,y)>=0;if(d<0&&!far0&&!S.ox&&!S.oy&&S.z==1&&!S.chip)this.fresh=1;const g_=this.fresh||d<0&&d<c0?null:under(x,y);if(d<0){if(!S.far&&!this.fresh){const[a,b]=this.center();set({slon:w180(a-LONC),slat:clamp(b,desk?-40:5,50)-GLAT})}set({z:1,far:-d})}else set({far:0,z:Math.exp(d)});
+ dive(d,x=W/2,y=H/2,aim=1){d=clamp(d,-1,Math.log(5));const c0=this.depth(),far0=S.far,paper=aim&&far0>0&&d>=0&&onPaper(x,y)>=0;if(d<0&&!far0&&!S.ox&&!S.oy&&S.z==1&&!S.chip)this.fresh=1;const g_=this.fresh||d<0&&d<c0?null:this.goal!==null&&this.held||under(x,y);if(d<0){if(!S.far&&!this.fresh){const[a,b]=this.center();set({slon:w180(a-LONC),slat:clamp(b,desk?-40:5,50)-GLAT})}set({z:1,far:-d})}else set({far:0,z:Math.exp(d)});
   if(!this.fresh&&!paper&&d>c0&&(d>.02||far0>0))this.shrink();
-  if(g_){cam();const q=proj(v)(...g_),most=v.c<.004?1e4:60;if(q[2]>.1)this.pan(clamp(x-q[0],-most,most),clamp(y-q[1],-most,most))}else if(!this.fresh)this.by(0,0);if((this.fresh&&far0>0||paper)&&d>=0&&this.on){this.fresh=0;this.goal=null;this.home=performance.now();setTimeout(()=>{if(this.on)leaveTo()},0)}},
+  if(g_){cam();const q=proj(v)(...g_),most=v.c<.004?1e4:60;if(q[2]>.1)this.pan(clamp(x-q[0],-most,most),clamp(y-q[1],-most,most))}else if(!this.fresh){if(S.far>0){cam();this.pan(0,0)}else this.by(0,0)}if((this.fresh&&far0>0||paper)&&d>=0&&this.on){this.fresh=0;this.goal=null;this.home=performance.now();setTimeout(()=>{if(this.on)leaveTo()},0)}},
  /* on the globe the page is small already, so there nothing is seen to change */
- shrink(){if(S.chip||T.chip&&T.chip.b)return;if(S.far>.6)set({chip:1});else/* after the blue line has left the text */go({chip:1},600,ease,(1-S.at)*560)},
- step(way,y){if(!this.on)visit('#map');this.fresh=0;const c=this.goal===null?this.depth():this.goal,L=STOPS.filter(s=>(s-c)*way>.04);if(L.length)this.to(way>0?L[0]:L[L.length-1],W/2,y,0)},
- to(d,x,y,aim=1){this.aim=aim;this.goal=clamp(d,-1,Math.log(5));this.px=x;this.py=y;if(still){this.dive(this.goal,x,y,aim);this.goal=null}wake()},
+ shrink(){if(T.chip?T.chip.b:S.chip)return;if(S.far>.6)set({chip:1});else/* after the blue line has left the text */go({chip:1},600,ease,(1-S.at)*560)},
+ /* a place reached with the Tab key comes to the middle, and the page makes way as it does for a drag */
+ reach(e,p){if(this.on&&e.matches(':focus-visible')){this.look(p.lon,p.lat);if(!S.far)this.shrink()}},
+ step(way,y){if(!this.on)visit('#map');this.fresh=0;const c=this.goal===null?this.depth():this.goal,L=STOPS.filter(s=>(s-c)*way>.04);if(!L.length)return;const d=way>0?L[0]:L[L.length-1];let x=W/2;
+  /* when no marked place would be in the picture, it ends on the one above or below the middle, or else on where I am now */
+  const g_=way>0&&d>0&&under(x,y);if(g_){const s=s0*Math.exp(d),k=Math.exp(d-this.depth())-1,A=[...ALB,...MK,...Object.values(LAB)],at=p=>[w180(p.lon-g_[0])*s,(g_[1]-p.lat)*s*Q],off=p=>{const q=proj(v)(p.lon,p.lat);return q[2]>0&&q[1]>0&&q[1]<H?Math.abs(q[0]-W/2):W};
+   if(!A.some(p=>{const q=at(p);return Math.abs(q[0])<W*.3&&Math.abs(q[1])<H*.3})){const p=A.reduce((a,b)=>off(b)<off(a)?b:a),q=at(off(p)<W*.1?p:LAB.now);x+=q[0]/k;y+=q[1]/k}}
+  this.shrink();this.to(d,x,y,0)},
+ to(d,x,y,aim=1){/* one turn of the wheel keeps to the place it began on, also past the flat world, which stands where it must */if(this.goal===null||Math.hypot(x-this.px,y-this.py)>4)this.held=under(x,y);this.aim=aim;this.goal=clamp(d,-1,Math.log(5));this.px=x;this.py=y;if(still){this.dive(this.goal,x,y,aim);this.goal=null}wake()},
  /* pins of what I like and what I have designed; a name is written only where there is room */
  place(m){const g_=ramp(.85,1,m.p),on=Math.max(S.at,g_)*(1-S.hang),globe=m.b>.5;marks.style.visibility=on>.02?'visible':'hidden';marks.style.opacity=on;if(on<=.02)return;const B=[],hit=b=>B.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]),fs=parseFloat(root.style.getPropertyValue('--f'));
   for(const id in LAB){const l=LAB[id];if(l.e.style.visibility!='visible')continue;const s=l.e.lastChild,w=l.w_||(l.w_=s.offsetWidth),h=s.offsetHeight;if(l.cut)B.push([l.x-6,l.y-6,l.x+6,l.y+6]);else B.push((l.now||l.side)=='n'?[l.x-w-6,l.y-h-10,l.x+8,l.y+6]:(l.now||l.side)=='w'?[l.x-w-10,l.y-h/2-2,l.x+6,l.y+h/2+6]:[l.x-6,l.y-6,l.x+w+10,l.y+h])}const home=B.length;if(last_&&!globe&&!(last_.card>.5)){const w=(CW/2+GUT)*last_.k;B.push([last_.X-w,last_.Y,last_.X+w,last_.Y+Hp*last_.k])}
@@ -63,6 +69,8 @@ cv.addEventListener('pointermove',e=>{if(!drag)return hover(e);if(drag.late)retu
  if(hand.size==2){const b=[...hand].find(h=>h[0]!=e.pointerId)[1],d=Math.hypot(e.clientX-b[0],e.clientY-b[1]);if(pinch&&drag.m!='line'){if(!sea.on)visit('#map');sea.fresh=0;const c=sea.depth(),k=Math.log(d/pinch);sea.dive(c+k*(c+k<0?.6:1),(e.clientX+b[0])/2,(e.clientY+b[1])/2)}pinch=d;drag.d+=9;return}
  drag.X+=dx;drag.Y+=dy;drag.d+=Math.abs(dx)+Math.abs(dy);if(drag.d<5)return;
  if(drag.k=='touch'&&drag.m=='sea'&&!sea.on&&(scrollY>E||Math.abs(drag.X)<8||Math.abs(drag.X)<Math.abs(drag.Y)*1.5)){sea.v=[0,0];return}
+ /* on a globe not yet turned, a finger moving down leads back to the page, and the rest of the flick that led here does not turn it */
+ if(drag.k=='touch'&&drag.m=='sea'&&sea.fresh&&Math.abs(drag.Y)>Math.abs(drag.X)*1.5&&(drag.Y>0||performance.now()-sea.t0<1000)){sea.v=[0,0];if(drag.Y>60){drag=null;home()}return}
  sea.v=[mix(sea.v[0],dx,.5),mix(sea.v[1],dy,.5)];drag.t=performance.now();push(drag.m,dx,dy,drag.k)});
 function push(m,dx,dy,kind){if(m=='line')photo.by(dx);else{if(!sea.on)visit('#map');sea.goal=null;sea.fresh=0;sea.pan(dx,dy);sea.gone+=Math.hypot(dx,dy);if(sea.gone>PULLED)sea.shrink()}}
 function release(e){hand.delete(e.pointerId);pinch=0;if(!drag||hand.size)return;const d=drag;drag=null;cv.classList.remove('held');cv.blur();if(e.type=='pointercancel')sea.v=[0,0];else if(d.d<5)tap(e);else if(performance.now()-d.t<60&&!still){sea.m=d.m;sea.kind=d.k}else sea.v=[0,0];wake()}

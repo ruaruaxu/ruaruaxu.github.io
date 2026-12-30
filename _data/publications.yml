@@ -13,9 +13,9 @@ main:
     image_alt: SAEarth workflow showing sparse decomposition of Earth embeddings and interpretation of the resulting features by an LLM agent
 
   - title: "Urban Cardiac Emergency Survival Inequities from Seen Infrastructure and Unseen Operations"
-    authors: Lyu, D.†, Li, C.†, Li, J., <strong>Xu, W.</strong>, Guan, X., Wang, Y., Huo, Y., &amp; Li, T.*
+    authors: Dalin Lyu†, Chenguang Li†, Jiaying Li, <strong>Wenrui Xu</strong>, Xiaoyu Guan, Yi Wang, Yong Huo, Tiantian Li*
     journal_short: 2025-
-    journal: Revised manuscript under review at Nature Cities
+    journal: Revised manuscript under review at Nature Cities, 2026.
     image: ./assets/img/publication/lyuUrbanCardiacEmergency2025.png
 
   - title: "Scalable Quantification of Three-Dimensional Material Albedo Reveals Consistent Cooling Mechanisms and Unequal Heat Mitigation Potential"
@@ -28,7 +28,7 @@ main:
   - title: "Defining and Evaluating Visual Language Models' Basic Spatial Abilities: A Perspective from Psychometrics"
     authors: <strong>Wenrui Xu†</strong>, Dalin Lyu†, Weihang Wang†, Jie Feng, Chen Gao, Yong Li*
     journal_short: 2025
-    journal: Association of Computational Linguistics (ACL) Main, 2025.
+    journal: Association for Computational Linguistics (ACL) Main, 2025.
     doi: https://doi.org/10.18653/v1/2025.acl-long.567
     pdf: https://aclanthology.org/2025.acl-long.567.pdf
     bibtex: ./assets/bibtex/xuDefiningEvaluatingVisual2025.txt
@@ -84,7 +84,7 @@ all:
   - title: "Defining and Evaluating Visual Language Models' Basic Spatial Abilities: A Perspective from Psychometrics"
     authors: <strong>Wenrui Xu†</strong>, Dalin Lyu†, Weihang Wang†, Jie Feng, Chen Gao, Yong Li*
     journal_short: 2025
-    journal: Association of Computational Linguistics (ACL) Main, 2025.
+    journal: Association for Computational Linguistics (ACL) Main, 2025.
     doi: https://doi.org/10.18653/v1/2025.acl-long.567
     pdf: https://aclanthology.org/2025.acl-long.567.pdf
     bibtex: ./assets/bibtex/xuDefiningEvaluatingVisual2025.txt
