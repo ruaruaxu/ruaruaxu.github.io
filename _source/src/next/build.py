@@ -75,7 +75,7 @@ def main():
 <p>I also enjoy city walking and photography. Here are some <a class="br" href="#photographs">[<span class="em" aria-hidden="true">📷</span>photographs]</a> I took along the way, also on <a href="https://500px.com/p/ruaruaxu/galleries/personal-best">500px</a>.</p>
 <h2>Misc</h2>
 <ul>{''.join(f'<li>{T(x)}</li>' for x in MISC)}</ul>
-<p class="psst">Psst, you missed a lot. Open this page on a computer and drag the ocean.</p>'''
+<p class="psst"><b><span class="em" aria-hidden="true">💻</span> Psst, you missed a lot!</b><br>Open this page on a computer and drag the ocean.</p>'''
 # A design variant may replace page.css, main.py (its own main()) and add extra.js: python3 src/next/build.py <key>
 KEY_=sys.argv[1] if len(sys.argv)>1 and not sys.argv[1].startswith('-') else ''
 VD=f'variants/{KEY_}/' if KEY_ else ''; css=open(VD+'page.css').read() if VD and os.path.exists(VD+'page.css') else rd('page.css'); extra=open(VD+'extra.js').read() if VD and os.path.exists(VD+'extra.js') else ''

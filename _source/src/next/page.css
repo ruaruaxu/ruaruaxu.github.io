@@ -145,7 +145,7 @@ html,#leaf{scrollbar-width:none}html::-webkit-scrollbar,#leaf::-webkit-scrollbar
 .alb [lang]{font-style:normal}
 .tab{font-weight:bold}
 /* only a phone is told what it is missing */
-.psst{display:none;font-size:.88em}@media(hover:none) and (max-width:760px){.psst{display:block;margin-top:calc(var(--u)*1.25)}}@media print{.psst{display:none!important}}
+.psst{display:none}@media(hover:none) and (max-width:760px){.psst{display:block;margin-top:calc(var(--u)*1.25)}}@media print{.psst{display:none!important}}
 /* the pause at the end of the page, before it shrinks into the globe */
 #more{position:fixed;left:calc(var(--l) + var(--cw)/2);top:calc(var(--end) + var(--u)*1.5);transform:translateX(-50%);z-index:5;visibility:hidden;opacity:0;text-align:center;text-decoration:none;color:#000;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}#more:hover{color:#00e}#more span:last-child{display:inline-block;animation:down 1.8s ease-in-out infinite}@keyframes down{50%{transform:translateY(5px)}}@media(prefers-reduced-motion:reduce){#more span:last-child{animation:none}}@media print{#more{display:none}}
 .morep{margin-left:.5em;font-size:.87em}
