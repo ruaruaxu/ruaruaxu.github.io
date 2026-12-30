@@ -130,6 +130,7 @@ DES=[('浙江万里学院','yuyao','Zhejiang Wanli University','浙江万里学�
 DIRECT={'https://doi.org/10.19819/j.cnki.ISSN0529-1399.2023030007':'https://link.oversea.cnki.net/doi/10.19819/j.cnki.ISSN0529-1399.2023030007'}
 DESIGN=[]
 for pre,i,en,zh,lo,la in DES:
+    # Nanjing: confirmed by the owner, 2026-12-30
     a=next(x for x in PORT if x['title'].startswith(pre)); place=a['place'] if i!='nanjing' else 'Nanjing, China'
     lines=[l for l in a['description'].strip().split('\n') if l.strip()][1:]; ph=[]
     for k,p in enumerate(a['photos']):
