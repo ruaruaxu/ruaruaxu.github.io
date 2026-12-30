@@ -72,12 +72,12 @@ figure{margin:0 0 var(--u)}figure img{width:100%;height:auto}.board figcaption{m
 @media (max-width:1119px){.cap{display:block}.turn{display:block;margin-top:.3em}.turn button{margin:0 1em 0 0}.where{left:20px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .nm{font-size:calc(var(--f)*.86)}.mk span{text-decoration:underline}/* eggs */
-.ring{transition:color .5s,text-shadow .5s}.fav:hover .ring{color:#c98f00;text-shadow:0 0 .35em #ffcf40}
-.ball{position:fixed;left:0;top:0;width:9px;height:9px;border-radius:50%;background:#00e;z-index:9;pointer-events:none}
+.ring{transition:color .5s,text-shadow .5s}.fav:hover .ring{color:#d9a400;text-shadow:0 0 .22em #ffb800,0 0 .6em #ff8a00;-webkit-text-stroke:.03em #d9a400}
+.pop{position:fixed;z-index:9;font-style:normal;line-height:1;pointer-events:none}[data-egg=rua]{overflow-wrap:anywhere;touch-action:pan-y}.ball{position:fixed;left:0;top:0;width:9px;height:9px;border-radius:50%;background:#00e;z-index:9;pointer-events:none}
 .fav[data-egg=blur]{transition:filter .5s}.fav[data-egg=blur]:hover{filter:blur(3px)}
 .half{display:inline-block}.fav:hover .half{animation:apart 2.4s cubic-bezier(.5,0,.3,1)}.fav:hover .half+.half{animation-name:apart2}@keyframes apart{35%,60%{transform:translateX(-.3em) rotate(-5deg)}}@keyframes apart2{35%,60%{transform:translateX(.3em) rotate(5deg)}}
 .ti{position:relative}.ti b,.ti u{font-weight:inherit;text-decoration:none}.ti u,[data-egg=tennis]:hover .ti b{display:none}[data-egg=tennis]:hover .ti u{display:inline}.ti i{position:absolute;left:50%;top:-.12em;font-size:0.52em;font-style:normal;line-height:1;width:1.4em;margin-left:-.7em;text-align:center;visibility:hidden}.ti i::before{content:"🎾"}[data-egg=tennis]:hover .ti i{visibility:visible;animation:rally 1.3s infinite linear}@keyframes rally{0%{transform:translate(0em,0em) rotate(12deg)}12%{transform:translate(-0.81em,-0.4em) rotate(6deg)}25%{transform:translate(-1.63em,-0.55em) rotate(0deg)}38%{transform:translate(-2.4em,-0.4em) rotate(-6deg)}50%{transform:translate(-3.17em,0em) rotate(-12deg)}62%{transform:translate(-2.4em,-0.4em) rotate(-6deg)}75%{transform:translate(-1.63em,-0.55em) rotate(0deg)}88%{transform:translate(-0.81em,-0.4em) rotate(6deg)}100%{transform:translate(0em,0em) rotate(12deg)}}
-.kw{white-space:nowrap}.kw i{font-style:normal;display:inline-block;transition:transform .16s}.kw i.down{transform:translateY(3px)}
+.kw{white-space:nowrap}.kw i{font-style:normal;display:inline-block;transition:transform .16s}.kw i.down{transform:translateY(3px)}[data-egg=piano]:hover .bk{color:#fff;background:linear-gradient(#000,#000) 50% 60%/100% 86% no-repeat}
 [data-egg=spicy]{transition:color .18s}li:has([data-egg=spicy]):hover [data-egg=spicy]{color:#e00000}
 @media print{#sea,#pins,#marks,#piles,#leaf,#one,#tools,.row{display:none!important}h2{break-after:avoid}#world{padding:0!important;height:auto!important}#stick{position:static;width:auto;margin:0}#sheet{transform:none!important;visibility:visible!important;opacity:1!important;outline:0!important;margin:0;padding:0}}
 @media (max-width:1119px){}
