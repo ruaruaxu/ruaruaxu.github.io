@@ -10,6 +10,9 @@ function under(x,y){if(v.c<.004)return[v.lon+(x-v.x)/v.s,v.lat-(y-v.y)/v.s/v.q];
    zoomed by its buttons, the page stays the small sheet on the Pacific, until it is clicked, zoomed into, or left by "Back to the page".
    A short pull at the map, up to PULLED pixels, does not count yet. */
 const PULLED=120;
+/* how much play on the water it takes until half of the color is there. From then on a hint says that the ocean can be dragged, and the wheel
+   belongs to the map instead of the page */
+const HALF=.6;
 /* where + and - stop: the globe, the whole world laid flat, the ocean at the page's own size, a country and its neighbors, a few cities.
    The wheel and two fingers go anywhere between them */
 const STOPS=[-1,-.5,0,.8,Math.log(5)];
@@ -88,7 +91,7 @@ addEventListener('wheel',e=>{const el=e.target;if(el.closest('.row,#one,#leaf'))
  /* the rest of the same turn of the wheel belongs to the page */
  if(sea.home&&now-sea.home<260){sea.home=now;return}
  if(sea.on){if(side){e.preventDefault();sea.fresh=0;push(mode(),-dx,-dy*.3)}else zoom();return}
- if(S.open>.02)return;if(el.closest('#sea,#piles,#marks,#pins')&&(e.ctrlKey||S.ink>.42&&now-rolled>400&&!side)){visit('#map');zoom();return}
+ if(S.open>.02)return;if(el.closest('#sea,#piles,#marks,#pins')&&(e.ctrlKey||S.ink>HALF&&now-rolled>400&&!side)){visit('#map');zoom();return}
  if(now-quiet>160)sea.acc=0;quiet=now;if(side){e.preventDefault();sea.acc=(sea.acc||0)+Math.abs(dx);if(sea.acc>40){visit('#map');sea.by(-dx,0)}}},{passive:false});
 cv.tabIndex=0;cv.addEventListener('keydown',e=>{if(e.metaKey||e.altKey||e.ctrlKey)return;const d={ArrowLeft:[70,0],ArrowRight:[-70,0],ArrowUp:[0,70],ArrowDown:[0,-70]}[e.key],m=mode();if(d&&(m!='sea'||sea.on||d[0])){e.preventDefault();push(m,...d)}else if(m!='line'&&'+=-'.includes(e.key)){e.preventDefault();sea.step(e.key=='-'?-1:1,H*.49)}});
 /* what the pointer is near: the blue line, or the small page */
@@ -100,10 +103,10 @@ function hover(e){const f=near(e.clientX,e.clientY,S.bunt>.5?26:8);cv.style.curs
 cv.addEventListener('pointerleave',()=>photo.bunt(0));
 /* The small page works like a map of the page: click a part of it and you land there. */
 function tap(e){const x=e.clientX,y=e.clientY,p=onPaper(x,y);if(p>=0){const t=clamp(p*Hp+TOP-H*.32,0,E);if(S.hang>.5){photo.at0=null;scrollTo(0,t);visit('')}else if(sea.on){visit('');glide(t,1100)}else glide(t,1700);return}if(near(x,y,12)>=0)visit('#photographs')}
-/* nobody can see that the ocean moves: a few words beside the pointer say so, until it has been dragged once. Not before the page has been
-   read to its end: a first visit belongs to the text */
-{const el=$('#pull');let done=0,read=0,t=0;const off=()=>{clearTimeout(t);t=0;el.classList.remove('yes')};
- addEventListener('pointermove',e=>{if(done||!read)return;if(sea.on){if(!sea.fresh)done=1;return off()}
-  if(e.pointerType!='mouse'||e.buttons||S.open>.02||S.hang>.02||one.on||scrollY>E-H*.15||!e.target.closest||!e.target.closest('#sea,#piles,#marks,#pins'))return off();
+/* nobody can see that the ocean moves: a few words beside the pointer say so, until it has been dragged once. They come
+   when half of the color has come, so only to a hand that is already playing with the water, never to one that rests there while its owner reads */
+{const el=$('#pull');let done=0,t=0;const off=()=>{clearTimeout(t);t=0;el.classList.remove('yes')};
+ addEventListener('pointermove',e=>{if(done)return;if(sea.on){if(!sea.fresh)done=1;return off()}
+  if(e.pointerType!='mouse'||e.buttons||S.open>.02||S.hang>.02||one.on||scrollY>E-H*.15||sea.ink<HALF||!e.target.closest||!e.target.closest('#sea,#piles,#marks,#pins'))return off();
   const w=el.offsetWidth,x=e.clientX+16+w>W-8?e.clientX-w-12:e.clientX+16;el.style.transform=`translate(${x}px,${Math.min(e.clientY+14,H-34)}px)`;if(!t)t=setTimeout(()=>el.classList.add('yes'),300)},{passive:true});
- addEventListener('scroll',()=>{off();if(scrollY>E-H*.12)read=1},{passive:true});document.documentElement.addEventListener('mouseleave',off)}
+ addEventListener('scroll',off,{passive:true});document.documentElement.addEventListener('mouseleave',off)}

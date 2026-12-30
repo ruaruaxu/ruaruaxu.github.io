@@ -85,7 +85,7 @@ function rope(n){const N=LEGS[2].length/2-1,f=string(n);g.lineWidth=lw;
  if(S.hang<1){g.globalAlpha=1-S.hang;g.beginPath();for(let i=0;i<2;i++){const k=clamp(S.route-i,0,1);if(k>0)trace(g,P,LEGS[i],0,Math.max(4,Math.ceil(LEGS[i].length/2*k)*2))}g.stroke();g.globalAlpha=1}
  const k=clamp(S.route-2,0,1);if(!k)return;g.beginPath();let on=0,pv=0;for(let i=0;i<=N*k;i++){const q=f(i);if(q[2]<0||on&&Math.abs(q[3]-pv)>180&&S.hang<.5){on=q[2]>=0;if(on)g.moveTo(q[0],q[1])}else{on?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);on=1}pv=q[3]}g.stroke()}
 /* the ink: color comes into the map as you move over it, and it is all there when the globe is */
-const inkNow=m=>Math.max(S.ink,ramp(.08,.5,m.p),S.hang);
+const inkNow=m=>Math.max(ramp(.2,1,S.ink)/* a hand that only passes leaves no trace */,ramp(.08,.5,m.p),S.hang);
 function frame(n){const m=cam(),o=sun(),ink=inkNow(m),dark=1-S.hang;P=proj(v);seam.set(m);g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.fillStyle='#fff';g.fillRect(0,0,W,H);g.lineJoin='round';g.lineCap='butt';
  const shore=coastPath(P,v,W,H);let land,night;if(ink>.004){g.globalAlpha=ink;g.fillStyle=water.fill(g,v,dpr);g.fill(seaShape(P,v));land=landShape(v,W,H);g.fillStyle=INK.land;g.fill(land,'evenodd');g.globalAlpha=1}
  g.strokeStyle='#000';g.lineWidth=.65;g.stroke(shore);g.strokeStyle=BLUE;rope(n);
