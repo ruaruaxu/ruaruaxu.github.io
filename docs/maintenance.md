@@ -1,5 +1,49 @@
 # 网站维护记录
 
+## 新版网站：设计约定与更新方法（当前）
+
+记录时间：2026-12-30（America/Los_Angeles）。本节取代下方关于旧模板、Portfolio 页面和展示方式的约定，旧记录保留备查。
+
+**核心设计：** 表面是一页朴素的原始 HTML，动它才展开。一条蓝线贯穿全站：它是从北京到 Berkeley 的航线、挂照片的绳子，也是链接的下划线，点开站内链接时向右延伸，挂出第二页。
+
+### 用户定下的规则
+
+- 纯白背景，黑字。全页四级字号：页面标题、分组标题、正文、小字。不用灰字，不用卡片和装饰。
+- 链接样式：带 emoji 的加粗中括号打开本站内容，普通中括号是学术和职业主页，下划线是句子里提到的其他个人主页，其余只有蓝色。
+- 论文题名链接到 DOI，没有 DOI 时链接到 arXiv。链接单独一行，DOI 或 arXiv 放最后。已发表论文配图，working papers 用 [1] 编号、不配图。
+- 首页 News 只放最近 5 条，没有 “All news” 页，完整履历在 CV。
+- 地图只画海岸线，不画国界。海洋是淡斜线，陆地留白，夜晚是淡灰。航线白天蓝、夜里黄。
+- 地图上只标求学路线、照片、设计项目和去过的地点，不标论文研究区域、电影和乐队。
+- 彩蛋要一看就懂，而且来自那个词本身。全站不播放声音。
+- 影评、乐评、游记、blog、绘画等以后放进 “Things I make”。有了内容再加入口，不放空栏目。Misc 只写喜好。
+- 已删除且不恢复：Guestbook、Blog 页、Contact 板块、微信、ORCID、ResearchGate、Notion 链接。
+- 作者顺序、共同贡献和通讯作者标记、论文状态以用户确认为准。不公开设计作品的原始 PDF / PPT。
+
+### 怎么更新
+
+`index.html` 由脚本生成，不要手改。源码在 `_source/`。改完后运行 `_source/build_site.ps1`（Windows）或 `_source/build_site.sh`（Mac），需要 Python 的 pyyaml、pillow、numpy。
+
+| 要改什么 | 改哪里 |
+|---|---|
+| 当前位置、出差行程 | 根目录 `status.json`，不用重新构建。重新构建会用 `_source/src/next/status.json` 覆盖它，所以两处一起改 |
+| 论文、新闻、设计项目 | `_data/publications.yml`、`_includes/news.md`、`_data/portfolio.yml` |
+| 首页文字、People、Working papers | `_source/src/next/text/` |
+| 艺术家、专辑、电影 | `_source/src/next/` 的 `artists.txt`（名字后加 `*` 表示看过现场）、`albums.txt`、`movies.txt` |
+| 新的拍摄地点 | 小图放进 `_source/src/next/photos/`，在 `places.yml` 加相册，在 `content.py` 的 `ORDER`、`PICK` 各加一条 |
+| 只去过、没有照片的地点 | `_source/src/next/build.py` 的 `BEEN` |
+
+照片每个地点只放精选（长边 1024 像素），其余链接到 500px 相册。500px 的图片地址带签名、几天就过期，不能直接引用。
+`content.py` 里有几处用户指定的改写。源数据更新后对不上时，构建会报错停下，按报错处修改。
+
+### 待办
+
+- Redwood：用户传到 500px 后，挑精选加进网站。
+- 专辑、艺术家、电影名单还不完整，用户会继续补充，补齐后删掉 “will be updated soon”。
+- AAG 2027（2 月 8–12 日，纽约）结束后，把那条新闻改成过去式，并删掉邀约的那句。
+- 未测试：真手机、Safari、Firefox、Windows 浏览器、双指缩放。
+- 待用户确认：建筑学报链接能否打开论文页；AOM 论文的配图来自题名为 “Beyond Codification” 的完整稿。
+- `_data/portfolio.yml` 里有 19 个失效的 500px 图片地址，用户已删除这些照片，可以清理。
+
 ## Portfolio 2023–2026 发布准备
 
 记录时间：2026-11-01 16:41 PST（America/Los_Angeles）。
