@@ -37,7 +37,7 @@ def me():
     """The portrait, cropped a little closer. It is set exactly as tall as the paragraph beside it."""
     im=Image.open('build/assets/me.webp').convert('RGB').crop((150,96,868,898)); b=io.BytesIO(); im.save(b,'webp',quality=86,method=6)
     return '<img class="me" src="data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()+'" alt="Wenrui Xu with a camera in Siena">'
-# the calligraphy that signs the page, cut to the ink
+# the calligraphy beside the name, cut to the ink
 def sign():
     im=Image.open(ROOT+'assets/img/xuyuchenfeng.jpg').convert('RGB').crop((262,16,1138,350)); im.thumbnail((480,480),Image.LANCZOS); b=io.BytesIO(); im.save(b,'webp',quality=80,method=6)
     return f'<img src="data:image/webp;base64,{base64.b64encode(b.getvalue()).decode()}" width="{im.width}" height="{im.height}" alt="Signature in Chinese calligraphy">'
@@ -65,6 +65,7 @@ def main():
     pubs=''.join(pub(x,shot(q) if q.get('image') else '',q.get('new')) for x,q in zip(lis(MAIN),P['main'])); news=dated(NEWS[:5])
     return f'''<h1>Wenrui Xu <span lang="zh-Hans">徐文睿</span></h1>
 <p class="nav"><span class="nb">wenruixu(at)outlook(dot)com</span> {links} <a class="br" href="{CV}"><b>[CV]</b></a></p>
+<p class="sign">{sign()}</p>
 <div class="hi"><p>{T(HELLO)}</p><p>{D[:k]}</p><p>{body}</p><span class="mine">{me()}</span></div>
 <p>{D[r+1:]}</p>
 <ul>{''.join(f'<li>{T(x)}</li>' for x in AREAS)}</ul>
@@ -79,7 +80,6 @@ def main():
 <p>I also enjoy city walking and photography. Here are some <a class="br" href="#photographs">[<span class="em" aria-hidden="true">📷</span>photographs]</a> I took along the way, also on <a href="https://500px.com/p/ruaruaxu/galleries/personal-best">500px</a>.</p>
 <h2>Misc</h2>
 <ul>{''.join(f'<li>{T(x)}</li>' for x in MISC)}</ul>
-<p class="sign">{sign()}</p>
 <p class="psst"><b><span class="em" aria-hidden="true">💻</span> Psst, you missed a lot!</b><br>Open this page on a computer and drag the ocean.</p>'''
 # A design variant may replace page.css, main.py (its own main()) and add extra.js: python3 src/next/build.py <key>
 KEY_=sys.argv[1] if len(sys.argv)>1 and not sys.argv[1].startswith('-') else ''
