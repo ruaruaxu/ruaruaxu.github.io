@@ -34,7 +34,11 @@ $$('#sheet [data-egg="tennis"] .at').forEach(e=>{e.innerHTML='tenn<span class="t
 $$('#sheet [data-egg="piano"]').forEach(e=>{let n=0;e.innerHTML=e.textContent.split(/(\s+)/).map(w=>w.trim()?`<span class="kw">${[...w].map(c=>`<i${[1,3,6,8,10].includes(n++%12)?' class="bk"':''}>${esc(c)}</i>`).join('')}</span>`:`<i class="sp${[1,3,6,8,10].includes(n++%12)?' bk':''}"> </i>`).join('');e.addEventListener('pointerover',v=>{const i=v.target.closest('i');if(!i)return;i.classList.add('down');if($$('.pop').length<6)emote(i,'🎵','rise',v,1100);setTimeout(()=>i.classList.remove('down'),170)})});
 egg('guitar',()=>pluck(12,.35));
 /* rub it, either one; it grows for as long as you do */
-$$('#sheet [data-egg="rua"]').forEach(e=>{const t=e.textContent;let d=0,x=0,s=0,to;e.addEventListener('pointermove',v=>{const k=Math.sign(v.clientX-x);if(k&&s&&k!=s&&++d%2==0)e.textContent+='rua';if(k)s=k;x=v.clientX;clearTimeout(to);to=setTimeout(()=>{e.textContent=t;d=0},1400)})});
+$$('#sheet [data-egg="rua"]').forEach(e=>{const t=e.textContent;let d=0,x=0,s=0,to;const more=()=>e.textContent+='rua',rest=()=>{clearTimeout(to);to=setTimeout(()=>{e.textContent=t;d=0},1400)};
+ e.addEventListener('pointermove',v=>{if(v.pointerType=='touch')return;const k=Math.sign(v.clientX-x);if(k&&s&&k!=s&&++d%2==0)more();if(k)s=k;x=v.clientX;rest()});
+ /* a finger taps it, or slides along it; the page keeps still for that, but goes on scrolling up and down. (touch-action does nothing for words in a line) */
+ let a=null;e.addEventListener('click',()=>{more();rest()});e.addEventListener('touchstart',v=>{const q=v.touches[0];a={x:q.clientX,y:q.clientY,go:0,way:0}},{passive:true});
+ e.addEventListener('touchmove',v=>{if(!a)return;const q=v.touches[0],w=Math.abs(q.clientX-a.x),h=Math.abs(q.clientY-a.y);if(!a.go){if(h>w&&h>6){a=null;return}if(w<4)return;a.go=1}if(v.cancelable)v.preventDefault();a.way+=w;a.x=q.clientX;a.y=q.clientY;while(a.way>16){a.way-=16;more()}rest()},{passive:false})});
 /* point at where I am: the color comes at once, and with it the night as it is right now */
 const nowEl=LAB.now.e.lastChild;nowEl.style.pointerEvents='auto';nowEl.addEventListener('pointerenter',e=>{if(e.pointerType=='touch')return;sea.ink=1;wake()});
 /* the portrait was taken in Siena */
