@@ -83,7 +83,7 @@ def main():
 <p class="psst"><b><span class="em" aria-hidden="true">💻</span> Psst, you missed a lot!</b><br>Open this page on a computer and drag the ocean.</p>'''
 # A design variant may replace page.css, main.py (its own main()) and add extra.js: python3 src/next/build.py <key>
 KEY_=sys.argv[1] if len(sys.argv)>1 and not sys.argv[1].startswith('-') else ''
-VD=f'variants/{KEY_}/' if KEY_ else ''; css=open(VD+'page.css').read() if VD and os.path.exists(VD+'page.css') else rd('page.css'); extra=open(VD+'extra.js').read() if VD and os.path.exists(VD+'extra.js') else ''
+VD=f'variants/{KEY_}/' if KEY_ else ''; css=open(VD+'page.css').read() if VD and os.path.exists(VD+'page.css') else rd('page.css'); css=css.replace('NAME_WOFF2','data:font/woff2;base64,'+base64.b64encode(open('src/next/name.woff2','rb').read()).decode()); extra=open(VD+'extra.js').read() if VD and os.path.exists(VD+'extra.js') else ''
 if VD and os.path.exists(VD+'main.py'): exec(open(VD+'main.py').read(),globals())
 FAV=[]
 # places I have been to that have no photographs here yet (from the map of the old site): a dot and a name

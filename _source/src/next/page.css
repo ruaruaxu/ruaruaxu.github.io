@@ -3,6 +3,8 @@
 @media(max-width:1119px){:root{--f:17px;--u:25px;--cw:min(100vw - 40px,578px);--l:calc((100vw - var(--cw))/2);--g:20px;--pt:19px}#world{padding-top:min(26px + .3966*(100vw - 100.35px),45vh)}}
 @font-face{font-family:Song;font-weight:400;src:local("Source Han Serif SC"),local("SourceHanSerifSC-Regular"),local("Noto Serif SC"),local("Noto Serif CJK SC"),local("Songti SC Regular"),local("STSongti-SC-Regular"),local("SimSun");size-adjust:90%}
 @font-face{font-family:Song;font-weight:700;src:local("Source Han Serif SC Bold"),local("SourceHanSerifSC-Bold"),local("Noto Serif SC Bold"),local("Noto Serif CJK SC Bold"),local("Songti SC Bold"),local("STSongti-SC-Bold"),local("SimSun");size-adjust:90%}
+/* my name travels with the page, because phones often have no Chinese serif: three characters of Source Han Serif Bold (SIL Open Font License) */
+@font-face{font-family:Name;font-weight:700;src:url(NAME_WOFF2) format("woff2");size-adjust:90%}h1 [lang]{font-family:Name,Song,"Songti SC",serif}
 @font-face{font-family:Mincho;src:local("Hiragino Mincho ProN W3"),local("HiraMinProN-W3"),local("Yu Mincho"),local("Noto Serif JP");size-adjust:90%}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;overflow-x:clip;overscroll-behavior-x:none}
