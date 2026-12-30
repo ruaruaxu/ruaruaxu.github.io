@@ -121,10 +121,10 @@
     Berkeley Tennis Courts
     Every free public tennis court in Berkeley and Oakland for the next seven days, on one page. Say when you want to play, and it counts the courts that are free the whole time.
   photos:
-    - title: One circle, one answer
+    - title: The box is your time
       description: |
-        One circle, one answer
-        Pick the hours you want to play, and the number is how many courts are free the whole time.
+        The box is your time
+        Drag it to the hours you want to play, and the number is how many courts are free the whole time.
       image: src/next/photos/tennis-chart.webp
     - title: On a phone
       image: src/next/photos/tennis-phone.webp
