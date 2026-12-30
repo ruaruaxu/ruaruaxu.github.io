@@ -30,7 +30,7 @@
 |---|---|
 | 当前位置、出差行程 | 根目录 `status.json`，不用重新构建。重新构建会用 `_source/src/next/status.json` 覆盖它，所以两处一起改 |
 | 论文、新闻、设计项目 | `_data/publications.yml`、`_includes/news.md`、`_data/portfolio.yml` |
-| 中文字体 | 页面里的汉字用思源宋体。加了新的人名或项目名后，在 `_source/` 运行 `python src/next/zh.py <思源宋体所在文件夹>`，更新 `assets/pacific/zh-*.woff2`；不更新也能显示，只是新字用访客设备自带的字体 |
+| 中文字体 | 页面里的汉字用思源宋体。加了新的人名或项目名后，在 `_source/` 运行 `python src/next/zh.py <思源宋体所在文件夹>`，更新 `assets/pacific/zh-*.woff2`，然后再构建一次；不更新也能显示，只是新字用访客设备自带的字体 |
 | 名字旁边的书法 | `assets/img/xuyuchenfeng.jpg`，构建时自动裁切 |
 | 网站图标 | `assets/img/icon.png`，取自同一幅书法的“徐”字并加粗；换图后把 `build.py` 里的 `?v=2` 加一，浏览器才会更新 |
 | 首页论文后面的 “new!” | `_data/publications.yml` 的 `main` 部分，给那篇加 `new: true`；不再新了就删掉这一行 |
