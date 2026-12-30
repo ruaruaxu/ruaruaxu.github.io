@@ -86,7 +86,7 @@
 # A work without a place on the map. Words and pictures come from its public repository, ruaruaxu/personal-os; all data in them are invented.
 - title: WenruiOS
   year: 2026
-  kind: App Design and Development
+  kind: Little tools I made for myself
   place: ''
   source_url: https://github.com/ruaruaxu/personal-os
   blog_url: https://personalos.wenruixu.com/
@@ -112,25 +112,25 @@
 # Two more works without a place. The pages are public repositories, ruaruaxu/tennis and ruaruaxu/tahoe; the pictures show real data from December 30, 2026.
 - title: Berkeley Tennis Courts
   year: 2026
-  kind: App Design and Development
+  kind: Little tools I made for myself
   place: ''
   source_url: https://github.com/ruaruaxu/tennis
   blog_url: https://wenruixu.com/tennis/
   blog_label: Open the page
   description: |
     Berkeley Tennis Courts
-    Every free public tennis court in Berkeley and Oakland for the next three days, on one page. Say when you want to play, and it lists the courts that are open for at least an hour.
+    Every free public tennis court in Berkeley and Oakland for the next seven days, on one page. Say when you want to play, and it counts the courts that are free the whole time.
   photos:
-    - title: One line, one court
+    - title: One circle, one answer
       description: |
-        One line, one court
-        Each blue line is a court, drawn where it is free. A gap means someone got there first.
+        One circle, one answer
+        Pick the hours you want to play, and the number is how many courts are free the whole time.
       image: src/next/photos/tennis-chart.webp
     - title: On a phone
       image: src/next/photos/tennis-phone.webp
 - title: Berkeley to Tahoe
   year: 2026
-  kind: App Design and Development
+  kind: Little tools I made for myself
   place: ''
   source_url: https://github.com/ruaruaxu/tahoe
   blog_url: https://wenruixu.com/tahoe/
