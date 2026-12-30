@@ -9,6 +9,7 @@ main:
     code: https://github.com/ruaruaxu/saearth
     page: https://saearth.wenruixu.com
     image: ./assets/img/publication/saearth.png
+    new: true
     image_alt: SAEarth workflow showing sparse decomposition of Earth embeddings and interpretation of the resulting features by an LLM agent
 
   - title: "Urban Cardiac Emergency Survival Inequities from Seen Infrastructure and Unseen Operations"

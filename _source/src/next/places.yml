@@ -1,0 +1,37 @@
+# Albums added after the redesign, in the format of _data/portfolio.yml. The pictures lie in src/next/photos/ (long side 1024 px).
+- title: Xiamen
+  year: 2025
+  place: Xiamen, China
+  source_url: https://500px.com/gallery/GXnbwVaNvfv
+  total: 17
+  photos:
+    - title: Gulangyu Island
+      description: Xiamen, China.
+      aspect: 1024 / 683
+      image: src/next/photos/500px-1125123330.webp
+      source_url: https://500px.com/photo/1125123330
+    - title: Miles Long Dike
+      description: Xiamen, China.
+      aspect: 683 / 1024
+      image: src/next/photos/500px-1125123326.webp
+      source_url: https://500px.com/photo/1125123326
+    - title: One person’s band
+      description: Xiamen, China.
+      aspect: 683 / 1024
+      image: src/next/photos/500px-1125123334.webp
+      source_url: https://500px.com/photo/1125123334
+    - title: Miles Long Dike, dusk
+      description: Xiamen, China.
+      aspect: 1024 / 683
+      image: src/next/photos/500px-1125123335.webp
+      source_url: https://500px.com/photo/1125123335
+    - title: 郑成功
+      description: Xiamen, China.
+      aspect: 683 / 1024
+      image: src/next/photos/500px-1125123319.webp
+      source_url: https://500px.com/photo/1125123319
+    - title: Shapowei
+      description: Xiamen, China.
+      aspect: 683 / 1024
+      image: src/next/photos/500px-1125123315.webp
+      source_url: https://500px.com/photo/1125123315

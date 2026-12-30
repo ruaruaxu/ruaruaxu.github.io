@@ -1,0 +1,6 @@
+{
+  "home": {"text": "I’m at", "place": "Berkeley", "lon": -122.26, "lat": 37.87, "tz": "America/Los_Angeles"},
+  "trips": [
+    {"text": "I’m attending AAG 2027 in", "place": "New York", "lon": -73.98, "lat": 40.76, "tz": "America/New_York", "from": "2027-02-08", "to": "2027-02-12"}
+  ]
+}

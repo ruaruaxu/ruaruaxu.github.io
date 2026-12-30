@@ -1,0 +1,8 @@
+# One album per line: Album - Artist. A line without " - " starts a new group.
+Indie rock
+In the Aeroplane Over the Sea - Neutral Milk Hotel
+Odessey and Oracle - The Zombies
+Dreampop and shoegaze
+Among My Swan - Mazzy Star
+Loveless - My Bloody Valentine
+Heaven or Las Vegas - Cocteau Twins

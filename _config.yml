@@ -50,3 +50,4 @@ remote_theme: yaoyao-liu/minimal-light
 exclude:
   - Gemfile
   - LICENSE
+  - docs
