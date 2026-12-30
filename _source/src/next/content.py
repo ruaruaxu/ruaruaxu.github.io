@@ -107,7 +107,7 @@ import unicodedata
 ORDER=[('hawaii','Hawaii',-155.4,19.55,[('Hawaii','hawaii','')]),('bay-area','Bay Area',-122.42,37.77,[('San Francisco','san-francisco','San Francisco'),('Point Reyes','point-reyes','Point Reyes'),('Mount Diablo','mount-diablo','Mount Diablo')]),
 ('yosemite','Yosemite',-119.56,37.75,[('Yosemite','yosemite','')]),('new-mexico','New Mexico',-106.17,32.78,[('New Mexico','new-mexico','')]),('milan-lake-como','Milan & Lake Como',9.19,45.46,[('Milan','milan','Milan'),('Lake Como','lake-como','')]),
 ('florence-siena','Florence & Siena',11.26,43.77,[('Florence','florence','Florence'),('Siena & Verona','siena-verona','Siena')]),('venice','Venice',12.34,45.43,[('Venice','venice','')]),('henan','Henan',112.45,34.62,[('Henan','henan','')]),
-('hong-kong-macau','Hong Kong & Macau',113.95,22.27,[('Hong Kong & Macau','hong-kong-macau','')]),('tianjin-qingdao','Tianjin & Qingdao',117.2,39.13,[('Morphological types of Chinese urban space','chinese-urban-space','')]),
+('shanxi','Shanxi',113.59,39.01,[('Shanxi','shanxi','')]),('hong-kong-macau','Hong Kong & Macau',113.95,22.27,[('Hong Kong & Macau','hong-kong-macau','')]),('tianjin-qingdao','Tianjin & Qingdao',117.2,39.13,[('Morphological types of Chinese urban space','chinese-urban-space','')]),
 ('tokyo-kamakura','Tokyo & Kamakura',139.69,35.68,[('Tokyo, Japan','tokyo','Tokyo'),('Kamakura, Japan','kamakura','Kamakura')]),('xiamen','Xiamen',118.09,24.48,[('Xiamen','xiamen','')])]
 # the pile of a destination with several places shows all of them; otherwise it is the first four
 COVER={'bay-area':['san-francisco-8','point-reyes-1','mount-diablo-1','san-francisco-1'],'milan-lake-como':['lake-como-5','milan-1','lake-como-2','milan-2'],'florence-siena':['florence-1','siena-verona-1','florence-2','siena-verona-3'],
@@ -116,12 +116,12 @@ COVER={'bay-area':['san-francisco-8','point-reyes-1','mount-diablo-1','san-franc
 WEB500={'bay-area':'https://500px.com/p/ruaruaxu','milan-lake-como':'https://500px.com/p/ruaruaxu/galleries/2024-milan-italy'}
 # The best few of each place, in the order they hang; the first four also make the pile. All of "Personal Best" on 500px is in here.
 # The rest is one click away on 500px. (500px signs its picture addresses and lets them expire, so they cannot be linked from here.)
-PICK={'hawaii':[1,20,8,22,10,13,18,27],'point-reyes':[1,3,2,4],'san-francisco':[8,1,2,5,7],'mount-diablo':[1,4,5,2,8],'yosemite':[3,6,4,10,1,8],'new-mexico':[10,2,11,14,16,15],'milan':[1,2],'lake-como':[5,2,4,1],'florence':[1,2,6,3],'siena-verona':[1,3,2,4],'venice':[5,4,1,9,2,3],'henan':[11,10,2,13,1,14],'hong-kong-macau':[4,5,2,1],'chinese-urban-space':[2,1],'kamakura':[6,2,10,1,3],'tokyo':[1,5,11,19,16,9,24,38],'xiamen':[1,2,3,4,5,6]}
+PICK={'hawaii':[1,20,8,22,10,13,18,27],'point-reyes':[1,3,2,4],'san-francisco':[8,1,2,5,7],'mount-diablo':[1,4,5,2,8],'yosemite':[3,6,4,10,1,8],'new-mexico':[10,2,11,14,16,15],'milan':[1,2],'lake-como':[5,2,4,1],'florence':[1,2,6,3],'siena-verona':[1,3,2,4],'venice':[5,4,1,9,2,3],'henan':[11,10,2,13,1,14],'hong-kong-macau':[4,5,2,1],'chinese-urban-space':[2,1],'kamakura':[6,2,10,1,3],'tokyo':[1,5,11,19,16,9,24,38],'xiamen':[1,2,3,4,5,6],'shanxi':[1,2]}
 by={a['title']:a for a in PORT}; ALB=[]; OLD={}   # OLD: addresses of the albums before they were joined still lead to their pictures
 for i,n,lo,la,parts in ORDER:
-    ph=[]; years=[]; left=False
+    ph=[]; years=[]; left=False; trip=None
     for t,key,at in parts:
-        a=by[t]; years.append(a['year'])
+        a=by[t]; years.append(a['year']); left=a.get('link_text') or left; trip=a.get('trip') or trip
         if key!=i: OLD[key]=[i,len(ph)]
         for k in [j-1 for j in PICK[key]]:
             p=a['photos'][k]; nme=f'{key}-{k+1}'; d={'t':p['title'],'u':p['source_url'],'i':nme}
@@ -130,9 +130,9 @@ for i,n,lo,la,parts in ORDER:
             if pl: d['p']=pl
             if at and at not in p['title']: d['s']=at
             ph.append(d)
-        left|='/galler' in a['source_url'] and len(PICK[key])<a.get('total',len([p for p in a['photos'] if not p['image'].startswith('http')]))
+        left=left or '/galler' in a['source_url'] and len(PICK[key])<a.get('total',len([p for p in a['photos'] if not p['image'].startswith('http')]))
     th=COVER.get(i) or [p['i'] for p in ph[:4]]
-    ALB.append(dict(id=i,name=n,lon=lo,lat=la,year='–'.join(map(str,sorted({min(years),max(years)}))),url=WEB500.get(i) or a['source_url'],ph=ph,more=left,th=th,cov=[[p['i'] for p in ph].index(k)+1 for k in th]))
+    ALB.append(dict(id=i,name=n,lon=lo,lat=la,year='–'.join(map(str,sorted({min(years),max(years)}))),url=WEB500.get(i) or a['source_url'],ph=ph,more='More on 500px' if left is True else left,th=th,cov=[[p['i'] for p in ph].index(k)+1 for k in th],**({'trip':trip} if trip else {})))
 # ---------------------------------------------------------------- design work
 DES=[('浙江万里学院','yuyao','Zhejiang Wanli University','浙江万里学院余姚校区',121.15,30.04),('Honglian','xicheng','Honglian Primary School','Honglian Primary School Renovation',116.36,39.9),('赏徽栖乡','jinzhai','Jinzhai Housing and Wellness','赏徽栖乡',115.93,31.73),
 ('Shangsheng','changning','Shangsheng Xinsuo','Shangsheng Xinsuo Case Study',121.42,31.21),('跨界融城','shenzhen','Huanggang Border and Fulin Port','跨界融城 · 高线驿站',114.07,22.52),('屋中屋','nanjing','Room Within “Room”','屋中屋',118.8,32.06),

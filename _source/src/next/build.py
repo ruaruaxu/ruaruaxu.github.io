@@ -98,6 +98,10 @@ def cov(d):
     n='d-xicheng-cover'   # the photograph of the finished building, without the slide around it
     if not os.path.exists(IMG+n+'.webp'): im=Image.open(ROOT+[a for a in PORT if a['title'].startswith('Honglian')][0]['photos'][2]['image'].lstrip('/')).convert('RGB'); W,H=im.size; im=im.crop((int(W*.21),int(H*.094),int(W*.976),int(H*.936))); im.thumbnail((1200,1200)); im.save(IMG+n+'.webp',quality=78,method=6)
     return (n,)+Image.open(IMG+n+'.webp').size
+# one small picture of every work, for the map
+for d in DESIGN:
+    n,w,h=cov(d); f=TH+'work-'+d['id']+'.webp'; d['hw']=round(100*h/w)
+    if not os.path.exists(f): im=Image.open(IMG+n+'.webp').convert('RGB'); im.thumbnail((240,240),Image.LANCZOS); im.save(f,quality=72,method=6)
 def artists():
     """artists.txt, sorted; "name = key" sorts a name under another spelling"""
     L=[];NB={}
@@ -123,7 +127,7 @@ LEAVES={'publications':f'<h2 tabindex="-1">Publications</h2><p>†Equal contribu
 'design':'<h2 tabindex="-1">Design</h2>'+''.join(f'<figure class="work"><figcaption><a href="#design/{d["id"]}">{esc(d["name"])}</a>{" <span lang=zh-Hans>"+d["zh"]+"</span>" if d["zh"] else ""}<br>{d["year"]}, {esc(d["kind"])}, {esc(d["place"])}</figcaption><a href="#design/{d["id"]}" tabindex="-1" aria-hidden="true"><img data-img="{cov(d)[0]}" width="{cov(d)[1]}" height="{cov(d)[2]}" alt=""></a></figure>' for d in DESIGN)}
 TPL=''.join(f'<template id="t-{k}">{v}</template>' for k,v in LEAVES.items())
 def b64s(): 
-    th=''.join(f'<script type="text/plain" id="t-{k}">{b64(TH+k+".webp")}</script>' for a in ALB for k in a['th'])
+    th=''.join(f'<script type="text/plain" id="t-{k}">{b64(TH+k+".webp")}</script>' for k in [k for a in ALB for k in a['th']]+['work-'+d['id'] for d in DESIGN])
     return th+''.join(f'<script type="text/plain" id="p-{f[:-5]}">{b64(IMG+f)}</script>' for f in sorted(os.listdir(IMG)) if f.endswith('.webp'))
 JS=''.join(f"<script>{rd(f)}</script>" for f in ('map.js','site.js','sea.js','photo.js','leaf.js','boot.js','eggs.js'))
 BODY=main()
@@ -143,7 +147,7 @@ if '--site' in sys.argv:
     out=page.replace('<meta name="robots" content="noindex">',head,1).replace(b64s(),'',1); i=out.index('const blobs={};function pic(n){'); j=out.index('\n',i)
     out=out[:i]+f"const pic=n=>n?'{AS}'+(n[0]=='t'?'th/':'img/')+n.slice(2)+'.webp':'';"+out[j:]
     assert 'noindex' not in out and 'type="text/plain"' not in out
-    need={'img/':{p['i'] for a in ALB for p in a['ph']}|{q['i'] for d in DESIGN for q in d['ph']}|{cov(d)[0] for d in DESIGN}|{q['i'] for q in FIGS+LFIGS},'th/':{k for a in ALB for k in a['th']}}
+    need={'img/':{p['i'] for a in ALB for p in a['ph']}|{q['i'] for d in DESIGN for q in d['ph']}|{cov(d)[0] for d in DESIGN}|{q['i'] for q in FIGS+LFIGS},'th/':{k for a in ALB for k in a['th']}|{'work-'+d['id'] for d in DESIGN}}
     for d,f in (('img/',IMG),('th/',TH)):
         os.makedirs(DST+AS+d,exist_ok=True)
         if os.path.abspath(f)!=os.path.abspath(DST+AS+d): [shutil.copy(f+x+'.webp',DST+AS+d+x+'.webp') for x in need[d]]

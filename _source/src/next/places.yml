@@ -35,3 +35,51 @@
       aspect: 683 / 1024
       image: src/next/photos/500px-1125123315.webp
       source_url: https://500px.com/photo/1125123315
+# The Jundi Travel Scholarship trip of July 2023. Both pictures come from the page of the college and were chosen by the owner, 2026-12-30.
+- title: Shanxi
+  year: 2023
+  place: Shanxi, China
+  source_url: https://caup.tongji.edu.cn/0a/a0/c33362a330400/page.htm
+  link_text: About the trip
+  # The way, in the owner's words (2026-12-30); coordinates from OpenStreetMap. A stop without coordinates stays a secret.
+  trip:
+    dates: July 5–14, 2023
+    note: Much of the way follows the survey that Liang Sicheng and Lin Huiyin’s team made in 1937.
+    stops:
+      - [Taiyuan Wusu Airport, 112.632, 37.742]
+      - [Changjiang Art Museum, 112.608, 37.886]
+      - [Jinci Temple, 112.435, 37.708]
+      - [Zhenguo Temple, 112.271, 37.285]
+      - [Shuanglin Temple, 112.125, 37.171]
+      - [Pingyao Ancient City, 112.176, 37.201]
+      - [Mount Wutai, 113.628, 38.942]
+      - [Foguang Temple, 113.387, 38.869]
+      - [Nanchan Temple, 113.114, 38.701]
+      - [A surprise (not telling you)]
+      - [Chongfu Temple, 112.426, 39.314]
+      - [Yingxian Wooden Pagoda, 113.182, 39.565]
+      - [Hanging Temple, 113.708, 39.66]
+      - [Jingtu Temple, 113.188, 39.566]
+      - [Yungang Grottoes, 113.13, 40.113]
+      - [Datong Ancient City, 113.295, 40.09]
+      - [Huayan Temple, 113.288, 40.091]
+      - [Shanhua Temple, 113.293, 40.086]
+    towns:   # name, its stops, side, the stop it is written beside
+      - [Taiyuan, 1–3, e, 1]
+      - [Pingyao, 4–6, e, 6]
+      - [Mount Wutai, 7–9, e, 7]
+      - [Shuozhou, '11', w, 11]
+      - [Yingxian, '12, 14', w, 12]
+      - [Hunyuan, '13', e, 13]
+      - [Datong, 15–18, e, 16]
+  photos:
+    - title: Jundi Travel Scholarship trip
+      description: Shanxi, China. Photograph from CAUP, Tongji University.
+      aspect: 1024 / 768
+      image: src/next/photos/shanxi-1.webp
+      source_url: https://caup.tongji.edu.cn/0a/a0/c33362a330400/page.htm
+    - title: Exhibition of the trip
+      description: Tongji University, Shanghai, China. Photograph from CAUP, Tongji University.
+      aspect: 1024 / 683
+      image: src/next/photos/shanxi-2.webp
+      source_url: https://caup.tongji.edu.cn/0a/a0/c33362a330400/page.htm
