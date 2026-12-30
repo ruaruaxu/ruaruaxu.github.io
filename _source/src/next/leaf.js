@@ -20,7 +20,7 @@ const leaf={el:$('#leaf'),thread:$('#thread'),key:null,has:a=>['publications','m
  hide(){if(!this.key)return;clearTimeout(this.t1);clearTimeout(this.t2);this.key=null;one.hide();const p=$('.paper',this.el),t=this.thread,a=this.a,now=quick||still;root.classList.remove('open');if(!now&&desk){p.style.transition='clip-path .3s ease-in';p.style.clipPath='inset(0 0 100% 0)'}
   t.style.transition=now?'none':'width .5s cubic-bezier(.5,0,.3,1) .12s';t.style.width=0;go({open:0},620,ease,now?0:desk?160:0);this.t3=setTimeout(()=>{if(!this.key){if(this.a)this.a.classList.remove('tied');this.el.hidden=true;p.style.transition=p.style.clipPath='';p.innerHTML=''}},now?0:800);if(a&&!first)a.focus({preventScroll:true})}};
 /* music and movies are two views of one sheet; turning from one to the other is not a step to go back over */
-leaf.el.addEventListener('click',e=>{const a=e.target.closest('.tab');if(a){e.preventDefault();from=null;visit(a.getAttribute('href'),1)}});
+leaf.el.addEventListener('click',e=>{/* a tap beside the sheet closes it */if(e.target==leaf.el)return leaveTo();const a=e.target.closest('.tab');if(a){e.preventDefault();from=null;visit(a.getAttribute('href'),1)}});
 addEventListener('scroll',()=>leaf.follow(),{passive:true});
 live.push(()=>{if(leaf.key&&!desk)leaf.el.style.transform=`translateX(${(1-S.open)*W}px)`;else if(leaf.el.style.transform&&(desk||!leaf.key&&!S.open))leaf.el.style.transform='';else if(!desk&&S.open)leaf.el.style.transform=`translateX(${(1-S.open)*W}px)`;return 0});
 addEventListener('scroll',()=>{if(leaf.key&&pullAt(scrollY)>.03&&!gliding_())visit('')},{passive:true});

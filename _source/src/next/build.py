@@ -49,7 +49,7 @@ def pub(x,fig='',new=False):
     # the title leads to the paper's own page: DOI first, then arXiv; without either it stays plain text
     to=re.search(r'<a href="([^"]+)">DOI</a>',l) or re.search(r'<a href="([^"]+)">arXiv</a>',l)
     if to: t=f'<a class="ti_" href="{to[1]}">{t}</a>'
-    if new: t+=' <span class="new">New</span>'   # "new: true" in publications.yml, on the homepage only
+    if new: t+=' <i class="new">new!</i>'   # "new: true" in publications.yml, on the homepage only
     return f'<div class="entry{" pic" if fig else ""}"><dt>{t}</dt><dd>{a}<br>{v.strip()}{f"<br><span class=ln>{l}</span>" if l else ""}{f}</dd>{fig}</div>'
 FIGS=[]; LFIGS=[]   # figures on the page, and in the full list
 def shot(p,L=None,to='figure'):

@@ -4,6 +4,8 @@
 
 记录时间：2026-12-30（America/Los_Angeles）。本节取代下方关于旧模板、Portfolio 页面和展示方式的约定，旧记录保留备查。
 
+**总原则（用户，2026-12-30）：** 看起来是原生 HTML，其实处处经过设计。能用一个词、一条线或浏览器自带的样式说清楚的，就不加框、不加颜色、不加组件。设计感放在看不见的地方：对齐、间距、停在哪里、怎么过渡。例如新论文只在题名后写斜体的 *new!*，“+”“−” 每次都停在一个完整的画面。
+
 **核心设计：** 表面是一页朴素的原始 HTML，动它才展开。一条蓝线贯穿全站：它是从北京到 Berkeley 的航线、挂照片的绳子，也是链接的下划线，点开站内链接时向右延伸，挂出第二页。
 
 ### 用户定下的规则
@@ -28,9 +30,10 @@
 |---|---|
 | 当前位置、出差行程 | 根目录 `status.json`，不用重新构建。重新构建会用 `_source/src/next/status.json` 覆盖它，所以两处一起改 |
 | 论文、新闻、设计项目 | `_data/publications.yml`、`_includes/news.md`、`_data/portfolio.yml` |
+| 中文字体 | 页面里的汉字用思源宋体。加了新的人名或项目名后，在 `_source/` 运行 `python src/next/zh.py <思源宋体所在文件夹>`，更新 `assets/pacific/zh-*.woff2`；不更新也能显示，只是新字用访客设备自带的字体 |
 | 名字旁边的书法 | `assets/img/xuyuchenfeng.jpg`，构建时自动裁切 |
 | 网站图标 | `assets/img/icon.png`，取自同一幅书法的“徐”字并加粗；换图后把 `build.py` 里的 `?v=2` 加一，浏览器才会更新 |
-| 首页论文的 “New” 标签 | `_data/publications.yml` 的 `main` 部分，给那篇加 `new: true`；不再新了就删掉这一行 |
+| 首页论文后面的 “new!” | `_data/publications.yml` 的 `main` 部分，给那篇加 `new: true`；不再新了就删掉这一行 |
 | 首页文字、People、Working papers | `_source/src/next/text/` |
 | 艺术家、专辑、电影 | `_source/src/next/` 的 `artists.txt`（名字后加 `*` 表示看过现场）、`albums.txt`、`movies.txt` |
 | 新的拍摄地点 | 小图放进 `_source/src/next/photos/`，在 `places.yml` 加相册，在 `content.py` 的 `ORDER`、`PICK` 各加一条 |
