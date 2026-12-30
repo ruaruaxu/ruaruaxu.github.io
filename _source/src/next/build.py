@@ -11,10 +11,11 @@ for a in ALB:
         f=TH+f"{a['id']}-{k}.webp"
         if not os.path.exists(f): im=Image.open(IMG+f"{a['id']}-{k}.webp").convert('RGB'); im.thumbnail((240,240),Image.LANCZOS); im.save(f,quality=72,method=6)
 RYM,LB,DB='https://rateyourmusic.com/~ruaruaxu','https://letterboxd.com/ruaruaxu/','https://www.douban.com/people/xycf/'
-def fav(k,t,h): return f'<a class="fav" data-egg="{k}" href="{h}">{t}</a>'
-FILMS=[fav('lotr','The Lord of the Rings',LB),fav('yiyi','Yi Yi',LB),fav('mitty','The Secret Life of Walter Mitty',LB)]
-TV=fav('longvac','<span lang="ja">ロングバケーション</span>',DB)
-BANDS=[fav('blur','Blur',RYM),fav('oasis','Oasis',RYM),fav('radiohead','Radiohead',RYM),fav('velvet','The Velvet Underground',RYM),fav('cheer','<span lang="zh-Hans">陈绮贞</span>',DB),fav('nmh','Neutral Milk Hotel',RYM)]
+# plain words; some of them do something when they are pointed at (eggs.js). My lists are linked further on in the same line
+def fav(k,t): return f'<span class="fav" data-egg="{k}">{t}</span>'
+FILMS=[fav('lotr','The Lord of the Rings'),fav('yiyi','Yi Yi'),fav('mitty','The Secret Life of Walter Mitty')]
+TV=fav('longvac','<span lang="ja">ロングバケーション</span>')
+BANDS=[fav('blur','Blur'),fav('oasis','Oasis'),fav('radiohead','Radiohead'),fav('velvet','The Velvet Underground'),fav('cheer','<span lang="zh-Hans">陈绮贞</span>'),fav('nmh','Neutral Milk Hotel')]
 ME='<img class="me" src="data:image/webp;base64,'+b64('build/assets/me.webp')+'" alt="Wenrui Xu with a camera in Siena">'
 PLACES_=', '.join(f'<a href="#photographs/{x["id"]}">{esc(x["name"])}</a>' for x in ALB)
 WORKS_=', '.join(f'<a href="#design/{x["id"]}">{esc(x["name"])}</a>' for x in DESIGN)

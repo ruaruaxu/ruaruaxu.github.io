@@ -1,5 +1,7 @@
 /* eggs.js: small things that stay hidden until you point at them. All of them are silent. */
 const egg=(k,on,off)=>$$(`#sheet [data-egg="${k}"]`).forEach(e=>{let up=0;const i=ev=>{if(!up){up=1;on(e,ev)}},o=()=>{if(up){up=0;off&&off(e)}};e.addEventListener('pointerenter',i);e.addEventListener('pointerleave',o);if(e.matches('a')){e.addEventListener('focus',()=>e.matches(':focus-visible')&&i());e.addEventListener('blur',o)}});
+/* phones show what happens on hover only for things that can be tapped */
+$$('#sheet .fav').forEach(e=>e.addEventListener('click',()=>{}));
 /* there is one ring */
 $$('#sheet [data-egg="lotr"]').forEach(e=>{e.innerHTML='The L<span class="ring">o</span>rd of the Rings'});
 /* a super ball, let go from the word; it comes back */
@@ -7,11 +9,11 @@ egg('longvac',e=>{if(still||$('.ball'))return;const r=e.getBoundingClientRect(),
 /* a band that comes apart in the middle, and gets back together */
 $$('#sheet [data-egg="oasis"]').forEach(e=>{e.innerHTML='<span class="half">Oa</span><span class="half">sis</span>'});
 /* Everything in Its Right Place: the letters lose theirs and find them again, one by one; a small note says which song it is */
-$$('#sheet [data-egg="radiohead"]').forEach(e=>{const w=e.textContent,to=[4,7,1,8,0,5,2,6,3];e.setAttribute('aria-label',w);e.innerHTML=`<span class="rp" aria-hidden="true">${[...w].map(c=>`<i>${c}</i>`).join('')}</span><span class="note" aria-hidden="true">♪ Everything in Its Right Place, <i>Kid A</i></span>`;
+$$('#sheet [data-egg="radiohead"]').forEach(e=>{const w=e.textContent,to=[4,7,1,8,0,5,2,6,3];e.setAttribute('role','img');e.setAttribute('aria-label',w);e.innerHTML=`<span class="rp" aria-hidden="true">${[...w].map(c=>`<i>${c}</i>`).join('')}</span><span class="note" aria-hidden="true">♪ Everything in Its Right Place, <i>Kid A</i></span>`;
  const L=$$('.rp i',e);let busy=0;const run=()=>{if(busy||still)return;busy=1;const x=L.map(i=>i.offsetLeft+i.offsetWidth/2);let end;L.forEach((i,k)=>{const d=x[to[k]]-x[k],T=2300,b=.52+k*.05,far=`translate(${d}px,${k%2?-3:3}px) rotate(${(k%3-1)*9}deg)`;end=i.animate([{transform:'none',offset:0,easing:'cubic-bezier(.4,0,.2,1)'},{transform:far,offset:.24},{transform:far,offset:b-.1,easing:'cubic-bezier(.3,0,.2,1)'},{transform:'none',offset:b},{transform:'none',offset:1}],{duration:T})});end.onfinish=()=>busy=0};
  e.addEventListener('pointerenter',run);e.addEventListener('focus',run)});
-/* the dot of the i is the ball */
-$$('#sheet [data-egg="tennis"]').forEach(e=>{e.innerHTML='tenn<span class="ti">i<i></i></span>s'});
+/* the dot of the i is the ball: the letter gives it up while the ball is in play */
+$$('#sheet [data-egg="tennis"]').forEach(e=>{e.innerHTML='tenn<span class="ti"><b>i</b><u aria-hidden="true">ı</u><i aria-hidden="true"></i></span>s';e.addEventListener('click',()=>{})});
 /* keys */
 $$('#sheet [data-egg="piano"]').forEach(e=>{e.innerHTML=e.textContent.split(/(\s+)/).map(w=>w.trim()?`<span class="kw">${[...w].map(c=>`<i>${esc(c)}</i>`).join('')}</span>`:w).join('');e.addEventListener('pointerover',v=>{const i=v.target.closest('i');if(!i)return;i.classList.add('down');setTimeout(()=>i.classList.remove('down'),170)})});
 egg('guitar',()=>pluck(12,.35));
