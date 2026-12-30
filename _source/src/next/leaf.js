@@ -1,15 +1,13 @@
 /* leaf.js: the second layer. The underline of the link you clicked runs on to the right, and the next sheet hangs from it. */
-const leaf={el:$('#leaf'),thread:$('#thread'),key:null,has:a=>['publications','music','movies','books','people','design'].includes(a),
- fill(id,sub){const p=$('.paper',this.el),d=id=='design'&&DESIGN.find(d=>d.id==sub);let h;if(d){const i=DESIGN.indexOf(d),nx=DESIGN[(i+1)%DESIGN.length],m=[d.year,d.kind,d.place].join(', ');
-   h=`<h2 tabindex="-1">${esc(d.name)}${d.zh?` <span lang="zh-Hans">${d.zh}</span>`:''}</h2><p>${esc(m)}.</p>${d.lines.map(l=>`<p>${zh(l)}</p>`).join('')}${d.link?`<p><a href="${d.link}">${esc(d.lab)}</a></p>`:''}${d.ph.map((q,j)=>`<figure class="board"><a href="#design/${d.id}/${j+1}"><img data-img="${q.i}" width="${q.w}" height="${q.h}" alt="${esc(q.t)}"></a><figcaption>${zh(q.t)}${/[.!?。]$/.test(q.t)?'':'.'}${q.p?' '+zh(q.p):''}</figcaption></figure>`).join('')}<p><a href="#design">All design projects</a>. Next: <a href="#design/${nx.id}">${esc(nx.name)}</a>.</p>`}
-  else h=$('#t-'+id).innerHTML;
+const leaf={el:$('#leaf'),thread:$('#thread'),key:null,has:a=>['publications','music','movies','books','people'].includes(a),
+ fill(id){const p=$('.paper',this.el),h=$('#t-'+id).innerHTML;
   p.innerHTML='<button type="button" class="close">[Close]</button>'+h;$('.close',p).onclick=leaveTo;this.pics(p);this.el.scrollTop=0;return p},
  pics(p){const see=new IntersectionObserver(L=>{for(const l of L)if(l.isIntersecting){l.target.src=pic('p-'+l.target.dataset.img);see.unobserve(l.target)}},{root:this.el,rootMargin:'600px'});$$('img[data-img]',p).forEach(i=>see.observe(i))},
- async show(id,sub,n){if(id=='publications'){n=sub;sub=''}const key=id+'/'+(sub||''),d=DESIGN.find(d=>d.id==sub);
-  if(this.key!=key){const was=this.key,p=this.fill(id,sub);this.key=key;
+ async show(id,sub,n){if(id=='publications'){n=sub;sub=''}const key=id+'/'+(sub||'');
+  if(this.key!=key){const was=this.key,p=this.fill(id);this.key=key;
    if(was&&$('.tab',p)&&/^(music|movies|books)/.test(was)&&!(from&&sheet.contains(from)&&from.hash=='#'+id&&from!=this.a))$('h2',p).focus({preventScroll:true});
    else if(was){const a=from&&sheet.contains(from)&&from.hash&&from.hash.startsWith('#'+id)?from:$(`#sheet a[href="#${id}"]`);if(a&&a!=this.a){this.tie(a,1);const y=TOP-scrollY+this.ty;if(y<40||y>H*.6)glide(scrollY+y-H*.3,quick?0:600)}p.animate(still?[]:[{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:450,easing:'cubic-bezier(.2,.7,.2,1)'});$('h2',p).focus({preventScroll:true})}else this.hang(id,p)}
-  if(n&&id=='publications')one.show(LFIGS,n-1,'#publications/',$(`.shot[href="#publications/${n|0}"] img`,this.el));else if(n&&d)one.show(d.ph,+n-1,`#design/${sub}/`,$(`a[href="#design/${sub}/${CSS.escape(n)}"] img`,this.el));else one.hide()},
+  if(n&&id=='publications')one.show(LFIGS,n-1,'#publications/',$(`.shot[href="#publications/${n|0}"] img`,this.el));else one.hide()},
  /* where the underline ends, measured on the sheet itself, wherever the sheet is at the moment */
  tie(a,quiet){if(this.a)this.a.classList.remove('tied');this.a=a;a.classList.add('tied');/* measured from the words: the box of a link in a row of its own is taller than they are */const r=document.createRange(),b=(r.selectNodeContents(a),[...r.getClientRects()].pop()),s=sheet.getBoundingClientRect(),k=s.width/sheet.offsetWidth||1,f=parseFloat(getComputedStyle(a).fontSize),t=this.thread;this.lx=(b.right-s.left)/k;this.ty=(b.bottom-s.top)/k-f*.13;this.w=leafX-openX-L0-this.lx;
   t.style.transition='none';t.style.left=this.lx+'px';t.style.top=this.ty+'px';t.style.height=lw+'px';t.style.width=quiet?this.w+'px':0;t.offsetWidth;this.follow()},

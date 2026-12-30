@@ -21,6 +21,7 @@
 - 彩蛋要一看就懂，而且来自那个词本身。全站不播放声音。字母自己能演的不用 emoji（Blur、Oasis、Radiohead、指环、琴键），演不了的弹出一个 emoji（`eggs.js` 的 `emote`）。平时都是普通黑字，不做成链接。
 - 影评、乐评、游记、blog、绘画等以后放进 “Things I make”。有了内容再加入口，不放空栏目。Misc 只写喜好。
 - 已删除且不恢复：Guestbook、Blog 页、Contact 板块、微信、ORCID、ResearchGate、Notion 链接。
+- 照片和设计作品都挂在同一根绳子上，都是先看全部、再看一个：照片一个目的地一叠，作品一件一张；点开作品先看说明纸，再看图，图说写在图下面。WenruiOS 只用公开仓库 `ruaruaxu/personal-os` 的文字和图片，不碰私人数据。
 - 作者顺序、共同贡献和通讯作者标记、论文状态以用户确认为准。不公开设计作品的原始 PDF / PPT。
 
 ### 怎么更新
@@ -37,6 +38,7 @@
 | 首页论文后面的 “new!” | `_data/publications.yml` 的 `main` 部分，给那篇加 `new: true`；不再新了就删掉这一行 |
 | 首页文字、People、Working papers | `_source/src/next/text/` |
 | 艺术家、专辑、影视、图书 | `_source/src/next/` 的 `artists.txt`（名字后加 `*` 表示看过现场）、`albums.txt`、`movies.txt`、`books.txt`。来自用户豆瓣的三个“我最爱”清单 |
+| 新的设计作品 | 在 `_data/portfolio.yml` 或 `_source/src/next/places.yml` 加一条，在 `content.py` 的 `DES` 加名字和坐标，要上地图再加 `ONMAP`；没有地点的作品坐标写 `None`，挂在绳子最后 |
 | 新的拍摄地点 | 小图放进 `_source/src/next/photos/`，在 `places.yml` 加相册，在 `content.py` 的 `PICK` 加一条，在 `ORDER` 加一个目的地，或加进已有的目的地 |
 
 照片每个地点只放精选（长边 1024 像素），其余链接到 500px 相册。500px 的图片地址带签名、几天就过期，不能直接引用。

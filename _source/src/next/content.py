@@ -136,7 +136,7 @@ for i,n,lo,la,parts in ORDER:
 # ---------------------------------------------------------------- design work
 DES=[('浙江万里学院','yuyao','Zhejiang Wanli University','浙江万里学院余姚校区',121.15,30.04),('Honglian','xicheng','Honglian Primary School','Honglian Primary School Renovation',116.36,39.9),('赏徽栖乡','jinzhai','Jinzhai Housing and Wellness','赏徽栖乡',115.93,31.73),
 ('Shangsheng','changning','Shangsheng Xinsuo','Shangsheng Xinsuo Case Study',121.42,31.21),('跨界融城','shenzhen','Huanggang Border and Fulin Port','跨界融城 · 高线驿站',114.07,22.52),('屋中屋','nanjing','Room Within “Room”','屋中屋',118.8,32.06),
-('同济梦想','huocheng','Tongji Dream Classroom','同济梦想教室',80.87,44.05),('拉孜','lhatse','Lhatse Dream Classroom','拉孜梦想教室',87.63,29.09)]
+('同济梦想','huocheng','Tongji Dream Classroom','同济梦想教室',80.87,44.05),('拉孜','lhatse','Lhatse Dream Classroom','拉孜梦想教室',87.63,29.09),('WenruiOS','wenruios','WenruiOS','WenruiOS',None,None)]
 # this DOI stops at a page that asks the reader to choose between two addresses; go straight to the one for readers outside China
 DIRECT={'https://doi.org/10.19819/j.cnki.ISSN0529-1399.2023030007':'https://link.oversea.cnki.net/doi/10.19819/j.cnki.ISSN0529-1399.2023030007'}
 # On the map a work stands beside the cities I have lived in, so its name says what it is wherever it could be taken for a school
@@ -149,11 +149,11 @@ for pre,i,en,zh,lo,la in DES:
     a=next(x for x in PORT if x['title'].startswith(pre)); place=a['place'] if i!='nanjing' else 'Nanjing, China'
     lines=[l for l in a['description'].strip().split('\n') if l.strip()][1:]; ph=[]
     for k,p in enumerate(a['photos']):
-        nme=f'd-{i}-{k+1}'; w,h=save(ROOT+(p.get('image_large') or p['image']).lstrip('/'),nme,1500,74)
+        nme=f'd-{i}-{k+1}'; w,h=save(at_(p.get('image_large') or p['image']),nme,1500,74)
         t=[l for l in (p.get('description') or '').strip().split('\n') if l.strip()][1:]
         t=[x for x in t if x not in lines and x!='Completed project. Design-stage renderings shown.']
         ph.append(dict(t=p['title'],i=nme,w=w,h=h,p=' '.join(t)))
-    DESIGN.append(dict(id=i,name=en,zh='' if zh==a['title'] else zh,title=a['title'],year=a['year'],kind=a['kind'],place=place,lines=lines,link=DIRECT.get(a.get('blog_url'),a.get('blog_url')),lab=a.get('blog_label'),lon=lo,lat=la,ph=ph,on=ONMAP[i]))
+    DESIGN.append(dict(id=i,name=en,zh='' if zh==a['title'] else zh,title=a['title'],year=a['year'],kind=a['kind'],place=place,lines=lines,link=DIRECT.get(a.get('blog_url'),a.get('blog_url')),lab=a.get('blog_label'),lon=lo,lat=la,ph=ph,on=ONMAP.get(i)))
 if __name__=='__main__':
     print(len(ALB),sum(len(a['ph']) for a in ALB),sum(1 for a in ALB for p in a['ph'] if 'r' in p),len(DESIGN),sum(len(a['ph']) for a in DESIGN))
     print(HELLO);print(DO);print(THANKS);print(PEOPLE[:700]);print(NEWS[1]);print(MAIN[:900])

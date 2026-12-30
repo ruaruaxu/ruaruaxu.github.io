@@ -19,4 +19,4 @@ after.push(()=>{for(const k in LAB)LAB[k].w_=0;for(const q of MK)q.w=0;for(const
  const big=W!=seen[0]||Math.abs(H-seen[1])>120;seen=[W,H];if(!big)return;const k=quick;quick=true;
  if(photo.row){const o=photo.row,f=o.scrollLeft/Math.max(1,o.scrollWidth-o.clientWidth),q=photo.q(photo.cur);o.remove();photo.row=null;photo.cur=null;photo.open(q);photo.row.scrollLeft=f*(photo.row.scrollWidth-W)}
  if(one.on){one.show(one.L,one.i,one.base);one.el.focus({preventScroll:true})}quick=k});
-/* photographs opened from a link hang from a line that is already there */if(!still)hash().startsWith('#photographs')?set({route:3}):go({route:3},2600,ease,300);
+/* photographs opened from a link hang from a line that is already there */if(!still)hangs(hash())?set({route:3}):go({route:3},2600,ease,300);

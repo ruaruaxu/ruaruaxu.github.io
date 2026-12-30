@@ -2,7 +2,7 @@
 const marks=$('#marks'),MK=[],mouse={x:-999,y:-999,on:0};
 /* at: where the picture of a work lies beside its place, before it makes room for others */
 const WAT={xicheng:[.4,-.7],changning:[1.1,-.2],yuyao:[.9,.7],nanjing:[-.2,-.8],jinzhai:[-.9,.6],shenzhen:[-1.1,-.2],huocheng:[0,.7],lhatse:[0,.7]};
-for(const d of DESIGN)MK.push({k:'design',th:'t-work-'+d.id,b:d.hw,at:WAT[d.id],lon:d.lon,lat:d.lat,t:d.on[0],y:d.on[1],h:'#design/'+d.id,off:{xicheng:[12,-9],changning:[12,-9]}[d.id]||[0,0]});
+for(const d of DESIGN)if(d.on)MK.push({k:'design',th:'t-work-'+d.id,b:d.hw,at:WAT[d.id],lon:d.lon,lat:d.lat,t:d.on[0],y:d.on[1],h:'#design/'+d.id,off:{xicheng:[12,-9],changning:[12,-9]}[d.id]||[0,0]});
 for(const m of MK){const e=m.e=document.createElement('a');e.className='mk '+m.k;if(m.h)e.href=m.h;e.draggable=false;e.setAttribute('aria-label',m.t+', '+m.y);e.innerHTML='<i></i><img alt="" draggable="false"><span></span>';e.lastChild.innerHTML=m.t+yr(m.y);marks.append(e);e.addEventListener('focus',()=>sea.reach(e,m))}
 /* the place under a point of the window, at any stage between the flat map and the globe */
 function under(x,y){if(v.c<.004)return[v.lon+(x-v.x)/v.s,v.lat-(y-v.y)/v.s/v.q];const R=v.s/(D*v.c),X=(x-v.x)/R,Y=(v.y-y)/R/v.q,r=Math.hypot(X,Y);if(r>.88)return null;const c=Math.asin(r),f0=v.c*v.lat*D,f=Math.asin(Math.cos(c)*Math.sin(f0)+(r?Y*Math.sin(c)*Math.cos(f0)/r:0)),l=Math.atan2(X*Math.sin(c),r*Math.cos(f0)*Math.cos(c)-Y*Math.sin(f0)*Math.sin(c));return[v.lon+l/D/v.c,f/D/v.c]}
