@@ -103,14 +103,14 @@ def cov(d):
     return (n,)+Image.open(IMG+n+'.webp').size
 def artists():
     """artists.txt, sorted; "name = key" sorts a name under another spelling"""
-    L=[];NB=[]
+    L=[];NB={}
     for l in rd('artists.txt').split('\n'):
         if not l.strip() or l.startswith('#'): continue
         l,_,say=l.strip().partition(' * ('); live=bool(say) or l.endswith('*'); n,_,k=l.rstrip('* ').partition(' = ')
-        if say: n+='*'; NB.append('*'+say.rstrip(')'))
+        if say: n+='*'; NB[n]=say.rstrip(')')
         L.append((re.sub(r'^the ','',(k or n).lower()),n,live))
     han=lambda x:f'<span lang="zh-Hans">{x}</span>' if re.search('[\u4e00-\u9fff]',x) else x
-    return '<p class="artists">'+'\u00a0· '.join(f'<{"b" if live else "span"} class="nb">{han(esc(n))}</{"b" if live else "span"}>' for _,n,live in sorted(set(L)))+'</p>'+''.join(f'<p class="foot">{esc(x)}</p>' for x in NB)
+    return '<p class="artists">'+'\u00a0· '.join(f'<b class="nb cite" tabindex="0">{esc(n)}<span class="note"> {esc(NB[n])}</span></b>' if n in NB else f'<{"b" if live else "span"} class="nb">{han(esc(n))}</{"b" if live else "span"}>' for _,n,live in sorted(set(L)))+'</p>'
 ja=lambda x:re.sub(r'([\u3040-\u30ff\u4e00-\u9fff]+)',r'<span lang="ja">\1</span>',x)
 # Chinese or Japanese, told apart by the kana
 han=lambda x:ja(x) if re.search('[\u3040-\u30ff]',x) else re.sub('([\u4e00-\u9fff]+)',r'<span lang="zh-Hans">\1</span>',x)

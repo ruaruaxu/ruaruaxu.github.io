@@ -146,13 +146,13 @@ html,#leaf{scrollbar-width:none}html::-webkit-scrollbar,#leaf::-webkit-scrollbar
 .paper .entry dt{padding-right:4.6em}@media(max-width:560px){.paper .entry dt{padding-right:0}}
 .grp{font-weight:bold;margin:calc(var(--u)*.5) 0 calc(var(--u)*.2)}
 .fav[data-egg=radiohead]{position:relative;display:inline-block}.rp i{font-style:normal;display:inline-block}
-.note{position:absolute;left:-.4em;top:calc(100% + .1em);white-space:nowrap;background:#fff;color:#000;border:1px solid #000;font-size:.88em;line-height:1.5;padding:.05em .5em .1em;opacity:0;pointer-events:none;transition:opacity .3s;z-index:3}.fav:hover .note,.fav:focus-visible .note{opacity:1;transition-delay:.5s}.soon{position:relative;display:inline-block}.soon .note{left:0}.soon:hover .note,.soon:focus-visible .note{opacity:1}/* where a sentence comes from */.cite{position:relative;cursor:help;outline-offset:1px}.cite .note{left:0}.cite:hover .note,.cite:focus .note{opacity:1}@media(max-width:560px){#sheet li{position:relative}.cite{position:static}.cite .note{left:0;top:auto;margin-top:1.6em}}
+.note{position:absolute;left:-.4em;top:calc(100% + .1em);white-space:nowrap;background:#fff;color:#000;border:1px solid #000;font-size:.88em;line-height:1.5;padding:.05em .5em .1em;opacity:0;pointer-events:none;transition:opacity .3s;z-index:3}.fav:hover .note,.fav:focus-visible .note{opacity:1;transition-delay:.5s}.soon{position:relative;display:inline-block}.soon .note{left:0}.soon:hover .note,.soon:focus-visible .note{opacity:1}/* where a sentence comes from */.cite{position:relative;cursor:help;outline-offset:1px}.cite .note{left:0;font-weight:normal}.cite:hover .note,.cite:focus .note{opacity:1}@media(max-width:560px){#sheet li,.artists{position:relative}.cite{position:static}.cite .note{left:0;top:auto;margin-top:1.6em}}
 /* the music page: names in three columns, albums in two */
 .albs{columns:2;column-gap:1.8em}.alb li{break-inside:avoid;margin-bottom:calc(var(--u)*.06);padding-left:2.1em}.grp{break-after:avoid;margin-top:0}.alb+.grp{margin-top:calc(var(--u)*.5)}
 @media(max-width:560px){.albs{columns:1}}
 .artists{line-height:calc(var(--u)*1.08);text-wrap:wrap}.paper .head h3{margin-bottom:calc(var(--u)*.4)}.paper .head{column-gap:1em}.paper .head p{margin:0;width:auto;order:0}/* a short note stays beside its title, on a phone too */
 .alb [lang]{font-style:normal}
-.tab{font-weight:bold}.artists{margin-bottom:0}.foot{font-size:.88em;margin:calc(var(--u)*.3) 0 0}
+.tab{font-weight:bold}
 /* only a phone is told what it is missing */
 /* the calligraphy: beside the name and the links, flush with the right edge of the text. A phone has no room for it */
 .sign{margin:0}.sign img{position:absolute;right:var(--g);top:calc(var(--pt) + .05em);width:8.6em;height:auto}@media(max-width:1240px){.sign img{width:6.6em}}@media(max-width:560px){.sign{display:none}}

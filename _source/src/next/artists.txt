@@ -1,4 +1,4 @@
-# One artist per line, in any order; the page sorts them. A star at the end means: seen live. Words in brackets after the star become a note under the list.
+# One artist per line, in any order; the page sorts them. A star at the end means: seen live. Words in brackets after the star show when the pointer is on the name.
 Blur
 Oasis
 Radiohead
