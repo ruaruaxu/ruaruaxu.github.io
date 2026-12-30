@@ -67,8 +67,8 @@ def news(x):
 NEWS=[news(x) for x in N]
 _o='a framework for interpreting Earth embeddings with sparse representations and LLM agents!'; assert NEWS[0].count(_o)==1
 NEWS[0]=NEWS[0].replace(_o,'which uses sparse autoencoders and LLM agents to create interpretable Earth embeddings with little loss of information!')   # wording asked for by Wenrui, 2026-12-30
-assert NEWS[0].count('interactive demo</a>.')==1
-NEWS[0]=NEWS[0].replace('interactive demo</a>.','interactive demo</a>, or try <a class="nb" href="https://pypi.org/project/saearth/"><b>pip install saearth</b></a>.')
+assert NEWS[0].count('interactive website</a>.')==1
+NEWS[0]=NEWS[0].replace('interactive website</a>.','interactive website</a>, or try <a class="nb" href="https://pypi.org/project/saearth/"><b>pip install saearth</b></a>.')
 NEWS.insert(0,'<li><time datetime="2027-02">2027.02</time> <span>I will attend <a href="https://www.aag.org/events/aag2027/">AAG 2027</a> in New York, February 8–12. Happy to meet and chat if you will be there!</span></li>')   # upcoming; dates from aag.org, checked 2026-12-30
 # ---------------------------------------------------------------- homepage text
 idx=open(TEXT+'index.md').read()
@@ -102,32 +102,47 @@ def people():
 PEOPLE=re.sub(r'>([^<]+)',lambda m:'>'+re.sub('([\u4e00-\u9fff]+)',r'<span lang="zh-Hans">\1</span>',m[1]),people())
 # ---------------------------------------------------------------- photographs, in order going east from the page
 import unicodedata
-ORDER=[('Hawaii','hawaii','Hawaii',-155.4,19.55),('Point Reyes','point-reyes','Point Reyes',-122.88,38.07),('San Francisco','san-francisco','San Francisco',-122.42,37.77),('Mount Diablo','mount-diablo','Mount Diablo',-121.91,37.88),
-('Yosemite','yosemite','Yosemite',-119.56,37.75),('New Mexico','new-mexico','New Mexico',-106.17,32.78),('Milan','milan','Milan',9.19,45.46),('Lake Como','lake-como','Lake Como',9.26,46.0),('Florence','florence','Florence',11.26,43.77),
-('Siena & Verona','siena-verona','Siena &amp; Verona',11.33,43.32),('Venice','venice','Venice',12.34,45.43),('Henan','henan','Henan',112.45,34.62),('Hong Kong & Macau','hong-kong-macau','Hong Kong &amp; Macau',113.95,22.27),
-('Morphological types of Chinese urban space','chinese-urban-space','Morphological types of Chinese urban space',117.2,39.13),('Kamakura, Japan','kamakura','Kamakura',139.55,35.32),('Tokyo, Japan','tokyo','Tokyo',139.69,35.68),('Xiamen','xiamen','Xiamen',118.09,24.48)]
+# One pile is one destination: what follows "I went to". Places seen on the same outing share a pile, and every picture names its own.
+# id, name, longitude, latitude, what is in it: (title in portfolio.yml, key of its picks and files, its name beside a picture)
+ORDER=[('hawaii','Hawaii',-155.4,19.55,[('Hawaii','hawaii','')]),('bay-area','Bay Area',-122.42,37.77,[('San Francisco','san-francisco','San Francisco'),('Point Reyes','point-reyes','Point Reyes'),('Mount Diablo','mount-diablo','Mount Diablo')]),
+('yosemite','Yosemite',-119.56,37.75,[('Yosemite','yosemite','')]),('new-mexico','New Mexico',-106.17,32.78,[('New Mexico','new-mexico','')]),('milan-lake-como','Milan & Lake Como',9.19,45.46,[('Milan','milan','Milan'),('Lake Como','lake-como','')]),
+('florence-siena','Florence & Siena',11.26,43.77,[('Florence','florence','Florence'),('Siena & Verona','siena-verona','Siena')]),('venice','Venice',12.34,45.43,[('Venice','venice','')]),('henan','Henan',112.45,34.62,[('Henan','henan','')]),
+('hong-kong-macau','Hong Kong & Macau',113.95,22.27,[('Hong Kong & Macau','hong-kong-macau','')]),('tianjin-qingdao','Tianjin & Qingdao',117.2,39.13,[('Morphological types of Chinese urban space','chinese-urban-space','')]),
+('tokyo-kamakura','Tokyo & Kamakura',139.69,35.68,[('Tokyo, Japan','tokyo','Tokyo'),('Kamakura, Japan','kamakura','Kamakura')]),('xiamen','Xiamen',118.09,24.48,[('Xiamen','xiamen','')])]
+# the pile of a destination with several places shows all of them; otherwise it is the first four
+COVER={'bay-area':['san-francisco-8','point-reyes-1','mount-diablo-1','san-francisco-1'],'milan-lake-como':['lake-como-5','milan-1','lake-como-2','milan-2'],'florence-siena':['florence-1','siena-verona-1','florence-2','siena-verona-3'],
+'tokyo-kamakura':['tokyo-1','kamakura-6','tokyo-5','kamakura-2']}
+# where a destination has more than one album on 500px
+WEB500={'bay-area':'https://500px.com/p/ruaruaxu','milan-lake-como':'https://500px.com/p/ruaruaxu/galleries/2024-milan-italy'}
 # The best few of each place, in the order they hang; the first four also make the pile. All of "Personal Best" on 500px is in here.
 # The rest is one click away on 500px. (500px signs its picture addresses and lets them expire, so they cannot be linked from here.)
 PICK={'hawaii':[1,20,8,22,10,13,18,27],'point-reyes':[1,3,2,4],'san-francisco':[8,1,2,5,7],'mount-diablo':[1,4,5,2,8],'yosemite':[3,6,4,10,1,8],'new-mexico':[10,2,11,14,16,15],'milan':[1,2],'lake-como':[5,2,4,1],'florence':[1,2,6,3],'siena-verona':[1,3,2,4],'venice':[5,4,1,9,2,3],'henan':[11,10,2,13,1,14],'hong-kong-macau':[4,5,2,1],'chinese-urban-space':[2,1],'kamakura':[6,2,10,1,3],'tokyo':[1,5,11,19,16,9,24,38],'xiamen':[1,2,3,4,5,6]}
-by={a['title']:a for a in PORT}; ALB=[]
-for t,i,n,lo,la in ORDER:
-    a=by[t]; ph=[]
-    for k in [j-1 for j in PICK[i]]:
-        p=a['photos'][k]; d={'t':p['title'],'u':p['source_url']}
-        w0,h0=[int(x) for x in p['aspect'].split('/')]
-        if p['image'].startswith('http'): d.update(r=p['image'],w=1024 if w0>=h0 else round(1024*w0/h0),h=1024 if h0>w0 else round(1024*h0/w0))
-        else:
-            nme=f'{i}-{k+1}'; d['i']=nme; d['w'],d['h']=save(at_(p['image']),nme,1024,72)
-        pl=(p.get('description') or '').strip().rstrip('.')
-        if pl: d['p']=pl
-        ph.append(d)
-    ALB.append(dict(id=i,name=html.unescape(n),lon=lo,lat=la,year=a['year'],place=a['place'],url=a['source_url'],ph=ph,more='/galler' in a['source_url'] and len(ph)<a.get('total',len([p for p in a['photos'] if not p['image'].startswith('http')])),th=PICK[i][:4]))
+by={a['title']:a for a in PORT}; ALB=[]; OLD={}   # OLD: addresses of the albums before they were joined still lead to their pictures
+for i,n,lo,la,parts in ORDER:
+    ph=[]; years=[]; left=False
+    for t,key,at in parts:
+        a=by[t]; years.append(a['year'])
+        if key!=i: OLD[key]=[i,len(ph)]
+        for k in [j-1 for j in PICK[key]]:
+            p=a['photos'][k]; nme=f'{key}-{k+1}'; d={'t':p['title'],'u':p['source_url'],'i':nme}
+            d['w'],d['h']=save(at_(p['image']),nme,1024,72)
+            pl=(p.get('description') or '').strip().rstrip('.')
+            if pl: d['p']=pl
+            if at and at not in p['title']: d['s']=at
+            ph.append(d)
+        left|='/galler' in a['source_url'] and len(PICK[key])<a.get('total',len([p for p in a['photos'] if not p['image'].startswith('http')]))
+    th=COVER.get(i) or [p['i'] for p in ph[:4]]
+    ALB.append(dict(id=i,name=n,lon=lo,lat=la,year='–'.join(map(str,sorted({min(years),max(years)}))),url=WEB500.get(i) or a['source_url'],ph=ph,more=left,th=th,cov=[[p['i'] for p in ph].index(k)+1 for k in th]))
 # ---------------------------------------------------------------- design work
 DES=[('浙江万里学院','yuyao','Zhejiang Wanli University','浙江万里学院余姚校区',121.15,30.04),('Honglian','xicheng','Honglian Primary School','Honglian Primary School Renovation',116.36,39.9),('赏徽栖乡','jinzhai','Jinzhai Housing and Wellness','赏徽栖乡',115.93,31.73),
 ('Shangsheng','changning','Shangsheng Xinsuo','Shangsheng Xinsuo Case Study',121.42,31.21),('跨界融城','shenzhen','Huanggang Border and Fulin Port','跨界融城 · 高线驿站',114.07,22.52),('屋中屋','nanjing','Room Within “Room”','屋中屋',118.8,32.06),
 ('同济梦想','huocheng','Tongji Dream Classroom','同济梦想教室',80.87,44.05),('拉孜','lhatse','Lhatse Dream Classroom','拉孜梦想教室',87.63,29.09)]
 # this DOI stops at a page that asks the reader to choose between two addresses; go straight to the one for readers outside China
 DIRECT={'https://doi.org/10.19819/j.cnki.ISSN0529-1399.2023030007':'https://link.oversea.cnki.net/doi/10.19819/j.cnki.ISSN0529-1399.2023030007'}
+# On the map a work stands beside the cities I have lived in, so its name says what it is wherever it could be taken for a school
+# or an office of mine. The year is that of the work itself
+ONMAP={'yuyao':('Zhejiang Wanli University campus design',2025),'xicheng':('Honglian Primary School renovation',2024),'jinzhai':('Jinzhai housing and wellness proposal',2024),'changning':('Shangsheng Xinsuo case study',2024),
+'shenzhen':('Huanggang border and Fulin Port design',2023),'nanjing':('Room Within “Room”',2021),'huocheng':('Huocheng Dream Classroom volunteer project',2022),'lhatse':('Lhatse Dream Classroom volunteer project',2021)}
 DESIGN=[]
 for pre,i,en,zh,lo,la in DES:
     # Nanjing: confirmed by the owner, 2026-12-30
@@ -138,7 +153,7 @@ for pre,i,en,zh,lo,la in DES:
         t=[l for l in (p.get('description') or '').strip().split('\n') if l.strip()][1:]
         t=[x for x in t if x not in lines and x!='Completed project. Design-stage renderings shown.']
         ph.append(dict(t=p['title'],i=nme,w=w,h=h,p=' '.join(t)))
-    DESIGN.append(dict(id=i,name=en,zh='' if zh==a['title'] else zh,title=a['title'],year=a['year'],kind=a['kind'],place=place,lines=lines,link=DIRECT.get(a.get('blog_url'),a.get('blog_url')),lab=a.get('blog_label'),lon=lo,lat=la,ph=ph))
+    DESIGN.append(dict(id=i,name=en,zh='' if zh==a['title'] else zh,title=a['title'],year=a['year'],kind=a['kind'],place=place,lines=lines,link=DIRECT.get(a.get('blog_url'),a.get('blog_url')),lab=a.get('blog_label'),lon=lo,lat=la,ph=ph,on=ONMAP[i]))
 if __name__=='__main__':
     print(len(ALB),sum(len(a['ph']) for a in ALB),sum(1 for a in ALB for p in a['ph'] if 'r' in p),len(DESIGN),sum(len(a['ph']) for a in DESIGN))
     print(HELLO);print(DO);print(THANKS);print(PEOPLE[:700]);print(NEWS[1]);print(MAIN[:900])

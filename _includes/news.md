@@ -34,7 +34,7 @@
 </style>
 
 <ul class="news-list is-collapsed" id="news-list">
-    <li class="news-highlight"><span class="news-date">[2026.12]</span> 🌍 We released <a href="https://saearth.wenruixu.com">SAEarth</a>, a framework for interpreting Earth embeddings with sparse representations and LLM agents! Check out our <a href="https://arxiv.org/abs/2612.27330">paper</a>, <a href="https://github.com/ruaruaxu/saearth">code</a>, and <a href="https://saearth.wenruixu.com">interactive demo</a>.</li>
+    <li class="news-highlight"><span class="news-date">[2026.12]</span> 🌍 We released <a href="https://saearth.wenruixu.com">SAEarth</a>, a framework for interpreting Earth embeddings with sparse representations and LLM agents! Check out our <a href="https://arxiv.org/abs/2612.27330">paper</a>, <a href="https://github.com/ruaruaxu/saearth">code</a>, and <a href="https://saearth.wenruixu.com">interactive website</a>.</li>
     <li class="news-highlight"><span class="news-date">[2026.08]</span> 🎉 Our paper on 3D material albedo has been accepted for publication in <i><strong>Communications Earth &amp; Environment</strong></i>!</li>
     <li class="news-highlight"><span class="news-date">[2026.04]</span> 🥳 I received the Autodesk Graduate Student Research Fellowship ($15,000).</li>
     <li><span class="news-date">[2026.03]</span> 😊 I presented my research on compound heat and air pollution hazards and organized the session "Exploring Spatial, Temporal, and Social Dimensions of Multiple Climatic Hazards" at <a href="https://www.aag.org/events/aag2026/">AAG 2026</a> in San Francisco.</li>

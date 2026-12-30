@@ -937,7 +937,7 @@ layout: homepage
 
 I develop **trustworthy AI** for **environmental science, planning, and public health**. My methodological research evaluates, adapts, and interprets **vision-language models (VLMs)** and **geospatial foundation models**, with attention to their reliability and alignment with human and societal needs. My applied research measures hazards such as wildfire, extreme heat, and air pollution and assesses population exposure and health impacts, with the goal of informing planning, design, and policy. My recent work spans three areas:
 
-- **Interpreting geospatial foundation models:** SAEarth uses sparse autoencoders and LLM agents to turn Earth embeddings into verifiable concepts, with released models, interpretations, and code ([GitHub](https://github.com/ruaruaxu/saearth), [Concept Explorer](https://saearth.wenruixu.com)).
+- **Interpreting geospatial foundation models:** SAEarth uses sparse autoencoders and LLM agents to turn Earth embeddings into verifiable concepts, with released models, interpretations, and code ([GitHub](https://github.com/ruaruaxu/saearth), [interactive website](https://saearth.wenruixu.com)).
 
 - **Evaluating VLMs against human judgment:** a psychometric benchmark of spatial abilities ([ACL, 2025](https://aclanthology.org/2025.acl-long.567/)) and human aesthetic trends and biases (under review).
 

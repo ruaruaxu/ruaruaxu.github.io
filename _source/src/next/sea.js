@@ -1,9 +1,7 @@
 /* sea.js: move off the text and the map takes on color. Drag it, or turn the wheel: in, to the places; out, to the globe. */
 const marks=$('#marks'),MK=[],mouse={x:-999,y:-999,on:0};
-for(const d of DESIGN)MK.push({k:'design',lon:d.lon,lat:d.lat,t:d.name,h:'#design/'+d.id,off:{xicheng:[12,-9],changning:[12,-9]}[d.id]||[0,0]});
-for(const f of FAV)MK.push({k:'fav',lon:f.lon,lat:f.lat,t:f.t,h:f.h,egg:f.k,lang:f.lang,off:[0,0]});
-for(const b of BEEN)MK.push({k:'been',lon:b.lon,lat:b.lat,t:b.t,h:b.h,off:[0,0]});
-for(const m of MK){const e=m.e=document.createElement('a');e.className='mk '+m.k;if(m.h)e.href=m.h;e.draggable=false;if(m.lang)e.lang=m.lang;e.innerHTML='<i></i><span></span>';e.lastChild.textContent=m.t;marks.append(e);e.addEventListener('focus',()=>sea.reach(e,m))}
+for(const d of DESIGN)MK.push({k:'design',lon:d.lon,lat:d.lat,t:d.on[0],y:d.on[1],h:'#design/'+d.id,off:{xicheng:[12,-9],changning:[12,-9]}[d.id]||[0,0]});
+for(const m of MK){const e=m.e=document.createElement('a');e.className='mk '+m.k;if(m.h)e.href=m.h;e.draggable=false;if(m.lang)e.lang=m.lang;e.innerHTML='<i></i><span></span>';e.lastChild.innerHTML=m.t+yr(m.y);marks.append(e);e.addEventListener('focus',()=>sea.reach(e,m))}
 /* the place under a point of the window, at any stage between the flat map and the globe */
 function under(x,y){if(v.c<.004)return[v.lon+(x-v.x)/v.s,v.lat-(y-v.y)/v.s/v.q];const R=v.s/(D*v.c),X=(x-v.x)/R,Y=(v.y-y)/R/v.q,r=Math.hypot(X,Y);if(r>.88)return null;const c=Math.asin(r),f0=v.c*v.lat*D,f=Math.asin(Math.cos(c)*Math.sin(f0)+(r?Y*Math.sin(c)*Math.cos(f0)/r:0)),l=Math.atan2(X*Math.sin(c),r*Math.cos(f0)*Math.cos(c)-Y*Math.sin(f0)*Math.sin(c));return[v.lon+l/D/v.c,f/D/v.c]}
 /* The page has two sizes. Scrolled out to the globe and back, it shrinks and grows on one and the same way. Once the map itself is moved or
@@ -44,14 +42,16 @@ const sea={on:0,gone:0,aim:1,fresh:0,v:[0,0],goal:null,ink:0,
    if(A.some(p=>Math.abs(w180(p.lon-g_[0]))*s<W*.3&&Math.abs(g_[1]-p.lat)*s*Q<H*.3))T=null;else{const p=A.reduce((a,b)=>off(b)<off(a)?b:a);if(off(p)<W*.1)T=p}}}
   this.shrink();this.to(d,W/2,y,0,T)},
  to(d,x,y,aim=1,T=null){/* one turn of the wheel keeps to the place it began on, also past the flat world, which stands where it must *//* or a place is brought to the middle on the way (end) */this.end=T&&[x,y];if(T){this.held=[T.lon,T.lat];const q=P(T.lon,T.lat);if(!still&&q[2]>.1)[x,y]=q}else if(this.goal===null||Math.hypot(x-this.px,y-this.py)>4)this.held=under(x,y);this.aim=aim;this.goal=clamp(d,-1,Math.log(5));this.px=x;this.py=y;if(still){this.dive(this.goal,x,y,aim);this.goal=null}wake()},
- /* pins of what I like and what I have designed; a name is written only where there is room */
- place(m){const g_=ramp(.85,1,m.p),on=Math.max(S.at,g_)*(1-S.hang),globe=m.b>.5;marks.style.visibility=on>.02?'visible':'hidden';marks.style.opacity=on;if(on<=.02)return;const B=[],hit=b=>B.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]),fs=parseFloat(root.style.getPropertyValue('--f'));
+ /* what I have designed belongs with the cities I have lived in, and is written by the same rules: a name wherever there is room, and the year when near. The cities come first.
+    A city is a dot, a work a small square */
+ near:false,
+ place(m){const near=S.at>.5&&m.b<.5&&S.z>2.2;if(near!=this.near){this.near=near;root.classList.toggle('near',near);for(const k in LAB)LAB[k].w_=0;for(const q of MK)q.w=0;wake()}const g_=ramp(.85,1,m.p),on=Math.max(S.at,g_)*(1-S.hang),globe=m.b>.5;marks.style.visibility=on>.02?'visible':'hidden';marks.style.opacity=on;if(on<=.02)return;const B=[],hit=b=>B.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]),fs=parseFloat(root.style.getPropertyValue('--f'));
   for(const id in LAB){const l=LAB[id];if(l.e.style.visibility!='visible')continue;const s=l.e.lastChild,w=l.w_||(l.w_=s.offsetWidth),h=s.offsetHeight;if(l.cut)B.push([l.x-6,l.y-6,l.x+6,l.y+6]);else B.push((l.now||l.side)=='n'?[l.x-w-6,l.y-h-10,l.x+8,l.y+6]:(l.now||l.side)=='w'?[l.x-w-10,l.y-h/2-2,l.x+6,l.y+h/2+6]:[l.x-6,l.y-6,l.x+w+10,l.y+h])}const home=B.length;if(last_&&!globe&&!(last_.card>.5)){const w=(CW/2+GUT)*last_.k;B.push([last_.X-w,last_.Y,last_.X+w,last_.Y+Hp*last_.k])}
-  for(const q of PL)if(q.o>.3)B.push([q.x-44*q.k,q.y,q.x+44*q.k,q.y+84*q.k]);
-  const L=MK.map(q=>{const p=P(q.lon,q.lat),x=p[0]+q.off[0],y=p[1]+q.off[1];return{q,x,y,z:p[2],d:globe?Math.hypot(x-(mouse.on?mouse.x:v.x),y-(mouse.on?mouse.y:v.y)):0}});if(globe)L.sort((a,b)=>a.d-b.d);
+  for(const q of PL)if(q.o>.3){B.push([q.x-44*q.k,q.y,q.x+44*q.k,q.y+84*q.k]);if(q.hh>q.b*q.k+4)B.push([q.x-q.nw/2,q.y+q.b*q.k,q.x+q.nw/2,q.y+q.hh])}
+  const o=sun(),L=MK.map(q=>{const p=P(q.lon,q.lat),x=p[0]+q.off[0],y=p[1]+q.off[1];return{q,x,y,z:p[2],d:globe?Math.hypot(x-(mouse.on?mouse.x:v.x),y-(mouse.on?mouse.y:v.y)):0}});if(globe)L.sort((a,b)=>a.d-b.d);
   for(const l of L){const e=l.q.e,over=e.matches(':hover,:focus-visible');let vis=(globe?l.z>.3:l.z>0)&&(over||l.x>-6&&l.x<W+6&&l.y>-6&&l.y<H+6);if(vis&&B.slice(0,home).some(c=>l.x+4>c[0]&&l.x-4<c[2]&&l.y+4>c[1]&&l.y-4<c[3])&&!over)vis=0;e.style.visibility=vis?'':'hidden';if(!vis)continue;e.style.transform=`translate(${l.x}px,${l.y}px)`;
-   const w=(l.q.w||(l.q.w=e.lastChild.offsetWidth))+10,h=fs*1.3;let s='';if(!globe||over||l.d<(mouse.on?110:R1*.42))for(const[k,b]of[['e',[l.x+6,l.y-h/2,l.x+6+w,l.y+h/2]],['w',[l.x-w-6,l.y-h/2,l.x-6,l.y+h/2]],['s',[l.x-w/2,l.y+5,l.x+w/2,l.y+5+h]],['n',[l.x-w/2,l.y-5-h,l.x+w/2,l.y-5]]])if(!hit(b)&&(desk||b[0]>0&&b[2]<W)){s=k;B.push(b);break}
-   const c='mk '+l.q.k+' '+(s||'e hush');if(e.className!=c)e.className=c}}};
+   const w=(l.q.w||(l.q.w=e.lastChild.offsetWidth))+10,h=fs*1.3;let s='';for(const[k,b]of[['e',[l.x+6,l.y-h/2,l.x+6+w,l.y+h/2]],['w',[l.x-w-6,l.y-h/2,l.x-6,l.y+h/2]],['s',[l.x-w/2,l.y+5,l.x+w/2,l.y+5+h]],['n',[l.x-w/2,l.y-5-h,l.x+w/2,l.y-5]]])if(!hit(b)&&(desk||b[0]>0&&b[2]<W)){s=k;B.push(b);break}
+   const c='mk '+l.q.k+' '+(s||'e hush')+(isNight(l.q.lon,l.q.lat,o)?' night':'');if(e.className!=c)e.className=c}}};
 /* the keyboard may reach a name outside the window; the layers themselves never scroll */
 for(const el of[marks,$('#piles')])el.addEventListener('scroll',()=>{el.scrollLeft=el.scrollTop=0});
 /* color follows the hand: the farther it has moved over the map, the more there is */

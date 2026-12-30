@@ -6,10 +6,9 @@ b64=lambda f:base64.b64encode(open(f,'rb').read()).decode()
 prof=dict(PROFILES); TH=os.environ.get('SITE_TH','build/pacific/th/')
 nav=f'<p class="nav"><a href="#publications">Publications</a> <a href="#design">Design</a> <a href="#photographs">Photographs</a> <a href="{CV}">CV</a></p>'
 for a in ALB:
-    a['cov']=list(range(1,len(a['th'])+1))
     for k in a['th']:
-        f=TH+f"{a['id']}-{k}.webp"
-        if not os.path.exists(f): im=Image.open(IMG+f"{a['id']}-{k}.webp").convert('RGB'); im.thumbnail((240,240),Image.LANCZOS); im.save(f,quality=72,method=6)
+        f=TH+k+'.webp'
+        if not os.path.exists(f): im=Image.open(IMG+k+'.webp').convert('RGB'); im.thumbnail((240,240),Image.LANCZOS); im.save(f,quality=72,method=6)
 RYM,LB,DB='https://rateyourmusic.com/~ruaruaxu','https://letterboxd.com/ruaruaxu/','https://www.douban.com/people/xycf/'
 # plain words; some of them do something when they are pointed at (eggs.js). My lists are linked further on in the same line
 def fav(k,t): return f'<span class="fav" data-egg="{k}">{t}</span>'
@@ -88,9 +87,6 @@ VD=f'variants/{KEY_}/' if KEY_ else ''; css=open(VD+'page.css').read() if VD and
 for w_ in('regular','bold'): css=css.replace(f'zh-{w_}.woff2',f'zh-{w_}.woff2?v={os.path.getsize(ROOT+"assets/pacific/zh-"+w_+".woff2")}')   # a new font file gets a new address, so no browser keeps the old one
 extra=open(VD+'extra.js').read() if VD and os.path.exists(VD+'extra.js') else ''
 if VD and os.path.exists(VD+'main.py'): exec(open(VD+'main.py').read(),globals())
-FAV=[]
-# places I have been to that have no photographs here yet (from the map of the old site): a dot and a name
-BEEN=[dict(t='Yokohama',lon=139.64,lat=35.44),dict(t='Taiyuan',lon=112.55,lat=37.87),dict(t='Datong',lon=113.30,lat=40.08),dict(t='Mount Wutai',lon=113.59,lat=39.01)]
 full=lambda X,Q:''.join(pub(x,shot(q,LFIGS,'publications') if q.get('image') else '<span class="shot"></span>') for x,q in zip(X,Q))
 curl=lambda s:re.sub(r'(?<![\w.,!?])"(?=\w)','“',s).replace('"','”').replace("'",'’')
 for d in DESIGN:
@@ -127,7 +123,7 @@ LEAVES={'publications':f'<h2 tabindex="-1">Publications</h2><p>†Equal contribu
 'design':'<h2 tabindex="-1">Design</h2>'+''.join(f'<figure class="work"><figcaption><a href="#design/{d["id"]}">{esc(d["name"])}</a>{" <span lang=zh-Hans>"+d["zh"]+"</span>" if d["zh"] else ""}<br>{d["year"]}, {esc(d["kind"])}, {esc(d["place"])}</figcaption><a href="#design/{d["id"]}" tabindex="-1" aria-hidden="true"><img data-img="{cov(d)[0]}" width="{cov(d)[1]}" height="{cov(d)[2]}" alt=""></a></figure>' for d in DESIGN)}
 TPL=''.join(f'<template id="t-{k}">{v}</template>' for k,v in LEAVES.items())
 def b64s(): 
-    th=''.join(f'<script type="text/plain" id="t-{a["id"]}-{k}">{b64(TH+a["id"]+"-"+str(k)+".webp")}</script>' for a in ALB for k in a['th'])
+    th=''.join(f'<script type="text/plain" id="t-{k}">{b64(TH+k+".webp")}</script>' for a in ALB for k in a['th'])
     return th+''.join(f'<script type="text/plain" id="p-{f[:-5]}">{b64(IMG+f)}</script>' for f in sorted(os.listdir(IMG)) if f.endswith('.webp'))
 JS=''.join(f"<script>{rd(f)}</script>" for f in ('map.js','site.js','sea.js','photo.js','leaf.js','boot.js','eggs.js'))
 BODY=main()
@@ -137,7 +133,7 @@ page=f'''<!DOCTYPE html>
 <canvas id="sea" aria-label="A map of the world. The arrow keys move it."></canvas><div id="pins"></div><div id="marks"></div>
 <div id="world"><div id="stick"><main id="sheet">{BODY}<i id="thread"></i><svg id="seam" aria-hidden="true"><defs><linearGradient id="dusk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"></linearGradient></defs><path/><path/></svg></main></div></div>
 <div id="pull" aria-hidden="true"><span class="to l">←</span> <span class="kp">Drag the ocean</span> <span class="em">🌊</span> <span class="to">→</span></div><div id="leaf" hidden><section class="paper"></section></div><div id="piles"></div><div id="one" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Photograph"><img alt=""><div class="cap"></div></div><div id="read" aria-hidden="true"><i></i></div><button id="more" type="button"><span class="kp">Keep scrolling</span> <span class="em" aria-hidden="true">🌏</span><br><span aria-hidden="true">↓</span></button><div id="tools"><span id="zoom"><button type="button" data-z="-1" aria-label="Zoom out"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 6H12"/></svg></button><button type="button" data-z="1" aria-label="Zoom in"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 6H12M6 0V12"/></svg></button></span><a id="all" href="#photographs" style="display:none">[All photographs]</a><button id="back" type="button">[Back to the page]</button></div>
-{TPL}<script type="application/json" id="status">{rd('status.json')}</script><script>const COAST={COAST},ALB={J(ALB)},DESIGN={J(DESIGN)},FIGS={J(FIGS)},LFIGS={J(LFIGS)},FAV={J(FAV)},BEEN={J(BEEN)};</script>{b64s()}{JS}<script>{extra}</script></body></html>'''
+{TPL}<script type="application/json" id="status">{rd('status.json')}</script><script>const COAST={COAST},ALB={J(ALB)},OLD={J(OLD)},DESIGN={J(DESIGN)},FIGS={J(FIGS)},LFIGS={J(LFIGS)};</script>{b64s()}{JS}<script>{extra}</script></body></html>'''
 if '--site' in sys.argv:
     # the version to publish: the same page, with its pictures as separate files that load only when they are needed
     DST=os.environ.get('SITE_OUT','handoff/site').rstrip('/')+'/'; AS='assets/pacific/'
@@ -147,7 +143,7 @@ if '--site' in sys.argv:
     out=page.replace('<meta name="robots" content="noindex">',head,1).replace(b64s(),'',1); i=out.index('const blobs={};function pic(n){'); j=out.index('\n',i)
     out=out[:i]+f"const pic=n=>n?'{AS}'+(n[0]=='t'?'th/':'img/')+n.slice(2)+'.webp':'';"+out[j:]
     assert 'noindex' not in out and 'type="text/plain"' not in out
-    need={'img/':{p['i'] for a in ALB for p in a['ph']}|{q['i'] for d in DESIGN for q in d['ph']}|{cov(d)[0] for d in DESIGN}|{q['i'] for q in FIGS+LFIGS},'th/':{f"{a['id']}-{k}" for a in ALB for k in a['th']}}
+    need={'img/':{p['i'] for a in ALB for p in a['ph']}|{q['i'] for d in DESIGN for q in d['ph']}|{cov(d)[0] for d in DESIGN}|{q['i'] for q in FIGS+LFIGS},'th/':{k for a in ALB for k in a['th']}}
     for d,f in (('img/',IMG),('th/',TH)):
         os.makedirs(DST+AS+d,exist_ok=True)
         if os.path.abspath(f)!=os.path.abspath(DST+AS+d): [shutil.copy(f+x+'.webp',DST+AS+d+x+'.webp') for x in need[d]]

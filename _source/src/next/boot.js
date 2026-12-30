@@ -15,7 +15,7 @@ live.push(()=>{progress();return 0});leaf.el.addEventListener('scroll',progress,
 {let d=null;const move=e=>{if(d===null)return;const r=readEl.getBoundingClientRect(),l=leaf.el;l.scrollTop=clamp((e.clientY-d-r.top)/(r.height-box.offsetHeight),0,1)*(l.scrollHeight-l.clientHeight)};
  readEl.addEventListener('pointerdown',e=>{const r=box.getBoundingClientRect();d=e.clientY>=r.top&&e.clientY<=r.bottom?e.clientY-r.top:r.height/2;readEl.setPointerCapture(e.pointerId);e.preventDefault();move(e)});readEl.addEventListener('pointermove',move);for(const k of['pointerup','pointercancel'])readEl.addEventListener(k,()=>d=null)}
 /* a new window size: everything that is open is laid out again where it was */
-after.push(()=>{for(const k in LAB)LAB[k].w_=0;for(const q of MK)q.w=0;if(leaf.key){leaf.tie(leaf.a,1)}
+after.push(()=>{for(const k in LAB)LAB[k].w_=0;for(const q of MK)q.w=0;for(const q of PL)q.nw=q.nh=0;if(leaf.key){leaf.tie(leaf.a,1)}
  const big=W!=seen[0]||Math.abs(H-seen[1])>120;seen=[W,H];if(!big)return;const k=quick;quick=true;
  if(photo.row){const o=photo.row,f=o.scrollLeft/Math.max(1,o.scrollWidth-o.clientWidth),q=photo.q(photo.cur);o.remove();photo.row=null;photo.cur=null;photo.open(q);photo.row.scrollLeft=f*(photo.row.scrollWidth-W)}
  if(one.on){one.show(one.L,one.i,one.base);one.el.focus({preventScroll:true})}quick=k});

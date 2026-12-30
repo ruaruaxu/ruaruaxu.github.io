@@ -42,7 +42,7 @@ $$('#sheet [data-egg="rua"]').forEach(e=>{const t=e.textContent;let d=0,x=0,s=0,
 /* point at where I am: the color comes at once, and with it the night as it is right now */
 const nowEl=LAB.now.e.lastChild;nowEl.style.pointerEvents='auto';nowEl.addEventListener('pointerenter',e=>{if(e.pointerType=='touch')return;sea.ink=1;wake()});
 /* the portrait was taken in Siena */
-const me=$('.me');if(me){me.style.cursor='pointer';me.addEventListener('click',()=>visit('#photographs/siena-verona'))}
+const me=$('.me');if(me){me.style.cursor='pointer';me.addEventListener('click',()=>visit('#photographs/florence-siena'))}
 /* the tab keeps Berkeley time while you are away */
 const title=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?$('#now').textContent.replace(/\.$/,'')+' in '+here.place:title});
 /* the three doors in Misc: they show themselves once when they come into view, and again whenever the pointer is anywhere on their lines */
