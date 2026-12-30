@@ -6,10 +6,14 @@ for(const b of BEEN)MK.push({k:'been',lon:b.lon,lat:b.lat,t:b.t,h:b.h,off:[0,0]}
 for(const m of MK){const e=m.e=document.createElement('a');e.className='mk '+m.k;if(m.h)e.href=m.h;e.draggable=false;if(m.lang)e.lang=m.lang;e.innerHTML='<i></i><span></span>';e.lastChild.textContent=m.t;marks.append(e);e.addEventListener('focus',()=>{if(sea.on&&e.matches(':focus-visible'))sea.look(m.lon,m.lat)})}
 /* the place under a point of the window, at any stage between the flat map and the globe */
 function under(x,y){if(v.c<.004)return[v.lon+(x-v.x)/v.s,v.lat-(y-v.y)/v.s/v.q];const R=v.s/(D*v.c),X=(x-v.x)/R,Y=(v.y-y)/R/v.q,r=Math.hypot(X,Y);if(r>.88)return null;const c=Math.asin(r),f0=v.c*v.lat*D,f=Math.asin(Math.cos(c)*Math.sin(f0)+(r?Y*Math.sin(c)*Math.cos(f0)/r:0)),l=Math.atan2(X*Math.sin(c),r*Math.cos(f0)*Math.cos(c)-Y*Math.sin(f0)*Math.sin(c));return[v.lon+l/D/v.c,f/D/v.c]}
-const sea={on:0,fresh:0,v:[0,0],goal:null,ink:0,
- enter(){if(this.on)return;const p=pullAt(scrollY);this.on=1;this.ink=1;this.goal=null;this.moved=0;root.classList.add('atsea');gliding++;glide.busy=0;go({at:1},900);
-  if(p){this.fresh=1;set({far:p,ox:0,oy:0,z:1,slon:0,slat:0});scrollTo(0,E);if(p>.9)this.to(-1,W/2,H/2)}else{this.fresh=0;if(!desk&&!S.oy)go({oy:Math.max(0,(90-this.la0())*s0*Q-cy)},900)}},
- leave(){if(!this.on&&!S.ox&&!S.oy&&!S.far)return;this.on=0;this.ink=0;this.goal=null;this.m=null;root.classList.remove('atsea');this.v=[0,0];if(scrollY>E)scrollTo(0,E);const o={ox:0,oy:0,z:1,at:0,far:0};if(S.hang>.98)set({...o,slon:0,slat:0,ink:0});else go(o,1100)},
+/* The page has two sizes. Scrolled out to the globe and back, it shrinks and grows on one and the same way. Once the map itself is moved or
+   zoomed by its buttons, the page stays the small sheet on the Pacific, until it is clicked, zoomed into, or left by "Back to the page".
+   A short pull at the map, up to PULLED pixels, does not count yet. */
+const PULLED=120;
+const sea={on:0,gone:0,aim:1,fresh:0,v:[0,0],goal:null,ink:0,
+ enter(){if(this.on)return;const p=pullAt(scrollY);this.on=1;this.ink=1;this.goal=null;this.gone=0;root.classList.add('atsea');gliding++;glide.busy=0;go({at:1},900);
+  if(p){this.fresh=1;set({far:p,chip:0,ox:0,oy:0,z:1,slon:0,slat:0});scrollTo(0,E);if(p>.9)this.to(-1,W/2,H/2)}else{this.fresh=0;if(!desk&&!S.oy)go({oy:Math.max(0,(90-this.la0())*s0*Q-cy)},900)}},
+ leave(){if(!this.on&&!S.ox&&!S.oy&&!S.far)return;this.on=0;this.ink=0;this.goal=null;this.m=null;root.classList.remove('atsea');this.v=[0,0];if(scrollY>E)scrollTo(0,E);const o={ox:0,oy:0,z:1,at:0,far:0,chip:0};if(S.hang>.98)set({...o,slon:0,slat:0,ink:0});else go(o,1100)},
  la0:()=>mix(TOPLAT,ENDLAT,clamp(scrollY/E,0,1)),
  by(dx,dy){const u=s0*Q*S.z,per=360*s0*S.z;let x=S.ox+dx;if(x>per/2)x-=per;if(x<-per/2)x+=per;const la=this.la0(),hi=(84-la)*u-cy,lo=H-cy-(la+78)*u;set({ox:x,oy:clamp(S.oy+dy,Math.min(lo,0),Math.max(hi,0))})},
  /* from now on the center of the window is what is kept */
@@ -21,9 +25,12 @@ const sea={on:0,fresh:0,v:[0,0],goal:null,ink:0,
  /* move the map under the hand; the same at every depth */
  pan(dx,dy){if(!S.far)return this.by(dx,dy);const lon=v.lon-dx/v.s,lat=clamp(v.lat+dy/v.s/v.q,-80,80);set({slon:w180(lon-LONC),slat:lat-GLAT});this.look(lon,lat)},
  /* change depth and keep the place under the pointer where it is. While fresh, the way back to the page is exactly the way out */
- dive(d,x=W/2,y=H/2){d=clamp(d,-1,Math.log(5));const c0=this.depth(),far0=S.far,paper=far0>0&&d>=0&&onPaper(x,y)>=0;if(d<0&&!far0&&!S.ox&&!S.oy&&S.z==1)this.fresh=1;const g_=this.fresh||d<0&&d<c0?null:under(x,y);if(d<0){if(!S.far&&!this.fresh){const[a,b]=this.center();set({slon:w180(a-LONC),slat:clamp(b,desk?-40:5,50)-GLAT})}set({z:1,far:-d})}else set({far:0,z:Math.exp(d)});
+ dive(d,x=W/2,y=H/2,aim=1){d=clamp(d,-1,Math.log(5));const c0=this.depth(),far0=S.far,paper=aim&&far0>0&&d>=0&&onPaper(x,y)>=0;if(d<0&&!far0&&!S.ox&&!S.oy&&S.z==1&&!S.chip)this.fresh=1;const g_=this.fresh||d<0&&d<c0?null:under(x,y);if(d<0){if(!S.far&&!this.fresh){const[a,b]=this.center();set({slon:w180(a-LONC),slat:clamp(b,desk?-40:5,50)-GLAT})}set({z:1,far:-d})}else set({far:0,z:Math.exp(d)});
+  if(!this.fresh&&!paper&&d>c0&&(d>.02||far0>0))this.shrink();
   if(g_){cam();const q=proj(v)(...g_),most=v.c<.004?1e4:60;if(q[2]>.1)this.pan(clamp(x-q[0],-most,most),clamp(y-q[1],-most,most))}else if(!this.fresh)this.by(0,0);if((this.fresh&&far0>0||paper)&&d>=0&&this.on){this.fresh=0;this.goal=null;this.home=performance.now();setTimeout(()=>{if(this.on)leaveTo()},0)}},
- to(d,x,y){this.goal=clamp(d,-1,Math.log(5));this.px=x;this.py=y;if(still){this.dive(this.goal,x,y);this.goal=null}wake()},
+ /* on the globe the page is small already, so there nothing is seen to change */
+ shrink(){if(S.chip||T.chip&&T.chip.b)return;if(S.far>.6)set({chip:1});else/* after the blue line has left the text */go({chip:1},600,ease,(1-S.at)*560)},
+ to(d,x,y,aim=1){this.aim=aim;this.goal=clamp(d,-1,Math.log(5));this.px=x;this.py=y;if(still){this.dive(this.goal,x,y,aim);this.goal=null}wake()},
  /* pins of what I like and what I have designed; a name is written only where there is room */
  place(m){const g_=ramp(.85,1,m.p),on=Math.max(S.at,g_)*(1-S.hang),globe=m.b>.5;marks.style.visibility=on>.02?'visible':'hidden';marks.style.opacity=on;if(on<=.02)return;const B=[],hit=b=>B.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]),fs=parseFloat(root.style.getPropertyValue('--f'));
   for(const id in LAB){const l=LAB[id];if(l.e.style.visibility!='visible')continue;const s=l.e.lastChild,w=l.w_||(l.w_=s.offsetWidth),h=s.offsetHeight;if(l.cut)B.push([l.x-6,l.y-6,l.x+6,l.y+6]);else B.push((l.now||l.side)=='n'?[l.x-w-6,l.y-h-10,l.x+8,l.y+6]:(l.now||l.side)=='w'?[l.x-w-10,l.y-h/2-2,l.x+6,l.y+h/2+6]:[l.x-6,l.y-6,l.x+w+10,l.y+h])}const home=B.length;if(last_&&!globe&&!(last_.card>.5)){const w=(CW/2+GUT)*last_.k;B.push([last_.X-w,last_.Y,last_.X+w,last_.Y+Hp*last_.k])}
@@ -33,13 +40,13 @@ const sea={on:0,fresh:0,v:[0,0],goal:null,ink:0,
    const w=(l.q.w||(l.q.w=e.lastChild.offsetWidth))+10,h=fs*1.3;let s='';if(!globe||over||l.d<(mouse.on?110:R1*.42))for(const[k,b]of[['e',[l.x+6,l.y-h/2,l.x+6+w,l.y+h/2]],['w',[l.x-w-6,l.y-h/2,l.x-6,l.y+h/2]],['s',[l.x-w/2,l.y+5,l.x+w/2,l.y+5+h]],['n',[l.x-w/2,l.y-5-h,l.x+w/2,l.y-5]]])if(!hit(b)&&(desk||b[0]>0&&b[2]<W)){s=k;B.push(b);break}
    const c='mk '+l.q.k+' '+(s||'e hush');if(e.className!=c)e.className=c}}};
 /* color follows the hand: the farther it has moved over the map, the more there is */
-addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const d=mouse.on?Math.hypot(e.clientX-mouse.x,e.clientY-mouse.y):0;mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=1;if(sea.on){sea.moved+=d;return wake()}const t=e.target;if(t.closest&&t.closest('#sea,#piles,#marks,#pins')){if(S.open<.5)sea.ink=Math.min(1,sea.ink+Math.min(d,60)/460)}else sea.ink=0;wake()},{passive:true});
+addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const d=mouse.on?Math.hypot(e.clientX-mouse.x,e.clientY-mouse.y):0;mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=1;if(sea.on)return wake();const t=e.target;if(t.closest&&t.closest('#sea,#piles,#marks,#pins')){if(S.open<.5)sea.ink=Math.min(1,sea.ink+Math.min(d,60)/460)}else sea.ink=0;wake()},{passive:true});
 document.documentElement.addEventListener('mouseleave',()=>{mouse.on=0;if(!sea.on)sea.ink=0;wake()});
 live.push(()=>{const d=sea.ink-S.ink;if(Math.abs(d)<.004){S.ink=sea.ink;return 0}S.ink+=still?d:clamp(d*.07,-.03,.045);return 1});
-live.push(()=>{if(sea.goal===null)return 0;const c=sea.depth(),d=sea.goal-c;if(Math.abs(d)<.002){sea.dive(sea.goal,sea.px,sea.py);sea.goal=null;return 0}let n=c+d*.2;if(c*n<0)n=c>0?-1e-4:0;sea.dive(n,sea.px,sea.py);return 1});
+live.push(()=>{if(sea.goal===null)return 0;const c=sea.depth(),d=sea.goal-c;if(Math.abs(d)<.002){sea.dive(sea.goal,sea.px,sea.py,sea.aim);sea.goal=null;return 0}let n=c+d*.2;if(c*n<0)n=c>0?-1e-4:0;sea.dive(n,sea.px,sea.py,sea.aim);return 1});
 /* one hand on the water */
 const hand=new Map;let drag=null,pinch=0,quiet=0,rolled=0;addEventListener('scroll',()=>{rolled=performance.now();/* scrolled all the way out: from here the wheel is a zoom */if(!sea.on&&(scrollY-E)/PULL>.985&&S.hang<.01&&!S.open)visit('#map')},{passive:true});
-for(const b of $$('#zoom button'))b.onclick=()=>{if(!sea.on)visit('#map');sea.fresh=0;sea.to((sea.goal===null?sea.depth():sea.goal)+ +b.dataset.z,W/2,H*.49)};
+for(const b of $$('#zoom button'))b.onclick=()=>{if(!sea.on)visit('#map');sea.fresh=0;sea.to((sea.goal===null?sea.depth():sea.goal)+ +b.dataset.z,W/2,H*.49,0)};
 const mode=()=>S.hang>.5?'line':'sea';
 cv.addEventListener('pointerdown',e=>{if(e.button)return;cv.setPointerCapture(e.pointerId);hand.set(e.pointerId,[e.clientX,e.clientY]);drag={X:0,Y:0,d:0,m:mode(),k:e.pointerType,t:performance.now()};sea.v=[0,0];sea.m=null;pinch=0;cv.classList.add('held')});
 /* pins, prints and names lie on the water: a drag may start on them too */
@@ -51,7 +58,7 @@ cv.addEventListener('pointermove',e=>{if(!drag)return hover(e);if(drag.late)retu
  drag.X+=dx;drag.Y+=dy;drag.d+=Math.abs(dx)+Math.abs(dy);if(drag.d<5)return;
  if(drag.k=='touch'&&drag.m=='sea'&&!sea.on&&(scrollY>E||Math.abs(drag.X)<8||Math.abs(drag.X)<Math.abs(drag.Y)*1.5)){sea.v=[0,0];return}
  sea.v=[mix(sea.v[0],dx,.5),mix(sea.v[1],dy,.5)];drag.t=performance.now();push(drag.m,dx,dy,drag.k)});
-function push(m,dx,dy,kind){if(m=='line')photo.by(dx);else{if(!sea.on)visit('#map');sea.goal=null;sea.fresh=0;sea.pan(dx,dy)}}
+function push(m,dx,dy,kind){if(m=='line')photo.by(dx);else{if(!sea.on)visit('#map');sea.goal=null;sea.fresh=0;sea.pan(dx,dy);sea.gone+=Math.hypot(dx,dy);if(sea.gone>PULLED)sea.shrink()}}
 function release(e){hand.delete(e.pointerId);pinch=0;if(!drag||hand.size)return;const d=drag;drag=null;cv.classList.remove('held');cv.blur();if(e.type=='pointercancel')sea.v=[0,0];else if(d.d<5)tap(e);else if(performance.now()-d.t<60&&!still){sea.m=d.m;sea.kind=d.k}else sea.v=[0,0];wake()}
 cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',release);
 live.push(()=>{if(drag||!sea.m)return 0;const a=sea.v;if(Math.hypot(...a)<.15||sea.m!=mode()){sea.m=null;return 0}push(sea.m,a[0],a[1],sea.kind);sea.v=[a[0]*.94,a[1]*.94];return 1});
@@ -59,7 +66,7 @@ cv.addEventListener('dblclick',e=>{if(mode()=='line'||onPaper(e.clientX,e.client
 addEventListener('wheel',e=>{const el=e.target;if(el.closest('.row,#one,#leaf'))return;const k=e.deltaMode?18:1,dx=e.deltaX*k,dy=e.deltaY*k,side=Math.abs(dx)>Math.abs(dy)*1.3,now=performance.now();
  if(S.hang>.5){e.preventDefault();photo.by(-(side?dx:dy));return}
  if(!sea.on&&scrollY>E+2)return;
- const zoom=()=>{e.preventDefault();/* pointing at a place on the finished globe, and not at the page: go there */if(sea.fresh&&dy<0&&S.far>.9&&sea.moved>60&&onPaper(e.clientX,e.clientY)<0&&under(e.clientX,e.clientY)){sea.fresh=0;sea.sync()}const c=sea.goal===null?sea.depth():sea.goal,w=-clamp(dy,-80,80)*(e.ctrlKey?.012:.0028);sea.to(c+w*(c<0||c==0&&w<0?.6:1),e.clientX,e.clientY)};
+ const zoom=()=>{e.preventDefault();const c=sea.goal===null?sea.depth():sea.goal,w=-clamp(dy,-80,80)*(e.ctrlKey?.012:.0028);sea.to(c+w*(c<0||c==0&&w<0?.6:1),e.clientX,e.clientY)};
  /* over the text at its own size the wheel is for reading */
  if(sea.on&&el.closest('#sheet')&&Math.abs(sea.depth())<.03&&sea.goal===null&&!e.ctrlKey){sea.home=now;leaveTo();return}
  /* the rest of the same turn of the wheel belongs to the page */
@@ -67,12 +74,12 @@ addEventListener('wheel',e=>{const el=e.target;if(el.closest('.row,#one,#leaf'))
  if(sea.on){if(side){e.preventDefault();sea.fresh=0;push(mode(),-dx,-dy*.3)}else zoom();return}
  if(S.open>.02)return;if(el.closest('#sea,#piles,#marks,#pins')&&(e.ctrlKey||S.ink>.42&&now-rolled>400&&!side)){visit('#map');zoom();return}
  if(now-quiet>160)sea.acc=0;quiet=now;if(side){e.preventDefault();sea.acc=(sea.acc||0)+Math.abs(dx);if(sea.acc>40){visit('#map');sea.by(-dx,0)}}},{passive:false});
-cv.tabIndex=0;cv.addEventListener('keydown',e=>{if(e.metaKey||e.altKey||e.ctrlKey)return;const d={ArrowLeft:[70,0],ArrowRight:[-70,0],ArrowUp:[0,70],ArrowDown:[0,-70]}[e.key],m=mode();if(d&&(m!='sea'||sea.on||d[0])){e.preventDefault();push(m,...d)}else if(m!='line'&&'+=-'.includes(e.key)){e.preventDefault();if(!sea.on)visit('#map');sea.to((sea.goal===null?sea.depth():sea.goal)+(e.key=='-'?-.34:.34),W/2,H/2)}});
+cv.tabIndex=0;cv.addEventListener('keydown',e=>{if(e.metaKey||e.altKey||e.ctrlKey)return;const d={ArrowLeft:[70,0],ArrowRight:[-70,0],ArrowUp:[0,70],ArrowDown:[0,-70]}[e.key],m=mode();if(d&&(m!='sea'||sea.on||d[0])){e.preventDefault();push(m,...d)}else if(m!='line'&&'+=-'.includes(e.key)){e.preventDefault();if(!sea.on)visit('#map');sea.to((sea.goal===null?sea.depth():sea.goal)+(e.key=='-'?-.34:.34),W/2,H/2,0)}});
 /* what the pointer is near: the blue line, or the small page */
 const near=(x,y,r=9)=>{if(S.hang>.01||pull>.02||S.at>.5||S.open>.5)return-1;const f=string(performance.now()),N=LEGS[2].length/2-1;let a=f(0);for(let i=1;i<=N;i++){const b=f(i),l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,t=clamp(((x-a[0])*(b[0]-a[0])+(y-a[1])*(b[1]-a[1]))/l/l,0,1);if(Math.hypot(a[0]+t*(b[0]-a[0])-x,a[1]+t*(b[1]-a[1])-y)<r)return(i-1+t)/N;a=b}return-1};
-function onPaper(x,y){if(last_&&last_.card>.5&&v.c<=.99&&S.hang<.01){const w=(CW/2+GUT)*last_.k,t=(y-last_.Y)/(last_.k*Hp),turn=360*v.s;let dx=x-last_.X;dx-=turn*Math.round(dx/turn);return Math.abs(dx)<w&&t>0&&t<1?t:-1}
+function onPaper(x,y){if(last_&&(last_.card>.5||S.chip>.5)&&v.c<=.99&&(S.hang<.01||S.hang>.9&&S.row<.1)){const w=(CW/2+GUT)*last_.k,t=(y-last_.Y)/(last_.k*Hp),turn=360*v.s;let dx=x-last_.X;dx-=turn*Math.round(dx/turn);return Math.abs(dx)<w&&t>0&&t<1?t:-1}
  if(v.c>.99&&S.hang<.01){const h1=2*R1*Math.sin(34*D),dx=(x-v.x)/R1,dy=-(y-v.y)/R1,r=Math.hypot(dx,dy);if(r>=1)return-1;const c=Math.asin(r),f0=v.lat*D,la=Math.asin(Math.cos(c)*Math.sin(f0)+(r?dy*Math.sin(c)*Math.cos(f0)/r:0))/D,lo=v.lon+Math.atan2(dx*Math.sin(c),r*Math.cos(f0)*Math.cos(c)-dy*Math.sin(f0)*Math.sin(c))/D,k=h1/Hp,hw=(CW+2*GUT)/2*k/v.s+1,hh=Hp/2*k/v.s;if(Math.abs(w180(lo-LONC))>hw||Math.abs(la-GLAT)>hh+1)return-1;return clamp(.5-(la-GLAT)/hh/2,0,1)}
- if(S.hang>.9&&S.row<.1){const g=photo.page();if(Math.abs(x-g.x)<Math.max(18,g.k*CW/2+8)&&y>g.y&&y<g.y+g.k*Hp+6)return clamp((y-g.y)/(g.k*Hp),0,1)}return-1}
+ return-1}
 function hover(e){const f=near(e.clientX,e.clientY,S.bunt>.5?26:8);cv.style.cursor=f>=0||onPaper(e.clientX,e.clientY)>=0?'pointer':'';photo.bunt(f>=0,f)}
 cv.addEventListener('pointerleave',()=>photo.bunt(0));
 /* The small page works like a map of the page: click a part of it and you land there. */

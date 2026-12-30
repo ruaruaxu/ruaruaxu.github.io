@@ -1,13 +1,16 @@
 /* site.js: the page is a sheet of paper on the Pacific, and one blue line runs through everything:
    the underline of a link, the way from Hefei to Berkeley, and the string that the photographs hang on. */
 const cv=$('#sea'),g=cv.getContext('2d',{alpha:false}),sheet=$('#sheet'),stick=$('#stick'),world=$('#world'),pins=$('#pins'),back=$('#back'),root=document.documentElement;
-/* BOT: where the end of the page comes to rest in the window. REST: how much of the pull is a pause in which nothing moves yet */
-let BOT=.44;const REST=.37,pullAt=y=>Math.min(1,Math.max(0,((y-E)/PULL-REST)/(1-REST)));
+/* BOT: where the end of the page is in the window when its last line has been read. The page does not stop there: it goes on with the wheel
+   (slide), slower and slower, while it begins to shrink. Both follow from p, how far the page is pulled out, so the way back is the same */
+let BOT=.44;const pullAt=y=>clamp((y-E)/PULL,0,1),slide=p=>H*.26*(1-Math.exp(-p*PULL/(H*.26)));
+/* how far the small sheet drifts, in degrees east and north, and at what depth it has arrived */
+const DRIFT=[45,-30,.5];
 const Q=1.25,LONC=175.2,TOPLAT=36,ENDLAT=-10,GLAT=8,BLUE='#00e';
 const HOME={hefei:[117.23,31.82],shanghai:[121.47,31.23],beijing:[116.41,39.9],berkeley:[-122.26,37.87]},LEGS=[great(HOME.hefei,HOME.shanghai,8),great(HOME.shanghai,HOME.beijing,16),great(HOME.beijing,HOME.berkeley,180)];
 
 /* Everything that moves is a number in S, and go() moves it. */
-const S={ink:0,far:0,open:0,hang:0,row:0,at:0,ox:0,oy:0,z:1,bunt:0,slon:0,slat:0,lx:0,fly:1,route:still?3:0},T={},live=[],after=[];
+const S={ink:0,far:0,chip:0,open:0,hang:0,row:0,at:0,ox:0,oy:0,z:1,bunt:0,slon:0,slat:0,lx:0,fly:1,route:still?3:0},T={},live=[],after=[];
 let LONP=175.2,GUT,LW,W,H,dpr,desk,s0,CW,L0,cy,Hp,E,PULL,R1,ly,TOP,openX,leafX,lw,v={},P=null,pull=0,words=null,raf=0;
 const wake=()=>{if(!raf)raf=requestAnimationFrame(loop)};
 function go(o,ms=700,e=ease,wait=0){if(still)ms=wait=0;const n=performance.now()+wait;for(const k in o)T[k]={a:null,b:o[k],n,ms,e};wake();return new Promise(r=>setTimeout(r,ms+wait+(ms?20:0)))}
@@ -24,17 +27,23 @@ function size(){const hold=W&&sea.on&&!S.far?sea.center():null;W=root.clientWidt
  const gap=Math.round(W*.036);LW=desk?Math.round(Math.min(CW,W-CW-gap-W*.05)):CW;lw=1;openX=desk?Math.round((W-CW-LW-gap)/2)-L0:-W;leafX=desk?L0+openX+CW+gap:L0;
  for(const[k,x]of Object.entries({f:f.toFixed(3),u:Math.round(f*1.45),cw:CW,lw:LW,l:L0,x:leafX,g:GUT,pt:desk?Math.round(f*2.2):Math.round(f*1.1)}))st.setProperty('--'+k,x+'px');world.style.paddingTop=TOP+'px';
  ly=Math.round(clamp(H*.13,84,132));st.setProperty('--ly',ly+'px');
- Hp=sheet.offsetHeight;seam.fit();BOT=desk?.44:.58;root.style.setProperty('--end',Math.round(H*BOT)+'px');PULL=H*2.55;E=TOP+Hp-H*BOT;stick.style.top=-(Hp-H*BOT)+'px';world.style.height=TOP+Hp+PULL+H*(1-BOT)+'px';R1=Math.min(H*.405,W*.44);words=null;for(const f of after)f();if(hold)sea.look(...hold);wake()}
+ Hp=sheet.offsetHeight;seam.fit();BOT=desk?.44:.58;root.style.setProperty('--end',Math.round(H*BOT)+'px');PULL=H*2.85;E=TOP+Hp-H*BOT;stick.style.top=-(Hp-H*BOT)+'px';world.style.height=TOP+Hp+PULL+H*(1-BOT)+'px';R1=Math.min(H*.405,W*.44);words=null;for(const f of after)f();if(hold)sea.look(...hold);wake()}
 
 /* ---- the camera: where the map is, and where the sheet lies on it ---- */
 const blend=(a,b,h)=>({lon:a.lon+w180(b.lon-a.lon)*h,lat:mix(a.lat,b.lat,h),s:Math.exp(mix(Math.log(a.s),Math.log(b.s),h)),c:mix(a.c,b.c,h),x:mix(a.x,b.x,h),y:mix(a.y,b.y,h),q:mix(a.q,b.q,h)});
-function cam(){const y=scrollY,t=clamp(y/E,0,1),p=pull=Math.max(pullAt(y),S.far),z=ramp(0,.56,p),b=ramp(.42,.82,p),sW=Math.min(W/352,H/205),m=S.z,ox=S.ox+S.open*openX,oy=S.oy;
- v={lon:LONP,lat:mix(TOPLAT,ENDLAT,t),s:s0*m,c:0,x:W/2+ox,y:cy+oy,q:Q};let k=m,X=W/2+(L0+CW/2-W/2)*m+ox,Y=cy+(H*BOT+Math.max(0,E-y)-Hp-cy)*m+oy;
+function cam(){const y=scrollY,t=clamp(y/E,0,1),p=pull=Math.max(pullAt(y),S.far),d=slide(p),z=ramp(.06,.58,p),b=ramp(.42,.82,p),sW=Math.min(W/352,H/205),m=S.z,ox=S.ox+S.open*openX,oy=S.oy;
+ v={lon:LONP,lat:mix(TOPLAT,ENDLAT,t)+(ENDLAT-TOPLAT)*d/E,s:s0*m,c:0,x:W/2+ox,y:cy+oy,q:Q};let k=m,X=W/2+(L0+CW/2-W/2)*m+ox,Y=cy+(H*BOT+Math.max(0,E-y)-d-Hp-cy)*m+oy;
  v.lon=w180(v.lon-(v.x-W/2)/v.s);v.x=W/2;   // the map is cut opposite the middle of the window
  if(p>0){const y1=H*.49,turn=sea.on?1:ramp(.6,.95,p);v.lat+=(v.y-y1)/(v.s*v.q);v.y=y1;const lon1=LONC+S.slon*turn,lat1=clamp(GLAT+S.slat*turn,-85,85);
   v.s=mix(Math.exp(mix(Math.log(v.s),Math.log(sW),z)),R1*D,b);v.lat=mix(v.lat,lat1,z);v.lon=v.lon+w180(lon1-v.lon)*z;v.q=mix(Q,1,z);v.c=b>0?.0001+b*.9999:0;
   const h1=2*R1*Math.sin(34*D),B0=Y+k*Hp;k=Math.exp(mix(Math.log(k),Math.log(h1/Hp),z));X=mix(X,v.x+w180(LONC-v.lon)*v.s,z);Y=mix(B0,v.y+(v.lat-GLAT)*v.s*v.q+h1/2,z)-k*Hp}
- if(S.hang>0){const h=S.hang,L=photo.view(),pg=photo.page();v=blend(v,L,h);if(v.c<.004)v.c=0;k=Math.exp(mix(Math.log(k),Math.log(pg.k),h));X=mix(X,pg.x,h);Y=mix(Y,pg.y,h)}
+ /* closer than the page's own size the page would cover Japan: there it stays the small sheet it is on the globe, and grows with the map */
+ if(S.chip>0){const h=S.chip,k1=v.s*2*Math.sin(34*D)/D/Hp,
+   /* closer still, it drifts out of the way to the emptiest water there is, first south and then east, so that it never passes over Hawaii.
+      Where it is depends on the depth alone: going out again it comes back along the same way */
+   t=clamp(Math.log(m)/DRIFT[2],0,1),lon1=LONC+DRIFT[0]*ramp(.3,1,t),lat1=GLAT+DRIFT[1]*ramp(0,.55,t);
+  k=Math.exp(mix(Math.log(k),Math.log(k1),h));X=mix(X,v.x+w180(lon1-v.lon)*v.s,h);Y=mix(Y,v.y+(v.lat-lat1)*v.s*v.q-k1*Hp/2,h)}
+ if(S.hang>0){/* under the photographs too the page is the small sheet on the Pacific */const h=S.hang,L=photo.view();v=blend(v,L,h);if(v.c<.004)v.c=0;const k1=v.s*2*Math.sin(34*D)/D/Hp;k=Math.exp(mix(Math.log(k),Math.log(k1),h));X=mix(X,v.x+w180(LONC-v.lon)*v.s,h);Y=mix(Y,v.y+(v.lat-GLAT)*v.s*v.q-k1*Hp/2,h)}
  return{p,z,b,k,X,Y}}
 
 /* ---- drawing ---- */
@@ -59,7 +68,7 @@ const seam={el:$('#seam'),w:0,y:0,
   const u=parseFloat(root.style.getPropertyValue('--u')),dr=u*.6,top=m.Y+this.y-dr*.5,hw=CW/2+GUT,a=P(...HOME.beijing),b=P(...HOME.berkeley),of=q=>{const A=Math.abs(q[0]-m.X),B=Math.max(q[1]-top,dr*2);return{A,B,p:Math.log(dr/B)/Math.log(hw/A)}},l=of(a),r=of(b);
   this.at=x=>{const q=x<m.X?l:r;return top+q.B*clamp(Math.abs(x-m.X)/q.A,0,1)**q.p};
   /* the portrait hangs just under it */
-  if(this.w>.9){const x0=m.X-CW/2+mine.offsetLeft-GUT+$('.hi',sheet).offsetLeft,low=this.at(x0),mid=this.at(x0+mine.offsetWidth/2);mine.style.setProperty('--mt',(low-m.Y-$('.hi',sheet).offsetTop+1).toFixed(1)+'px');mine.style.setProperty('--peg',(low-mid+9).toFixed(1)+'px')}},
+  if(this.w>.9){const x0=m.X-CW/2+mine.offsetLeft-GUT+$('.hi',sheet).offsetLeft,low=this.at(x0),mid=this.at(x0+mine.offsetWidth/2);mine.style.setProperty('--mt',(low-m.Y-$('.hi',sheet).offsetTop+1).toFixed(1)+'px');mine.style.setProperty('--peg',(low-mid+14).toFixed(1)+'px')}},
  /* the part that lies on the paper */
  draw(m,f,N,k,ink){const o=ramp(.55,1,this.w);this.el.style.opacity=o;if(!o)return;const L=m.X-CW/2-GUT;let d='';for(let i=0;i<=N*k;i++){const q=f(i);if(q[0]<L-40||q[0]>L+CW+2*GUT+40)continue;d+=(d?'L':'M')+(q[0]-L).toFixed(1)+' '+(q[1]-m.Y).toFixed(1)}if(d!=this.d){this.d=d;for(const p of $$('path',this.el))p.setAttribute('d',d)}this.el.lastChild.style.opacity=ink},
  dusk(o){const g=$('#dusk'),w=CW+2*GUT,s=[];let was=null;for(let i=0;i<=80;i++){const n=isNight(LONC+(i/80-.5)*w/s0,52,o);if(n!==was){if(was!==null)s.push([i/80,was]);s.push([i/80,n]);was=n}}s.push([1,was]);g.setAttribute('x2',w);g.innerHTML=s.map(([a,n])=>`<stop offset="${a}" stop-color="${INK.nroute}" stop-opacity="${n?1:0}"/>`).join('')}};
@@ -75,16 +84,17 @@ function rope(n){const N=LEGS[2].length/2-1,f=string(n);g.lineWidth=lw;
 /* the ink: color comes into the map as you move over it, and it is all there when the globe is */
 const inkNow=m=>Math.max(S.ink,ramp(.08,.5,m.p),S.hang);
 function frame(n){const m=cam(),o=sun(),ink=inkNow(m),dark=1-S.hang;P=proj(v);seam.set(m);g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.fillStyle='#fff';g.fillRect(0,0,W,H);g.lineJoin='round';g.lineCap='butt';
- let land,night;if(ink>.004){g.globalAlpha=ink;g.fillStyle=water.fill(g,v,dpr);g.fill(seaShape(P,v));land=landShape(v,W,H);g.fillStyle=INK.land;g.fill(land,'evenodd');g.globalAlpha=1}
- g.strokeStyle='#000';g.lineWidth=.65;coast(g,P,v,W,H);g.strokeStyle=BLUE;rope(n);
- if(ink*dark>.004){night=nightShape(P,v,o);g.save();g.clip(night);g.globalAlpha=ink*dark;g.fillStyle=INK.nsea;g.fillRect(0,0,W,H);g.fillStyle=water.p;g.fillRect(0,0,W,H);g.fillStyle=INK.nland;g.fill(land,'evenodd');g.globalAlpha=1;g.strokeStyle='#000';g.lineWidth=.65;coast(g,P,v,W,H);g.strokeStyle=INK.nroute;if(ink>.5||dark<1){g.globalAlpha=ramp(.3,.8,ink)*dark;lw=2;rope(n);lw=1}g.restore();g.globalAlpha=1}
+ const shore=coastPath(P,v,W,H);let land,night;if(ink>.004){g.globalAlpha=ink;g.fillStyle=water.fill(g,v,dpr);g.fill(seaShape(P,v));land=landShape(v,W,H);g.fillStyle=INK.land;g.fill(land,'evenodd');g.globalAlpha=1}
+ g.strokeStyle='#000';g.lineWidth=.65;g.stroke(shore);g.strokeStyle=BLUE;rope(n);
+ if(ink*dark>.004){night=nightShape(P,v,o);g.save();g.clip(night);g.globalAlpha=ink*dark;g.fillStyle=INK.nsea;g.fillRect(0,0,W,H);g.fillStyle=water.p;g.fillRect(0,0,W,H);g.fillStyle=INK.nland;g.fill(land,'evenodd');g.globalAlpha=1;g.strokeStyle='#000';g.lineWidth=.65;g.stroke(shore);g.strokeStyle=INK.nroute;if(ink>.5||dark<1){g.globalAlpha=ramp(.3,.8,ink)*dark;lw=2;rope(n);lw=1}g.restore();g.globalAlpha=1}
  /* away from its own size the page is an abstract card; at night it turns over, and its blue links are yellow */
- const card=(m.p>0?1-ramp(.42,.7,m.k):0)*(S.hang<.02?1:0),inked=card>0;if(inked){g.globalAlpha=card;paper(m,0);if(night){g.save();g.clip(night);g.globalAlpha=card*Math.max(ink*dark,.001);paper(m,1);g.restore()}g.globalAlpha=1}m.card=card;last_=m;
+ /* the card is whole under the page before the words begin to fade, so the map never shows through */
+ const as=m.p>0||S.chip>0||S.hang>0?1:0,/* it leaves when one album is opened */gone=1-ramp(0,.4,S.row),card=as*(1-ramp(.42,.6,m.k)),under=as*gone*(1-ramp(.6,.72,m.k));if(under>0){g.globalAlpha=under;paper(m,0);if(night){g.save();g.clip(night);g.globalAlpha=under*Math.max(ink*dark,.001);paper(m,1);g.restore()}g.globalAlpha=1}m.card=card;last_=m;
  if(m.b>.7&&S.hang<.3){g.globalAlpha=ramp(.7,1,m.b);g.strokeStyle='#000';g.lineWidth=1;g.beginPath();g.arc(v.x,v.y,v.s/D/v.c,0,7);g.stroke();g.globalAlpha=1}
 {const N=LEGS[2].length/2-1;seam.draw(m,string(n),N,clamp(S.route-2,0,1),ink*dark)}
  const X0=L0+CW/2,Y0=H*BOT+Math.max(0,E-scrollY)-Hp,tx=m.X-X0,ty=m.Y-Y0,off=Math.abs(tx)>.01||Math.abs(ty)>.01||m.k!=1;
- sheet.style.transform=off?`translate(${tx}px,${ty}px) scale(${m.k})`:'';sheet.style.opacity=1-card;sheet.style.visibility=card>.99?'hidden':'';
- root.classList.toggle('far',m.p>.5&&S.hang<.5);const small=m.p>.05||S.hang>.05;if(sheet.inert!=small)sheet.inert=small;
+ sheet.style.transform=off?`translate(${tx}px,${ty}px) scale(${m.k})`:'';sheet.style.opacity=(1-card)*gone;{/* the edge of the card is there as soon as the page leaves its own size */const e=as?Math.max(ramp(1,.9,m.k),S.chip):0;sheet.style.outline=e>.01?`${(.7/m.k).toFixed(2)}px solid rgba(0,0,0,${e.toFixed(2)})`:''}sheet.style.visibility=(1-card)*gone<.01?'hidden':'';
+ root.classList.toggle('far',m.p>.5&&S.hang<.5);const small=m.p>.1||S.hang>.05||S.chip>.05;if(sheet.inert!=small)sheet.inert=small;
  
  /* on the resting page a far place is told beside Berkeley, where its line sets out; on the map it stands where it is */
  const stay=m.p<.1&&S.at<.5,seen_=(x,y)=>x>(desk?L0+CW+GUT+60:W*.5)&&x<W-6&&y>10&&y<H-50,near_=trip&&Math.hypot(LAB.now.lat-37.9,w180(LAB.now.lon+122.3))<5;
@@ -105,7 +115,7 @@ if(location.protocol.startsWith('http'))fetch('status.json',{cache:'no-store'}).
 /* ---- addresses: every state of the page has one, so Back works ---- */
 const trail=[];let from=null,last=null,kept=null;
 const hash=()=>{try{return decodeURIComponent(location.hash)}catch(e){return''}};
-function route(){const h=hash();if(h===last)return;const was=last;last=h;/* the view of the map is kept while a sheet or a figure is open */if(was=='#map'&&h&&h!='#map'&&!h.startsWith('#photographs'))kept={ox:S.ox,oy:S.oy,z:S.z,far:S.far,slon:S.slon,slat:S.slat,y:scrollY,fresh:sea.fresh};if(trail[trail.length-2]===h)trail.pop();else if(trail[trail.length-1]!==h)trail.push(h);const[a,b,c]=h.slice(1).split('/');
+function route(){const h=hash();if(h===last)return;const was=last;last=h;/* the view of the map is kept while a sheet or a figure is open */if(was=='#map'&&h&&h!='#map'&&!h.startsWith('#photographs'))kept={ox:S.ox,oy:S.oy,z:S.z,far:S.far,chip:S.chip,slon:S.slon,slat:S.slat,y:scrollY,fresh:sea.fresh};if(trail[trail.length-2]===h)trail.pop();else if(trail[trail.length-1]!==h)trail.push(h);const[a,b,c]=h.slice(1).split('/');
  if(leaf.has(a)){photo.hide();sea.leave();leaf.show(a,b,c)}else{leaf.hide();if(a=='figure'){photo.hide();sea.leave();one.show(FIGS,b-1,'#figure/',$(`.shot[href="#figure/${b|0}"] img`))}else if(a=='photographs')photo.show(b,c);else{photo.hide();if(!a)kept=null;if(a=='map'||a=='globe'){sea.enter();if(a=='map'&&kept&&!was.startsWith('#photographs')){const{y,fresh,...o}=kept;kept=null;scrollTo(0,y);sea.fresh=fresh;go(o,900)}if(a=='globe'){sea.fresh=1;sea.to(-1)}}else sea.leave()}}}
 function visit(h,replace){if(!replace&&h===hash())return;history[replace?'replaceState':'pushState'](null,'',h||location.pathname+location.search);if(replace)trail.pop();route()}
 function up(){const h=hash();if(trail.length>1)history.back();else visit(h.includes('/')?h.replace(/\/[^/]*$/,''):'',1)}
@@ -117,6 +127,6 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 addEventListener('keydown',e=>{if(e.key!='Escape')return;if(hash())up();else if(one.on)one.hide();else if(pull>.3)home()});
 /* at the end of the page: there is more below */
 const more=$('#more');more.onclick=()=>glide(E+PULL,2600);
-function hint(m){const y=scrollY,o=leaf.key||S.open>.02||S.hang>.02||S.at>.02||one.on?0:ramp(E-H*.12,E-H*.02,y)*(1-ramp(0,.05,m.p));more.style.opacity=o;more.style.visibility=o>.02?'visible':'hidden'}
+function hint(m){const y=scrollY,o=leaf.key||S.open>.02||S.hang>.02||S.at>.02||one.on?0:ramp(E-H*.12,E-H*.02,y)*(1-ramp(.03,.13,m.p));more.style.translate=`0 ${-slide(m.p)}px`;more.style.opacity=o;more.style.visibility=o>.02?'visible':'hidden'}
 let gliding=0;function glide(y,ms=900){y=clamp(y,0,E+PULL);if(still||!ms){scrollTo(0,y);return Promise.resolve()}const a=scrollY,n=performance.now(),id=++gliding;glide.busy=1;return new Promise(r=>{const end=()=>{if(id==gliding)glide.busy=0;r()};(function f(t){if(id!=gliding){glide.busy=0;return r()}const p=clamp((t-n)/ms,0,1);scrollTo(0,mix(a,y,ease(p)));p<1?requestAnimationFrame(f):end()})(n)})}
 for(const t of['wheel','touchstart','pointerdown'])addEventListener(t,()=>gliding++,{passive:true});

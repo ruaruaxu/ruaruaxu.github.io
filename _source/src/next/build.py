@@ -37,7 +37,7 @@ def me():
     """The portrait, cropped a little closer. It is set exactly as tall as the paragraph beside it."""
     im=Image.open('build/assets/me.webp').convert('RGB').crop((150,96,868,898)); b=io.BytesIO(); im.save(b,'webp',quality=86,method=6)
     return '<img class="me" src="data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()+'" alt="Wenrui Xu with a camera in Siena">'
-def pub(x,fig=''):
+def pub(x,fig='',new=False):
     t,a,v=re.match(r'<li><span class="t">(.*?)</span><br><span class="au">(.*?)</span><br>(.*)</li>',tidy(x),re.S).groups()
     v,_,l=v.partition(' <span class="ln">'); l,_,f=l.partition('</span>'); v=v.replace('<span class="v">','').replace('</span>',''); f=f.strip()
     l=re.sub(r'(</a>|</button>) (<a|<button)',r'\1, \2',l); a=', '.join(re.sub(r'(?<=\w) (?=\w)','\u00a0',n) for n in a.split(', '))
@@ -45,6 +45,7 @@ def pub(x,fig=''):
     # the title leads to the paper's own page: DOI first, then arXiv; without either it stays plain text
     to=re.search(r'<a href="([^"]+)">DOI</a>',l) or re.search(r'<a href="([^"]+)">arXiv</a>',l)
     if to: t=f'<a class="ti_" href="{to[1]}">{t}</a>'
+    if new: t+=' <span class="new">New</span>'   # "new: true" in publications.yml, on the homepage only
     return f'<div class="entry{" pic" if fig else ""}"><dt>{t}</dt><dd>{a}<br>{v.strip()}{f"<br><span class=ln>{l}</span>" if l else ""}{f}</dd>{fig}</div>'
 FIGS=[]; LFIGS=[]   # figures on the page, and in the full list
 def shot(p,L=None,to='figure'):
@@ -57,14 +58,14 @@ def dated(L): return ''.join(re.sub(r'<li>(<time.*?</time>) <span>(.*)</span></l
 def main():
     T=tidy; D=T(DO); k=D.index(' My methodological'); r=D.index(' My recent work'); body=re.sub('</?b>','',D[k+1:r]);
     keep=lambda h:re.sub(r'(<a [^>]*>)([^<]{1,24})(</a>)',lambda m:m[1]+m[2].replace(' ','\u00a0')+m[3],T(h)); links=' '.join(f'<a class="br" href="{h}">[{n}]</a>' for n,h in PROFILES[1:] if n not in('ORCID','ResearchGate'))
-    pubs=''.join(pub(x,shot(q) if q.get('image') else '') for x,q in zip(lis(MAIN),P['main'])); news=dated(NEWS[:5])
+    pubs=''.join(pub(x,shot(q) if q.get('image') else '',q.get('new')) for x,q in zip(lis(MAIN),P['main'])); news=dated(NEWS[:5])
     return f'''<h1>Wenrui Xu <span lang="zh-Hans">徐文睿</span></h1>
 <p class="nav"><span class="nb">wenruixu(at)outlook(dot)com</span> {links} <a class="br" href="{CV}"><b>[CV]</b></a></p>
 <div class="hi"><p>{T(HELLO)}</p><p>{D[:k]}</p><p>{body}</p><span class="mine">{me()}</span></div>
 <p>{D[r+1:]}</p>
 <ul>{''.join(f'<li>{T(x)}</li>' for x in AREAS)}</ul>
 <p>{T(PREV)}</p>
-<p>{T(THANKS).replace('<a href="#people"','<a class="nb br" href="#people"').replace('My collaborators','[<span class=\"em\" aria-hidden=\"true\">💙</span>My collaborators').replace('mentors</a>','mentors]</a>').rstrip('.')}</p>
+<p>{T(THANKS).replace('<a href="#people"','<a class="nb br" href="#people"').replace('My collaborators','[<span class="em" aria-hidden="true">💙</span>My collaborators').replace('mentors</a>','mentors]</a>').rstrip('.')}</p>
 <div class="head"><h2>Selected publications</h2><p>†Equal contribution, *Corresponding author</p><a class="all br" href="#publications">[<span class="em" aria-hidden="true">📚</span>All publications]</a></div>
 <dl>{pubs}</dl>
 <h2>News</h2>
@@ -115,7 +116,7 @@ LEAVES={'publications':f'<h2 tabindex="-1">Publications</h2><p>†Equal contribu
 TPL=''.join(f'<template id="t-{k}">{v}</template>' for k,v in LEAVES.items())
 def b64s(): 
     th=''.join(f'<script type="text/plain" id="t-{a["id"]}-{k}">{b64(TH+a["id"]+"-"+str(k)+".webp")}</script>' for a in ALB for k in a['th'])
-    return th+''.join(f'<script type="text/plain" id="p-{f[:-5]}">{b64(IMG+f)}</script>' for f in sorted(os.listdir(IMG)))
+    return th+''.join(f'<script type="text/plain" id="p-{f[:-5]}">{b64(IMG+f)}</script>' for f in sorted(os.listdir(IMG)) if f.endswith('.webp'))
 JS=''.join(f"<script>{rd(f)}</script>" for f in ('map.js','site.js','sea.js','photo.js','leaf.js','boot.js','eggs.js'))
 BODY=main()
 page=f'''<!DOCTYPE html>
