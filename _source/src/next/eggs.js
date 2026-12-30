@@ -9,11 +9,11 @@ const POP={up:[[0,.2,0,.3,0],[0,-.15,1,1.15,.2],[0,0,1,1,.32],[0,0,1,1,.8],[0,-.
  fly:[[0,.25,0,.8,0],[.12,.05,1,1,.12],[.88,-.45,1,1,.86],[1,-.6,0,.9,1]],
  slide:[[0,.12,0,1,0],[.1,.12,1,1,.1],[.5,.12,1,1,.5],[.62,-.4,1,1,.62,-18],[.74,.12,1,1,.74],[.9,.12,1,1,.9],[1,.12,0,1,1]]};
 function emote(e,ch,how,ev,ms=1500){const R=[...e.getClientRects()],r=ev&&R.find(q=>ev.clientY>=q.top-2&&ev.clientY<=q.bottom+2)||R[0],across=how=='fly'||how=='slide',f=parseFloat(getComputedStyle(e).fontSize),i=document.createElement('i');if(!r)return;
- i.className='pop';i.textContent=ch;i.setAttribute('aria-hidden','true');i.style.fontSize=f*.95+'px';i.style.left=(across?r.left:how=='rise'?r.left+r.width/2:clamp(ev?ev.clientX:0,r.left+f*.5,r.right-f*.5))+'px';i.style.top=r.top+'px';document.body.append(i);
+ i.className='pop';i.textContent=ch;i.setAttribute('aria-hidden','true');i.style.fontSize=f*.95+'px';i.style.left=(across?r.left:how=='rise'?r.left+r.width/2:clamp(ev?ev.clientX:r.left+r.width/2,r.left+f*.5,r.right-f*.5))+'px';i.style.top=r.top+'px';document.body.append(i);
  const at=(x,y,o,k,t,a=0,b=1)=>({transform:`translate(-50%,-85%) translate(${(across?x*r.width:x*f).toFixed(1)}px,${(y*f).toFixed(1)}px) rotate(${a}deg) scale(${k})`,opacity:o,filter:`brightness(${b})`,offset:t});
  if(still){i.style.transform=at(across?.5:0,0,1,1,0).transform;setTimeout(()=>i.remove(),1100);return}
  i.animate(POP[how].map(p=>at(...p)),{duration:ms,easing:'ease-out',fill:'both'}).onfinish=()=>i.remove()}
-for(const[k,ch,how,ms]of[['velvet','🍌','rock'],['nmh','✈️','fly',1900],['mitty','🛹','slide',1900],['yiyi','📷','flash'],['guitar','🎸','rock'],['spicy','🌶️','rock']])$$(`#sheet [data-egg="${k}"]`).forEach(e=>{let t=0;e.addEventListener('pointerenter',v=>{const n=performance.now();if(n-t<(ms||1500))return;t=n;emote(e,ch,how,v,ms)});e.addEventListener('click',()=>{})});
+for(const[k,ch,how,ms]of[['velvet','🍌','rock'],['nmh','✈️','fly',1900],['mitty','🛹','slide',1900],['yiyi','📷','flash'],['guitar','🎸','rock'],['spicy','🌶️','rock']])$$(`#sheet [data-egg="${k}"]`).forEach(e=>{let t=0;e.addEventListener('pointerenter',v=>{const n=performance.now();if(n-t<(ms||1500))return;t=n;const at=$('.at',e);emote(at||e,ch,how,at?null:v,ms)});e.addEventListener('click',()=>{})});
 /* phones show what happens on hover only for things that can be tapped */
 $$('#sheet .fav').forEach(e=>e.addEventListener('click',()=>{}));
 /* there is one ring */
@@ -27,7 +27,8 @@ $$('#sheet [data-egg="radiohead"]').forEach(e=>{const w=e.textContent,to=[4,7,1,
  const L=$$('.rp i',e);let busy=0;const run=()=>{if(busy||still)return;busy=1;const x=L.map(i=>i.offsetLeft+i.offsetWidth/2);let end;L.forEach((i,k)=>{const d=x[to[k]]-x[k],T=2300,b=.52+k*.05,far=`translate(${d}px,${k%2?-3:3}px) rotate(${(k%3-1)*9}deg)`;end=i.animate([{transform:'none',offset:0,easing:'cubic-bezier(.4,0,.2,1)'},{transform:far,offset:.24},{transform:far,offset:b-.1,easing:'cubic-bezier(.3,0,.2,1)'},{transform:'none',offset:b},{transform:'none',offset:1}],{duration:T})});end.onfinish=()=>busy=0};
  e.addEventListener('pointerenter',run);e.addEventListener('focus',run)});
 /* the dot of the i is the ball: the letter gives it up while the ball is in play */
-$$('#sheet [data-egg="tennis"]').forEach(e=>{e.innerHTML='tenn<span class="ti"><b>i</b><u aria-hidden="true">ı</u><i aria-hidden="true"></i></span>s';e.addEventListener('click',()=>{})});
+/* the whole sentence sets it off, and it happens at the word (.at); where a sentence has several, each word has its own */
+$$('#sheet [data-egg="tennis"] .at').forEach(e=>{e.innerHTML='tenn<span class="ti"><b>i</b><u aria-hidden="true">ı</u><i aria-hidden="true"></i></span>s';e.addEventListener('click',()=>{})});
 /* the letters are the keys, black and white in the order of a real keyboard: two black ones, then three.
    A space is a key too, so that the keyboard has no holes */
 $$('#sheet [data-egg="piano"]').forEach(e=>{let n=0;e.innerHTML=e.textContent.split(/(\s+)/).map(w=>w.trim()?`<span class="kw">${[...w].map(c=>`<i${[1,3,6,8,10].includes(n++%12)?' class="bk"':''}>${esc(c)}</i>`).join('')}</span>`:`<i class="sp${[1,3,6,8,10].includes(n++%12)?' bk':''}"> </i>`).join('');e.addEventListener('pointerover',v=>{const i=v.target.closest('i');if(!i)return;i.classList.add('down');if($$('.pop').length<6)emote(i,'🎵','rise',v,1100);setTimeout(()=>i.classList.remove('down'),170)})});
