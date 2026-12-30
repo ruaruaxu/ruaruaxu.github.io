@@ -35,10 +35,11 @@ const seaShape=(P,v)=>{if(v.c>.996){const p=new Path2D;p.arc(v.x,v.y,v.s/D/v.c,0
 const nightShape=(P,v,o)=>belt(P,v,w180(o.lon+180-v.lon),b=>{const t=Math.tan(clamp(b,-89.99,89.99)*D)*Math.tan(o.lat*D);return t>=1?0:t<=-1?180:Math.acos(t)/D});
 /* the land as closed shapes; what lies behind the horizon is drawn onto it */
 const RING=COAST.map(r=>{const o=[r[0]];for(let i=2;i<r.length;i+=2)o.push(o[o.length-1]+w180(r[i]-r[i-2]));const whole=Math.abs(o[o.length-1]-o[0])>300;/* how far west and east it reaches never changes */let lo=1e9,hi=-1e9;for(const l of o){if(l<lo)lo=l;if(l>hi)hi=l}return{o,whole,lo,hi}});
+/* two points behind the horizon are joined along the rim, never straight across the face of the globe; x[2] is the angle of a point on the rim */
+function rim(q,x,v,R){const a=q.length&&q[q.length-1][2];if(q.length&&a!==undefined&&x[2]!==undefined){let d=x[2]-a;d-=2*Math.PI*Math.round(d/2/Math.PI);const n=Math.floor(Math.abs(d)/.04);for(let i=1;i<=n;i++){const h=a+d*i/(n+1);q.push([v.x+R*Math.cos(h),v.y-v.q*R*Math.sin(h),h])}}q.push(x)}
 function landShape(v,W,H){const p=new Path2D,flat=v.c<.004,plain=v.s<20,R=flat?0:v.s/(D*v.c),f0=v.c*v.lat*D,s0=Math.sin(f0),c0=Math.cos(f0),hx=W/2/v.s,top=v.lat+v.y/(v.s*v.q),bot=v.lat-(H-v.y)/(v.s*v.q);
  const put=(l,b)=>{l=clamp(l,-179.9999,179.9999);if(flat)return[v.x+l*v.s,v.y-(b-v.lat)*v.s*v.q];const m=l*D*v.c,f=b*D*v.c,cf=Math.cos(f),sf=Math.sin(f),k=Math.cos(m);let x=cf*Math.sin(m),y=c0*sf-s0*cf*k;if(s0*sf+c0*cf*k<0){const n=Math.hypot(x,y)||1;x/=n;y/=n;return[v.x+R*x,v.y-v.q*R*y,Math.atan2(y,x)]}put.seen=1;return[v.x+R*x,v.y-v.q*R*y]};
- /* two points behind the horizon are joined along the rim, never straight across the face of the globe */
- const join=(q,x)=>{const a=q.length&&q[q.length-1][2];if(q.length&&a!==undefined&&x[2]!==undefined){let d=x[2]-a;d-=2*Math.PI*Math.round(d/2/Math.PI);const n=Math.floor(Math.abs(d)/.04);for(let i=1;i<=n;i++){const h=a+d*i/(n+1);q.push([v.x+R*Math.cos(h),v.y-v.q*R*Math.sin(h),h])}}q.push(x)};
+ const join=(q,x)=>rim(q,x,v,R);
  COAST.forEach((r,i)=>{if(plain&&SPECK[i])return;const{o,whole,lo,hi}=RING[i],B=BOX[i];if(flat&&(B[1]>top||B[3]<bot))return;const base=w180(o[0]-v.lon)-o[0];
   for(const d of[-360,0,360]){const a=base+d;if(hi+a<=-180||lo+a>=180)continue;if(flat&&(hi+a<-hx-1||lo+a>hx+1))continue;const q=[];put.seen=flat;for(let j=0;j<o.length;j++)join(q,put(o[j]+a,r[j*2+1]));if(whole){const e=o[o.length-1]+a,f=o[0]+a;for(let j=0;j<=24;j++)join(q,put(mix(e,f,j/24),-90))}join(q,q[0]);
    if(!put.seen)continue;/* no closePath: filling closes every shape by itself, and closePath measures the whole path each time, which is slow */

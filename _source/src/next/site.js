@@ -56,8 +56,9 @@ function greek(){const o=[],b=sheet.getBoundingClientRect(),k=b.width/sheet.offs
 function paper(m,dark){const k=m.k,flat=m.z<1,sx=k/v.s,sy=k/v.s/v.q,rel=w180(flat?(m.X-v.x)/v.s:LONC-v.lon),lat0=flat?v.lat-(m.Y+k*Hp/2-v.y)/v.s/v.q:GLAT,w=(CW+2*GUT)/2,half=w*sx,ink='#000';if(!words)words=greek();
  /* where the map is cut, opposite the middle of the window, the card is cut with it: one part goes on at each side */
  for(const o of[-360,0,360]){const r=rel+o;if(r-half>180||r+half<-180)continue;const cut=l=>clamp(l,-179.999,179.999),ll=(a,b)=>P(v.lon+cut(r+a*sx),lat0-b*sy),out=a=>Math.abs(r+a*sx)>180,edge=[];
-  for(let i=0;i<=30;i++)edge.push([-w,mix(-Hp/2,Hp/2,i/30)]);for(let i=30;i>=0;i--)edge.push([w,mix(-Hp/2,Hp/2,i/30)]);
-  g.beginPath();let vis=0;for(const[a,b]of edge){const q=ll(a,b);if(q[2]>0){g.lineTo(q[0],q[1]);vis++}}if(!vis)continue;g.closePath();g.fillStyle=dark?INK.ncard:'#fff';g.fill();g.lineWidth=.6;g.strokeStyle=ink;g.stroke();
+  for(let i=0;i<=30;i++)edge.push([-w,mix(-Hp/2,Hp/2,i/30)]);for(let i=1;i<8;i++)edge.push([mix(-w,w,i/8),Hp/2]);for(let i=30;i>=0;i--)edge.push([w,mix(-Hp/2,Hp/2,i/30)]);for(let i=7;i>0;i--)edge.push([mix(-w,w,i/8),-Hp/2]);
+  /* what has turned behind the horizon is drawn onto the rim, as the land is */
+  const R=v.s/D/v.c,line=[];let vis=0;for(const[a,b]of[...edge,edge[0]]){const q=ll(a,b);if(q[2]>0){vis++;rim(line,[q[0],q[1]],v,R)}else{const h=Math.atan2((v.y-q[1])/v.q,q[0]-v.x);rim(line,[v.x+R*Math.cos(h),v.y-v.q*R*Math.sin(h),h],v,R)}}if(!vis)continue;g.beginPath();for(const q of line)g.lineTo(q[0],q[1]);g.closePath();g.fillStyle=dark?INK.ncard:'#fff';g.fill();g.lineWidth=.6;g.strokeStyle=ink;g.stroke();
   for(const[link,big]of[[0,1],[0,2],[1,1]]){g.beginPath();for(const d of words){if(!!d[4]!=!!link||d[3]!=big||out(d[0])&&out(d[1]))continue;const a=ll(d[0],d[2]),b=ll(d[1],d[2]);if(a[2]<=0||b[2]<=0)continue;g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1])}g.lineWidth=Math.max(.5,k*8*big);g.strokeStyle=link?(dark?INK.nroute:BLUE):ink;g.stroke()}}}
 let trip=null,last_=null;
 /* On the resting page the line leaves the true great circle a little and goes through the page, along the gap between my name and the first

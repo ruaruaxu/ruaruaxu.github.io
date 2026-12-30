@@ -45,7 +45,7 @@ hr{border:0;border-top:1px solid #000;margin:calc(var(--u)*1.5) 0 calc(var(--u)*
 /* the layers above the map */
 .one #tools,.open #tools{display:none}
 #world{z-index:3}#marks,#piles{position:fixed;inset:0;overflow:hidden;pointer-events:none;visibility:hidden}#marks{z-index:2}#piles{z-index:4}
-#tools{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9;white-space:nowrap;display:flex;align-items:center;gap:.9em;background:#fff;border:1px solid #000;padding:.3em .9em;visibility:hidden}#back,#all{font-weight:bold}#zoom button{text-decoration:none;font-size:1.5em;line-height:1;padding:0 .3em}
+#tools{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9;white-space:nowrap;display:flex;align-items:center;gap:.9em;background:#fff;border:1px solid #000;padding:.3em .9em;visibility:hidden}#back,#all{font-weight:bold;position:relative;top:-.07em}/* drawn, not typed: a typed sign sits wherever the font puts it */#zoom{display:flex;gap:.9em;margin-left:.1em}#zoom button{padding:.6em .45em;margin:-.6em -.45em}#zoom svg{display:block;width:.8em;height:.8em;stroke:currentColor;stroke-width:1.3}
 #thread{position:absolute;background:#00e;width:0;height:1px;pointer-events:none}
 /* the next sheet, hanging from the underline */
 #leaf{position:fixed;top:0;bottom:0;left:calc(var(--x) - var(--g));width:calc(var(--lw) + 2*var(--g));z-index:4;overflow-y:auto;overscroll-behavior:contain;pointer-events:none}#leaf[hidden]{display:none}

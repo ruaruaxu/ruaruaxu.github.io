@@ -935,7 +935,7 @@ layout: homepage
 
 👋🦁Hi! I am a second-year Ph.D. student in Environmental Planning at UC Berkeley, where I am fortunate to be advised by [Prof. Lu Liang](https://sites.google.com/site/liang3mlab/) ([LAEP](https://ced.berkeley.edu/land)) and work closely with [Prof. Emma Pierson](https://people.eecs.berkeley.edu/~emmapierson/) ([EECS](https://eecs.berkeley.edu/), [BAIR](https://bair.berkeley.edu/)).
 
-I develop **trustworthy AI** for research on **environmental hazards and public health**. My methodological research evaluates, adapts, and interprets **vision-language models (VLMs)** and **geospatial foundation models**, with attention to their reliability and alignment with human and societal needs. My applied research measures hazards such as wildfire, extreme heat, and air pollution and assesses population exposure and health impacts, with the goal of informing planning and policy. My recent work spans three areas:
+I develop **trustworthy AI** for **environmental science, planning, and public health**. My methodological research evaluates, adapts, and interprets **vision-language models (VLMs)** and **geospatial foundation models**, with attention to their reliability and alignment with human and societal needs. My applied research measures hazards such as wildfire, extreme heat, and air pollution and assesses population exposure and health impacts, with the goal of informing planning and policy. My recent work spans three areas:
 
 - **Interpreting geospatial foundation models:** SAEarth uses sparse autoencoders and LLM agents to turn Earth embeddings into verifiable concepts, with released models, interpretations, and code ([GitHub](https://github.com/ruaruaxu/saearth), [Concept Explorer](https://saearth.wenruixu.com)).
 
