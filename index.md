@@ -955,10 +955,10 @@ I’m so lucky to have worked with and learned from many wonderful people! **[\[
 
 ## Selected Work
 
-Full-text PDFs of all publications are available for download **[[link]](./publications)**.<br>
+[View all publications and available PDFs](./publications).<br>
 †Equal Contribution, *Corresponding Author
 
-{% include_relative _includes/selected_publications.md %}
+{% include selected_publications.md items=site.data.publications.main %}
 
 ## Misc
 

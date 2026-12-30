@@ -1,18 +1,18 @@
 <div class="publications">
 <ol class="bibliography">
 
-{% for link in site.data.publications.main %}
+{% for link in include.items %}
 
 <li>
 <div class="pub-row">
+  {% if link.image %}
   <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
-    {% if link.image %} 
     <img src="{{ link.image }}" alt="{{ link.image_alt | escape }}" class="teaser img-fluid z-depth-1">
     {% if link.journal_short %} 
     <abbr class="badge">{{ link.journal_short }}</abbr>
     {% endif %}
-    {% endif %}
   </div>
+  {% endif %}
   <div class="col-sm-9" style="position: relative;padding-right: 15px;padding-left: 20px;">
       <div class="title">
         {% if link.doi or link.arxiv %}
