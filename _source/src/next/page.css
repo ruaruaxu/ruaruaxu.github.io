@@ -177,4 +177,4 @@ html,#leaf{scrollbar-width:none}html::-webkit-scrollbar,#leaf::-webkit-scrollbar
 @media(pointer:coarse){.mk,.pin,.pile{will-change:transform}}
 .em{line-height:0}
 /* beside the pointer, until the ocean has been dragged once */
-#pull{position:fixed;left:0;top:0;z-index:5;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}#pull.yes{opacity:1}@media print{#pull{display:none}}
+#pull{position:fixed;left:0;top:0;z-index:5;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}#pull.yes{opacity:1}/* an arrow stands on the side it points to, as the one under Keep scrolling does */#pull .to{display:inline-block;animation:side 1.8s ease-in-out infinite}#pull .em+.to{margin-left:-.28em}#pull .l{animation-name:side_}@keyframes side{50%{transform:translateX(3px)}}@keyframes side_{50%{transform:translateX(-3px)}}@media print{#pull{display:none}}
