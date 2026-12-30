@@ -152,7 +152,7 @@ html,#leaf{scrollbar-width:none}html::-webkit-scrollbar,#leaf::-webkit-scrollbar
 @media(max-width:560px){.albs{columns:1}}
 .artists{line-height:calc(var(--u)*1.08);text-wrap:wrap}.paper .head h3{margin-bottom:calc(var(--u)*.4)}.paper .head{column-gap:1em}.paper .head p{margin:0;width:auto;order:0}/* a short note stays beside its title, on a phone too */
 .alb [lang]{font-style:normal}
-.tab{font-weight:bold}
+.tab{font-weight:bold}.artists{margin-bottom:0}.foot{font-size:.88em;margin:calc(var(--u)*.3) 0 0}
 /* only a phone is told what it is missing */
 /* the calligraphy: beside the name and the links, flush with the right edge of the text. A phone has no room for it */
 .sign{margin:0}.sign img{position:absolute;right:var(--g);top:calc(var(--pt) + .05em);width:8.6em;height:auto}@media(max-width:1240px){.sign img{width:6.6em}}@media(max-width:560px){.sign{display:none}}

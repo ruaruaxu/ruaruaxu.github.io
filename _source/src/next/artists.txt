@@ -1,4 +1,4 @@
-# One artist per line, in any order; the page sorts them. A star at the end means: seen live.
+# One artist per line, in any order; the page sorts them. A star at the end means: seen live. Words in brackets after the star become a note under the list.
 Blur
 Oasis
 Radiohead
@@ -13,7 +13,6 @@ Japanese Breakfast *
 Weezer *
 Suki Waterhouse *
 The Smashing Pumpkins *
-Brit Floyd *
 Chinese Football *
 Built to Spill *
 Olivia Rodrigo
@@ -32,5 +31,5 @@ Sweet Trip
 The Jesus and Mary Chain
 The Strokes
 The Stone Roses
-Pink Floyd
+Pink Floyd * (Seen as Brit Floyd, a tribute band)
 The Beatles
