@@ -11,6 +11,7 @@ const BESIDE={'bay-area':[.75,.1],yosemite:[1.1,.45],'new-mexico':[.2,.3],'tianj
 const HP=6,HR=10;
 const bunch=a=>`<span class="st">${[...a.th].reverse().map((k,j,A)=>`<img alt="" draggable="false" data-th="t-${k}" style="--r:${a.set?0:TILT[A.length-1-j]}deg">`).join('')}</span><span class="nm">${a.set?esc(a.name)+', '+a.year:short(a.name)}</span>`;
 const pile=(a,i)=>{const e=document.createElement('a');e.className='pile'+(a.set?' solo':'');e.href=`#${a.set||'photographs'}/${a.id}`;e.setAttribute('aria-label',a.set?`${a.name}, ${a.year}`:`${a.name}, ${a.ph.length} photographs`);e.draggable=false;e.innerHTML=bunch(a);pilesEl.append(e);const q={a,i,e,st:e.firstChild,b:a.hw||Math.max(...a.cov.map(k=>{const p=a.ph[k-1];return 100*p.h/Math.max(p.w,p.h)})),sl:a.set||i<PAGE?i:i+1,x:0,y:0,k:0};e.addEventListener('pointerenter',()=>{if(S.bunt>.1&&S.hang<.1)photo.bunt(1,photo.uf)});e.addEventListener('pointerleave',()=>{photo.bunt(0);wake()});e.addEventListener('pointerenter',wake);if(!a.set)e.addEventListener('focus',()=>sea.reach(e,a));return q},PL=LINE.map(pile),PW=WORKS.map(pile);
+/* however many works there are, each name keeps to its own part of the line */pilesEl.style.setProperty('--n',PW.length-1);
 const thumbs=r=>$$('img[data-th]',r).forEach(i=>{i.src=pic(i.dataset.th)||i.dataset.th;i.removeAttribute('data-th')});
 const photo={set:'photographs',get list(){return this.set=='design'?PW:PL},cur:null,row:null,b:null,a:null,uf:.5,ready:0,
  load(){if(!this.ready){this.ready=1;thumbs(pilesEl)}},

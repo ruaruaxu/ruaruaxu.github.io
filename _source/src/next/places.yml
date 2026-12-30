@@ -109,3 +109,40 @@
       image: src/next/photos/wenruios-time-phone.webp
     - title: Money on a phone
       image: src/next/photos/wenruios-money-phone.webp
+# Two more works without a place. The pages are public repositories, ruaruaxu/tennis and ruaruaxu/tahoe; the pictures show real data from December 30, 2026.
+- title: Berkeley Tennis Courts
+  year: 2026
+  kind: App Design and Development
+  place: ''
+  source_url: https://github.com/ruaruaxu/tennis
+  blog_url: https://wenruixu.com/tennis/
+  blog_label: Open the page
+  description: |
+    Berkeley Tennis Courts
+    Every free public tennis court in Berkeley and Oakland for the next three days, on one page. Say when you want to play, and it lists the courts that are open for at least an hour.
+  photos:
+    - title: One line, one court
+      description: |
+        One line, one court
+        Each blue line is a court, drawn where it is free. A gap means someone got there first.
+      image: src/next/photos/tennis-chart.webp
+    - title: On a phone
+      image: src/next/photos/tennis-phone.webp
+- title: Berkeley to Tahoe
+  year: 2026
+  kind: App Design and Development
+  place: ''
+  source_url: https://github.com/ruaruaxu/tahoe
+  blog_url: https://wenruixu.com/tahoe/
+  blog_label: Open the page
+  description: |
+    Berkeley to Tahoe
+    When to leave Berkeley for a ski day. It checks the snow forecast for the hour you would reach the pass, along with road closures, chain controls and new snow at seven resorts.
+  photos:
+    - title: A line means go
+      description: |
+        A line means go
+        Solid when the pass is clear, dotted when it snows, and gone under a storm warning.
+      image: src/next/photos/tahoe.webp
+    - title: On a phone
+      image: src/next/photos/tahoe-phone.webp

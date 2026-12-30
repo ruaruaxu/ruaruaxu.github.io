@@ -136,7 +136,7 @@ for i,n,lo,la,parts in ORDER:
 # ---------------------------------------------------------------- design work
 DES=[('浙江万里学院','yuyao','Zhejiang Wanli University','浙江万里学院余姚校区',121.15,30.04),('Honglian','xicheng','Honglian Primary School','Honglian Primary School Renovation',116.36,39.9),('赏徽栖乡','jinzhai','Jinzhai Housing and Wellness','赏徽栖乡',115.93,31.73),
 ('Shangsheng','changning','Shangsheng Xinsuo','Shangsheng Xinsuo Case Study',121.42,31.21),('跨界融城','shenzhen','Huanggang Border and Fulin Port','跨界融城 · 高线驿站',114.07,22.52),('屋中屋','nanjing','Room Within “Room”','屋中屋',118.8,32.06),
-('同济梦想','huocheng','Tongji Dream Classroom','同济梦想教室',80.87,44.05),('拉孜','lhatse','Lhatse Dream Classroom','拉孜梦想教室',87.63,29.09),('WenruiOS','wenruios','WenruiOS','WenruiOS',None,None)]
+('同济梦想','huocheng','Tongji Dream Classroom','同济梦想教室',80.87,44.05),('拉孜','lhatse','Lhatse Dream Classroom','拉孜梦想教室',87.63,29.09),('WenruiOS','wenruios','WenruiOS','WenruiOS',None,None),('Berkeley Tennis','tennis','Berkeley Tennis Courts','Berkeley Tennis Courts',None,None),('Berkeley to Tahoe','tahoe','Berkeley to Tahoe','Berkeley to Tahoe',None,None)]
 # this DOI stops at a page that asks the reader to choose between two addresses; go straight to the one for readers outside China
 DIRECT={'https://doi.org/10.19819/j.cnki.ISSN0529-1399.2023030007':'https://link.oversea.cnki.net/doi/10.19819/j.cnki.ISSN0529-1399.2023030007'}
 # On the map a work stands beside the cities I have lived in, so its name says what it is wherever it could be taken for a school
