@@ -31,7 +31,9 @@ function size(){const hold=W&&sea.on&&!S.far?sea.center():null;W=root.clientWidt
 
 /* ---- the camera: where the map is, and where the sheet lies on it ---- */
 const blend=(a,b,h)=>({lon:a.lon+w180(b.lon-a.lon)*h,lat:mix(a.lat,b.lat,h),s:Math.exp(mix(Math.log(a.s),Math.log(b.s),h)),c:mix(a.c,b.c,h),x:mix(a.x,b.x,h),y:mix(a.y,b.y,h),q:mix(a.q,b.q,h)});
-function cam(){const y=scrollY,t=clamp(y/E,0,1),p=pull=Math.max(pullAt(y),S.far),d=slide(p),z=ramp(.06,.58,p),b=ramp(.42,.82,p),sW=Math.min(W/352,H/205),m=S.z,ox=S.ox+S.open*openX,oy=S.oy;
+/* On the map only the hand moves the view (S.far): a trackpad lets the page run on by itself after the map is reached, and that must not count.
+   Once the map has been moved, the extra slide of the page is left out too, or every step would push the view a little farther south */
+function cam(){const y=scrollY,t=clamp(y/E,0,1),p=pull=sea.on?S.far:Math.max(pullAt(y),S.far),d=sea.on&&!sea.fresh?0:slide(p),z=ramp(.06,.58,p),b=ramp(.42,.82,p),sW=Math.min(W/352,H/205),m=S.z,ox=S.ox+S.open*openX,oy=S.oy;
  v={lon:LONP,lat:mix(TOPLAT,ENDLAT,t)+(ENDLAT-TOPLAT)*d/E,s:s0*m,c:0,x:W/2+ox,y:cy+oy,q:Q};let k=m,X=W/2+(L0+CW/2-W/2)*m+ox,Y=cy+(H*BOT+Math.max(0,E-y)-d-Hp-cy)*m+oy;
  v.lon=w180(v.lon-(v.x-W/2)/v.s);v.x=W/2;   // the map is cut opposite the middle of the window
  if(p>0){const y1=H*.49,turn=sea.on?1:ramp(.6,.95,p);v.lat+=(v.y-y1)/(v.s*v.q);v.y=y1;const lon1=LONC+S.slon*turn,lat1=clamp(GLAT+S.slat*turn,-85,85);
@@ -100,7 +102,7 @@ function frame(n){const m=cam(),o=sun(),ink=inkNow(m),dark=1-S.hang;P=proj(v);se
  const stay=m.p<.1&&S.at<.5,seen_=(x,y)=>x>(desk?L0+CW+GUT+60:W*.5)&&x<W-6&&y>10&&y<H-50,near_=trip&&Math.hypot(LAB.now.lat-37.9,w180(LAB.now.lon+122.3))<5;
  for(const id in LAB){const l=LAB[id],q=P(l.lon,l.lat);let x=q[0],y=q[1];if(l.main&&trip&&stay&&!seen_(x,y)){const k=P(...HOME.berkeley);x=k[0];y=k[1]}l.x=x;l.y=y;l.e.style.transform=`translate(${x}px,${y}px)`;if(l.side=='w'){const flip=(S.at>.5||m.b>.5)&&x-(l.w_||90)-12<0;l.e.classList.toggle('w',!flip);l.e.classList.toggle('e',flip);const up=!desk&&m.b>.5&&!flip&&l.main;l.e.classList.toggle('up',!!up);l.now=up?'n':flip?'e':'w'}{const w=l.w_||(l.w_=l.e.lastChild.offsetWidth),a=(l.now||l.side)=='e'?x:x-w-10,X=(CW/2+GUT)*m.k,cut=!desk&&m.p<.3&&S.hang<.1&&a<m.X+X&&a+w+10>m.X-X&&y+30>m.Y&&y-14<m.Y+Hp*m.k;l.cut=cut;l.e.classList.toggle('cut',!!cut)}l.e.style.visibility=q[2]>(m.b>.5?.3:.05)&&S.hang<.2&&!(id=='berkeley'&&(!trip||stay&&(!seen_(...P(LAB.now.lon,LAB.now.lat))||near_)))&&!(!desk&&m.p>.05&&(id=='hefei'||id=='shanghai'))?'visible':'hidden'}
  hint(m);photo.place(n,m);photo.threads();sea.place(m);
- const away=m.p>.9||S.hang>.5||S.at>.5;back.style.visibility=away?'visible':'hidden';back.parentNode.style.visibility=away?'visible':'hidden';$('#zoom').style.display=S.hang<.02?'':'none'}
+ const away=m.p>.9||S.hang>.5||S.at>.5;back.style.visibility=away?'visible':'hidden';back.parentNode.style.visibility=away?'visible':'hidden';$('#zoom').style.display=S.hang<.02?'':'none';/* from one album to all of them */$('#all').style.display=photo.row?'':'none'}
 
 /* ---- where I am now. It is read from status.json, so changing that one file moves the pin, the words and the clock ---- */
 const LAB={},addLab=(id,name,side,[lon,lat])=>{const e=document.createElement('div');e.className='pin '+side;e.innerHTML='<i></i><span></span>';e.lastChild.textContent=name;pins.append(e);LAB[id]={e,side,lon,lat,name}};
