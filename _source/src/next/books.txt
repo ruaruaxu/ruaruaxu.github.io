@@ -1,0 +1,12 @@
+# One per line: Title - author.
+Favorite books
+The Lord of the Rings - J. R. R. Tolkien
+The Little Prince - Antoine de Saint-Exupéry
+The Count of Monte Cristo - Alexandre Dumas
+Around the World in Eighty Days - Jules Verne
+The Alchemist - Paulo Coelho
+Kafka on the Shore - Haruki Murakami
+球状闪电 (Ball Lightning) - Liu Cixin
+梦里花落知多少 - Sanmao
+万水千山走遍 - Sanmao
+Steve Jobs - Walter Isaacson

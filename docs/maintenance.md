@@ -35,7 +35,7 @@
 | 网站图标 | `assets/img/icon.png`，取自同一幅书法的“徐”字并加粗；换图后把 `build.py` 里的 `?v=2` 加一，浏览器才会更新 |
 | 首页论文后面的 “new!” | `_data/publications.yml` 的 `main` 部分，给那篇加 `new: true`；不再新了就删掉这一行 |
 | 首页文字、People、Working papers | `_source/src/next/text/` |
-| 艺术家、专辑、电影 | `_source/src/next/` 的 `artists.txt`（名字后加 `*` 表示看过现场）、`albums.txt`、`movies.txt` |
+| 艺术家、专辑、影视、图书 | `_source/src/next/` 的 `artists.txt`（名字后加 `*` 表示看过现场）、`albums.txt`、`movies.txt`、`books.txt`。来自用户豆瓣的三个“我最爱”清单 |
 | 新的拍摄地点 | 小图放进 `_source/src/next/photos/`，在 `places.yml` 加相册，在 `content.py` 的 `ORDER`、`PICK` 各加一条 |
 | 只去过、没有照片的地点 | `_source/src/next/build.py` 的 `BEEN` |
 

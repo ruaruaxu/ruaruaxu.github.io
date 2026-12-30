@@ -1,5 +1,5 @@
 /* leaf.js: the second layer. The underline of the link you clicked runs on to the right, and the next sheet hangs from it. */
-const leaf={el:$('#leaf'),thread:$('#thread'),key:null,has:a=>['publications','music','movies','people','design'].includes(a),
+const leaf={el:$('#leaf'),thread:$('#thread'),key:null,has:a=>['publications','music','movies','books','people','design'].includes(a),
  fill(id,sub){const p=$('.paper',this.el),d=id=='design'&&DESIGN.find(d=>d.id==sub);let h;if(d){const i=DESIGN.indexOf(d),nx=DESIGN[(i+1)%DESIGN.length],m=[d.year,d.kind,d.place].join(', ');
    h=`<h2 tabindex="-1">${esc(d.name)}${d.zh?` <span lang="zh-Hans">${d.zh}</span>`:''}</h2><p>${esc(m)}.</p>${d.lines.map(l=>`<p>${esc(l)}</p>`).join('')}${d.link?`<p><a href="${d.link}">${esc(d.lab)}</a></p>`:''}${d.ph.map((q,j)=>`<figure class="board"><a href="#design/${d.id}/${j+1}"><img data-img="${q.i}" width="${q.w}" height="${q.h}" alt="${esc(q.t)}"></a><figcaption>${esc(q.t)}${/[.!?。]$/.test(q.t)?'':'.'}${q.p?' '+esc(q.p):''}</figcaption></figure>`).join('')}<p><a href="#design">All design projects</a>. Next: <a href="#design/${nx.id}">${esc(nx.name)}</a>.</p>`}
   else h=$('#t-'+id).innerHTML;
@@ -7,7 +7,7 @@ const leaf={el:$('#leaf'),thread:$('#thread'),key:null,has:a=>['publications','m
  pics(p){const see=new IntersectionObserver(L=>{for(const l of L)if(l.isIntersecting){l.target.src=pic('p-'+l.target.dataset.img);see.unobserve(l.target)}},{root:this.el,rootMargin:'600px'});$$('img[data-img]',p).forEach(i=>see.observe(i))},
  async show(id,sub,n){if(id=='publications'){n=sub;sub=''}const key=id+'/'+(sub||''),d=DESIGN.find(d=>d.id==sub);
   if(this.key!=key){const was=this.key,p=this.fill(id,sub);this.key=key;
-   if(was&&$('.tab',p)&&/^(music|movies)/.test(was)&&!(from&&sheet.contains(from)&&from.hash=='#'+id&&from!=this.a))$('h2',p).focus({preventScroll:true});
+   if(was&&$('.tab',p)&&/^(music|movies|books)/.test(was)&&!(from&&sheet.contains(from)&&from.hash=='#'+id&&from!=this.a))$('h2',p).focus({preventScroll:true});
    else if(was){const a=from&&sheet.contains(from)&&from.hash&&from.hash.startsWith('#'+id)?from:$(`#sheet a[href="#${id}"]`);if(a&&a!=this.a){this.tie(a,1);const y=TOP-scrollY+this.ty;if(y<40||y>H*.6)glide(scrollY+y-H*.3,quick?0:600)}p.animate(still?[]:[{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:450,easing:'cubic-bezier(.2,.7,.2,1)'});$('h2',p).focus({preventScroll:true})}else this.hang(id,p)}
   if(n&&id=='publications')one.show(LFIGS,n-1,'#publications/',$(`.shot[href="#publications/${n|0}"] img`,this.el));else if(n&&d)one.show(d.ph,+n-1,`#design/${sub}/`,$(`a[href="#design/${sub}/${CSS.escape(n)}"] img`,this.el));else one.hide()},
  /* where the underline ends, measured on the sheet itself, wherever the sheet is at the moment */
@@ -19,7 +19,7 @@ const leaf={el:$('#leaf'),thread:$('#thread'),key:null,has:a=>['publications','m
   const k=now?0:desk?430:0;p.style.transition='';p.style.clipPath=k?'inset(0 0 100% 0)':'';if(k)this.t1=setTimeout(()=>{p.style.transition='clip-path .55s cubic-bezier(.2,.7,.2,1)';p.style.clipPath='inset(0 0 0 0)';this.t2=setTimeout(()=>{p.style.transition=p.style.clipPath=''},580)},k);if(!first)$('h2',p).focus({preventScroll:true})},
  hide(){if(!this.key)return;clearTimeout(this.t1);clearTimeout(this.t2);this.key=null;one.hide();const p=$('.paper',this.el),t=this.thread,a=this.a,now=quick||still;root.classList.remove('open');if(!now&&desk){p.style.transition='clip-path .3s ease-in';p.style.clipPath='inset(0 0 100% 0)'}
   t.style.transition=now?'none':'width .5s cubic-bezier(.5,0,.3,1) .12s';t.style.width=0;go({open:0},620,ease,now?0:desk?160:0);this.t3=setTimeout(()=>{if(!this.key){if(this.a)this.a.classList.remove('tied');this.el.hidden=true;p.style.transition=p.style.clipPath='';p.innerHTML=''}},now?0:800);if(a&&!first)a.focus({preventScroll:true})}};
-/* music and movies are two views of one sheet; turning from one to the other is not a step to go back over */
+/* music, movies and books are views of one sheet; turning from one to the other is not a step to go back over */
 leaf.el.addEventListener('click',e=>{/* a tap beside the sheet closes it */if(e.target==leaf.el)return leaveTo();const a=e.target.closest('.tab');if(a){e.preventDefault();from=null;visit(a.getAttribute('href'),1)}});
 addEventListener('scroll',()=>leaf.follow(),{passive:true});
 live.push(()=>{if(leaf.key&&!desk)leaf.el.style.transform=`translateX(${(1-S.open)*W}px)`;else if(leaf.el.style.transform&&(desk||!leaf.key&&!S.open))leaf.el.style.transform='';else if(!desk&&S.open)leaf.el.style.transform=`translateX(${(1-S.open)*W}px)`;return 0});
