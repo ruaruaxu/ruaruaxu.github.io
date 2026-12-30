@@ -48,11 +48,13 @@ live.push(()=>{if(sea.goal===null)return 0;const c=sea.depth(),d=sea.goal-c;if(M
 const hand=new Map;let drag=null,pinch=0,quiet=0,rolled=0;addEventListener('scroll',()=>{rolled=performance.now();/* scrolled all the way out: from here the wheel is a zoom */if(!sea.on&&(scrollY-E)/PULL>.985&&S.hang<.01&&!S.open)visit('#map')},{passive:true});
 for(const b of $$('#zoom button'))b.onclick=()=>{if(!sea.on)visit('#map');sea.fresh=0;sea.to((sea.goal===null?sea.depth():sea.goal)+ +b.dataset.z,W/2,H*.49,0)};
 const mode=()=>S.hang>.5?'line':'sea';
-cv.addEventListener('pointerdown',e=>{if(e.button)return;cv.setPointerCapture(e.pointerId);hand.set(e.pointerId,[e.clientX,e.clientY]);drag={X:0,Y:0,d:0,m:mode(),k:e.pointerType,t:performance.now()};sea.v=[0,0];sea.m=null;pinch=0;cv.classList.add('held')});
+cv.addEventListener('pointerdown',e=>{if(e.button)return;cv.setPointerCapture(e.pointerId);hand.set(e.pointerId,[e.clientX,e.clientY]);both();drag={X:0,Y:0,d:0,m:mode(),k:e.pointerType,t:performance.now()};sea.v=[0,0];sea.m=null;pinch=0;cv.classList.add('held')});
+/* two fingers always belong to the water, also when one of them came down on a print or a name */
+function both(){if(hand.size>1)for(const id of hand.keys())try{cv.setPointerCapture(id)}catch(x){}}
 /* pins, prints and names lie on the water: a drag may start on them too */
-for(const el of[marks,$('#piles'),pins])el.addEventListener('pointerdown',e=>{if(e.button||S.hang>.5)return;hand.set(e.pointerId,[e.clientX,e.clientY]);drag={X:0,Y:0,d:0,m:mode(),k:e.pointerType,t:performance.now(),late:[e.clientX,e.clientY]};sea.v=[0,0];sea.m=null});
+for(const el of[marks,$('#piles'),pins])el.addEventListener('pointerdown',e=>{if(e.button||S.hang>.5)return;hand.set(e.pointerId,[e.clientX,e.clientY]);drag={X:0,Y:0,d:0,m:mode(),k:e.pointerType,t:performance.now(),late:hand.size>1?null:[e.clientX,e.clientY]};both();pinch=0;sea.v=[0,0];sea.m=null});
 addEventListener('pointermove',e=>{if(drag&&drag.late&&Math.hypot(e.clientX-drag.late[0],e.clientY-drag.late[1])>5){drag.late=null;try{cv.setPointerCapture(e.pointerId)}catch(x){}}});
-for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{if(drag&&drag.late){hand.delete(e.pointerId);drag=null}});
+for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{hand.delete(e.pointerId);if(!hand.size)drag=null});
 cv.addEventListener('pointermove',e=>{if(!drag)return hover(e);if(drag.late)return;const p=hand.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];hand.set(e.pointerId,[e.clientX,e.clientY]);
  if(hand.size==2){const b=[...hand].find(h=>h[0]!=e.pointerId)[1],d=Math.hypot(e.clientX-b[0],e.clientY-b[1]);if(pinch&&drag.m!='line'){if(!sea.on)visit('#map');sea.fresh=0;const c=sea.depth(),k=Math.log(d/pinch);sea.dive(c+k*(c+k<0?.6:1),(e.clientX+b[0])/2,(e.clientY+b[1])/2)}pinch=d;drag.d+=9;return}
  drag.X+=dx;drag.Y+=dy;drag.d+=Math.abs(dx)+Math.abs(dy);if(drag.d<5)return;

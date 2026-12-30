@@ -1,8 +1,9 @@
 /* boot.js */
-let quick=still;const gliding_=()=>glide.busy;let seen=[0,0];
+/* quick: nothing is animated. first: the address the visitor came with is being opened, and the focus stays where it is */
+let quick=still,first=false;const gliding_=()=>glide.busy;let seen=[0,0];
 addEventListener('scroll',wake,{passive:true});addEventListener('resize',size);document.fonts.ready.then(size);size();clock();setInterval(clock,1e4);
 if('scrollRestoration'in history)history.scrollRestoration='manual';
-quick=true;route();quick=still;seen=[W,H];
+quick=first=true;route();quick=still;first=false;seen=[W,H];
 /* where the reading is in a second sheet, drawn as a box plot on its edge: the whiskers are the whole text, the box is the part in the window.
    The box can be dragged. The first page has none: there the map already moves with the reading */
 const readEl=$('#read'),box=readEl.firstChild;

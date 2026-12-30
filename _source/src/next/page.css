@@ -1,4 +1,6 @@
-:root{--f:18px;--u:26px;--cw:446px;--l:474px}
+/* the same sizes as size() in site.js, so that the page can be read in its place while the rest is still loading, or without scripts */
+:root{--f:clamp(16px,1.02vw,20px);--u:calc(var(--f)*1.45);--cw:54.03vw;--l:22.985vw;--g:calc(var(--f)*1.1);--pt:calc(var(--f)*2.2)}
+@media(max-width:1119px){:root{--f:17px;--u:25px;--cw:min(100vw - 40px,578px);--l:calc((100vw - var(--cw))/2);--g:20px;--pt:19px}#world{padding-top:min(26px + .3966*(100vw - 100.35px),45vh)}}
 @font-face{font-family:Song;font-weight:400;src:local("Source Han Serif SC"),local("SourceHanSerifSC-Regular"),local("Noto Serif SC"),local("Noto Serif CJK SC"),local("Songti SC Regular"),local("STSongti-SC-Regular"),local("SimSun");size-adjust:90%}
 @font-face{font-family:Song;font-weight:700;src:local("Source Han Serif SC Bold"),local("SourceHanSerifSC-Bold"),local("Noto Serif SC Bold"),local("Noto Serif CJK SC Bold"),local("Songti SC Bold"),local("STSongti-SC-Bold"),local("SimSun");size-adjust:90%}
 @font-face{font-family:Mincho;src:local("Hiragino Mincho ProN W3"),local("HiraMinProN-W3"),local("Yu Mincho"),local("Noto Serif JP");size-adjust:90%}
@@ -87,7 +89,7 @@ a{text-decoration:none}a:hover,a:focus-visible,.nav a,.tied,#sheet a[href="#peop
 /* news: the date and the news on one line */
 .news{display:grid;grid-template-columns:4.3em 1fr;row-gap:calc(var(--u)*.3)}.news dt,.news dd{margin:0;padding:0}.ln{white-space:normal}.ln a,.ln button{white-space:nowrap}
 .entry{margin-bottom:calc(var(--u)*.6)}.entry dt,.entry dd{margin:0}
-.atsea #sea{touch-action:none}
+.atsea #sea,.atsea .pile,.atsea .mk,.atsea .pin{touch-action:none}
 /* the line across the page */
 #seam{position:absolute;left:0;top:0;pointer-events:none;overflow:hidden}#seam path{fill:none;stroke:#00e;stroke-width:1}#seam path:last-child{stroke:url(#dusk);stroke-width:2}@media print{#seam{display:none}}
 #sheet a[href="#people"],#sheet a[href="#publications"],#sheet a[href="#news"],#sheet a[href="#design"],#sheet a[href="#photographs"]{font-weight:bold}
@@ -145,6 +147,7 @@ html,#leaf{scrollbar-width:none}html::-webkit-scrollbar,#leaf::-webkit-scrollbar
 .alb [lang]{font-style:normal}
 .tab{font-weight:bold}
 /* only a phone is told what it is missing */
+.sign{margin:calc(var(--u)*1.25) 0 0;text-align:right}.sign img{display:inline-block;width:9.5em;height:auto}
 .psst{display:none}@media(hover:none) and (max-width:760px){.psst{display:block;margin-top:calc(var(--u)*1.25)}}@media print{.psst{display:none!important}}
 /* the pause at the end of the page, before it shrinks into the globe */
 #more{position:fixed;left:calc(var(--l) + var(--cw)/2);top:calc(var(--end) + var(--u)*1.5);transform:translateX(-50%);z-index:5;visibility:hidden;opacity:0;text-align:center;text-decoration:none;color:#000;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}#more:hover{color:#00e}#more span:last-child{display:inline-block;animation:down 1.8s ease-in-out infinite}@keyframes down{50%{transform:translateY(5px)}}@media(prefers-reduced-motion:reduce){#more span:last-child{animation:none}}@media print{#more{display:none}}

@@ -37,6 +37,10 @@ def me():
     """The portrait, cropped a little closer. It is set exactly as tall as the paragraph beside it."""
     im=Image.open('build/assets/me.webp').convert('RGB').crop((150,96,868,898)); b=io.BytesIO(); im.save(b,'webp',quality=86,method=6)
     return '<img class="me" src="data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()+'" alt="Wenrui Xu with a camera in Siena">'
+# the calligraphy that signs the page, cut to the ink
+def sign():
+    im=Image.open(ROOT+'assets/img/xuyuchenfeng.jpg').convert('RGB').crop((262,16,1138,350)); im.thumbnail((480,480),Image.LANCZOS); b=io.BytesIO(); im.save(b,'webp',quality=80,method=6)
+    return f'<img src="data:image/webp;base64,{base64.b64encode(b.getvalue()).decode()}" width="{im.width}" height="{im.height}" alt="Signature in Chinese calligraphy">'
 def pub(x,fig='',new=False):
     t,a,v=re.match(r'<li><span class="t">(.*?)</span><br><span class="au">(.*?)</span><br>(.*)</li>',tidy(x),re.S).groups()
     v,_,l=v.partition(' <span class="ln">'); l,_,f=l.partition('</span>'); v=v.replace('<span class="v">','').replace('</span>',''); f=f.strip()
@@ -75,6 +79,7 @@ def main():
 <p>I also enjoy city walking and photography. Here are some <a class="br" href="#photographs">[<span class="em" aria-hidden="true">📷</span>photographs]</a> I took along the way, also on <a href="https://500px.com/p/ruaruaxu/galleries/personal-best">500px</a>.</p>
 <h2>Misc</h2>
 <ul>{''.join(f'<li>{T(x)}</li>' for x in MISC)}</ul>
+<p class="sign">{sign()}</p>
 <p class="psst"><b><span class="em" aria-hidden="true">💻</span> Psst, you missed a lot!</b><br>Open this page on a computer and drag the ocean.</p>'''
 # A design variant may replace page.css, main.py (its own main()) and add extra.js: python3 src/next/build.py <key>
 KEY_=sys.argv[1] if len(sys.argv)>1 and not sys.argv[1].startswith('-') else ''
@@ -130,7 +135,7 @@ if '--site' in sys.argv:
     # the version to publish: the same page, with its pictures as separate files that load only when they are needed
     DST=os.environ.get('SITE_OUT','handoff/site').rstrip('/')+'/'; AS='assets/pacific/'
     say='Wenrui Xu is a Ph.D. student in Environmental Planning at UC Berkeley. I develop trustworthy AI for research on environmental hazards and public health.'
-    head=f'''<meta name="description" content="{say}"><link rel="canonical" href="{SITE}"><link rel="icon" href="assets/img/icon.png" type="image/png"><meta property="og:type" content="website"><meta property="og:title" content="Wenrui Xu 徐文睿"><meta property="og:description" content="{say}"><meta property="og:url" content="{SITE}"><meta property="og:image" content="{SITE}{AS}og.png"><meta name="twitter:card" content="summary_large_image">
+    head=f'''<meta name="description" content="{say}"><link rel="canonical" href="{SITE}"><link rel="icon" href="assets/img/icon.png?v=2" type="image/png"><link rel="apple-touch-icon" href="assets/img/icon.png?v=2"><meta property="og:type" content="website"><meta property="og:title" content="Wenrui Xu 徐文睿"><meta property="og:description" content="{say}"><meta property="og:url" content="{SITE}"><meta property="og:image" content="{SITE}{AS}og.png"><meta name="twitter:card" content="summary_large_image">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GFMY41LBGX"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-GFMY41LBGX');</script>'''
     out=page.replace('<meta name="robots" content="noindex">',head,1).replace(b64s(),'',1); i=out.index('const blobs={};function pic(n){'); j=out.index('\n',i)
     out=out[:i]+f"const pic=n=>n?'{AS}'+(n[0]=='t'?'th/':'img/')+n.slice(2)+'.webp':'';"+out[j:]

@@ -26,7 +26,7 @@ function size(){const hold=W&&sea.on&&!S.far?sea.center():null;W=root.clientWidt
  else{f=17;GUT=20;s0=(W-40-3.55*f)/121.33;LONP=177.5-(20+3.55*f+61.09*s0-W/2)/s0;cy=Math.round(26+22.7*s0*Q);TOP=Math.min(Math.round(cy+15.8*s0*Q),Math.round(H*.45));CW=Math.min(W-40,34*f);L0=Math.round((W-CW)/2)}
  const gap=Math.round(W*.036);LW=desk?Math.round(Math.min(CW,W-CW-gap-W*.05)):CW;lw=1;openX=desk?Math.round((W-CW-LW-gap)/2)-L0:-W;leafX=desk?L0+openX+CW+gap:L0;
  for(const[k,x]of Object.entries({f:f.toFixed(3),u:Math.round(f*1.45),cw:CW,lw:LW,l:L0,x:leafX,g:GUT,pt:desk?Math.round(f*2.2):Math.round(f*1.1)}))st.setProperty('--'+k,x+'px');world.style.paddingTop=TOP+'px';
- ly=Math.round(clamp(H*.13,84,132));st.setProperty('--ly',ly+'px');
+ /* low enough for a name of three lines under the button */ly=Math.round(clamp(H*.13,118,132));st.setProperty('--ly',ly+'px');
  Hp=sheet.offsetHeight;seam.fit();BOT=desk?.44:.58;root.style.setProperty('--end',Math.round(H*BOT)+'px');PULL=H*2.85;E=TOP+Hp-H*BOT;stick.style.top=-(Hp-H*BOT)+'px';world.style.height=TOP+Hp+PULL+H*(1-BOT)+'px';R1=Math.min(H*.405,W*.44);words=null;for(const f of after)f();if(hold)sea.look(...hold);wake()}
 
 /* ---- the camera: where the map is, and where the sheet lies on it ---- */
