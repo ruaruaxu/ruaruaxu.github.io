@@ -28,8 +28,9 @@ $$('#sheet [data-egg="radiohead"]').forEach(e=>{const w=e.textContent,to=[4,7,1,
  e.addEventListener('pointerenter',run);e.addEventListener('focus',run)});
 /* the dot of the i is the ball: the letter gives it up while the ball is in play */
 $$('#sheet [data-egg="tennis"]').forEach(e=>{e.innerHTML='tenn<span class="ti"><b>i</b><u aria-hidden="true">ı</u><i aria-hidden="true"></i></span>s';e.addEventListener('click',()=>{})});
-/* the letters are the keys, black and white in the order of a real keyboard: two black ones, then three */
-$$('#sheet [data-egg="piano"]').forEach(e=>{let n=0;e.innerHTML=e.textContent.split(/(\s+)/).map(w=>w.trim()?`<span class="kw">${[...w].map(c=>`<i${[1,3,6,8,10].includes(n++%12)?' class="bk"':''}>${esc(c)}</i>`).join('')}</span>`:w).join('');e.addEventListener('pointerover',v=>{const i=v.target.closest('i');if(!i)return;i.classList.add('down');if($$('.pop').length<6)emote(i,'🎵','rise',v,1100);setTimeout(()=>i.classList.remove('down'),170)})});
+/* the letters are the keys, black and white in the order of a real keyboard: two black ones, then three.
+   A space is a key too, so that the keyboard has no holes */
+$$('#sheet [data-egg="piano"]').forEach(e=>{let n=0;e.innerHTML=e.textContent.split(/(\s+)/).map(w=>w.trim()?`<span class="kw">${[...w].map(c=>`<i${[1,3,6,8,10].includes(n++%12)?' class="bk"':''}>${esc(c)}</i>`).join('')}</span>`:`<i class="sp${[1,3,6,8,10].includes(n++%12)?' bk':''}"> </i>`).join('');e.addEventListener('pointerover',v=>{const i=v.target.closest('i');if(!i)return;i.classList.add('down');if($$('.pop').length<6)emote(i,'🎵','rise',v,1100);setTimeout(()=>i.classList.remove('down'),170)})});
 egg('guitar',()=>pluck(12,.35));
 /* rub it, either one; it grows for as long as you do */
 $$('#sheet [data-egg="rua"]').forEach(e=>{const t=e.textContent;let d=0,x=0,s=0,to;e.addEventListener('pointermove',v=>{const k=Math.sign(v.clientX-x);if(k&&s&&k!=s&&++d%2==0)e.textContent+='rua';if(k)s=k;x=v.clientX;clearTimeout(to);to=setTimeout(()=>{e.textContent=t;d=0},1400)})});
@@ -39,6 +40,14 @@ const nowEl=LAB.now.e.lastChild;nowEl.style.pointerEvents='auto';nowEl.addEventL
 const me=$('.me');if(me){me.style.cursor='pointer';me.addEventListener('click',()=>visit('#photographs/siena-verona'))}
 /* the tab keeps Berkeley time while you are away */
 const title=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?$('#now').textContent.replace(/\.$/,'')+' in '+here.place:title});
-/* the two doors in Misc: they show themselves once when they come into view, and again whenever the pointer is anywhere on their lines */
+/* the three doors in Misc: they show themselves once when they come into view, and again whenever the pointer is anywhere on their lines */
 {const D_=$$('#sheet .hid');D_.forEach(a=>{const li=a.closest('li');li.addEventListener('pointerenter',e=>{if(e.pointerType!='touch')a.classList.add('open_')});li.addEventListener('pointerleave',()=>a.classList.remove('open_'))});
- const see=new IntersectionObserver(L=>{if(!L.some(l=>l.isIntersecting)||S.open>.1||S.hang>.1)return;see.disconnect();D_.forEach((a,i)=>{setTimeout(()=>{/* not where it would take a whole new line */const l=a.closest('li'),h=l.offsetHeight;a.classList.add('peek');if(l.offsetHeight>h+4)a.classList.remove('peek')},500+i*350);setTimeout(()=>a.classList.remove('peek'),3300+i*350)})},{rootMargin:'0px 0px -18% 0px'});see.observe(D_[0])}
+ /* every door shows itself, always: otherwise nobody would think of pointing at it */
+ const see=new IntersectionObserver(L=>{if(S.open>.1||S.hang>.1)return;for(const l of L)if(l.isIntersecting){const a=l.target,i=D_.indexOf(a);see.unobserve(a);setTimeout(()=>a.classList.add('peek'),500+i*350);setTimeout(()=>a.classList.remove('peek'),3300+i*350)}},{rootMargin:'0px 0px -10% 0px'});D_.forEach(a=>see.observe(a))}
+/* nothing says that the words can do something. Once, after the doors have shown themselves, one of those in the window does its part by itself,
+   a different one each time; not if the reader has found one already */
+{const A=$$('#sheet .fav,#sheet .egg').filter(e=>e.dataset.egg&&e.dataset.egg!='cheer');let found=0;A.forEach(e=>e.addEventListener('pointerenter',v=>{if(v.isTrusted)found=1}));
+ const play=e=>{const k=e.dataset.egg,r=e.getClientRects()[0],ev=t=>e.dispatchEvent(new PointerEvent(t,{clientX:r.left+r.width/2,clientY:r.top+r.height/2})),end=ms=>setTimeout(()=>{e.classList.remove('on');ev('pointerleave')},ms);
+  if(k=='rua'){const t=e.textContent;for(let i=1;i<6;i++)setTimeout(()=>{if(!found)e.textContent+='rua'},i*170);setTimeout(()=>{if(!found)e.textContent=t},1900);return}
+  e.classList.add('on');ev('pointerenter');if(k=='piano')$$('.kw i',e).slice(0,14).forEach((i,n)=>setTimeout(()=>i.dispatchEvent(new PointerEvent('pointerover',{bubbles:true,clientX:i.getBoundingClientRect().left,clientY:i.getBoundingClientRect().top+4})),200+n*120));end(k=='piano'?2300:k=='oasis'?2400:k=='tennis'?2600:1900)};
+ const see=new IntersectionObserver(L=>{if(!L.some(l=>l.isIntersecting))return;see.disconnect();if(still)return;setTimeout(()=>{if(found||S.open>.1||S.hang>.1||sea.on||one.on)return;const V=A.filter(e=>{const r=e.getClientRects()[0];return r&&r.top>40&&r.bottom<H-20});if(V.length)play(V[Math.floor(Math.random()*V.length)])},4700)},{rootMargin:'0px 0px -18% 0px'});new Set(A.map(e=>e.closest('li'))).forEach(l=>see.observe(l))}

@@ -100,3 +100,9 @@ function hover(e){const f=near(e.clientX,e.clientY,S.bunt>.5?26:8);cv.style.curs
 cv.addEventListener('pointerleave',()=>photo.bunt(0));
 /* The small page works like a map of the page: click a part of it and you land there. */
 function tap(e){const x=e.clientX,y=e.clientY,p=onPaper(x,y);if(p>=0){const t=clamp(p*Hp+TOP-H*.32,0,E);if(S.hang>.5){photo.at0=null;scrollTo(0,t);visit('')}else if(sea.on){visit('');glide(t,1100)}else glide(t,1700);return}if(near(x,y,12)>=0)visit('#photographs')}
+/* nobody can see that the ocean moves: a few words beside the pointer say so, until it has been dragged once */
+{const el=$('#pull');let done=0,t=0;const off=()=>{clearTimeout(t);t=0;el.classList.remove('yes')};
+ addEventListener('pointermove',e=>{if(done)return;if(sea.on){done=1;return off()}
+  if(e.pointerType!='mouse'||e.buttons||S.open>.02||S.hang>.02||one.on||scrollY>E-H*.15||!e.target.closest||!e.target.closest('#sea,#piles,#marks,#pins'))return off();
+  const w=el.offsetWidth,x=e.clientX+16+w>W-8?e.clientX-w-12:e.clientX+16;el.style.transform=`translate(${x}px,${Math.min(e.clientY+14,H-34)}px)`;if(!t)t=setTimeout(()=>el.classList.add('yes'),300)},{passive:true});
+ addEventListener('scroll',off,{passive:true});document.documentElement.addEventListener('mouseleave',off)}
