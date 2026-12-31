@@ -27,6 +27,10 @@ $$('#sheet [data-egg="oasis"]').forEach(e=>{e.innerHTML='<span class="half">Oa</
 $$('#sheet [data-egg="radiohead"]').forEach(e=>{const w=e.textContent,to=[4,7,1,8,0,5,2,6,3];e.setAttribute('role','img');e.setAttribute('aria-label',w);e.innerHTML=`<span class="rp" aria-hidden="true">${[...w].map(c=>`<i>${c}</i>`).join('')}</span><span class="note" aria-hidden="true">♪ Everything in Its Right Place, <i>Kid A</i></span>`;
  const L=$$('.rp i',e);let busy=0;const run=()=>{if(busy||still)return;busy=1;const x=L.map(i=>i.offsetLeft+i.offsetWidth/2);let end;L.forEach((i,k)=>{const d=x[to[k]]-x[k],T=2300,b=.52+k*.05,far=`translate(${d}px,${k%2?-3:3}px) rotate(${(k%3-1)*9}deg)`;end=i.animate([{transform:'none',offset:0,easing:'cubic-bezier(.4,0,.2,1)'},{transform:far,offset:.24},{transform:far,offset:b-.1,easing:'cubic-bezier(.3,0,.2,1)'},{transform:'none',offset:b},{transform:'none',offset:1}],{duration:T})});end.onfinish=()=>busy=0};
  e.addEventListener('pointerenter',run);e.addEventListener('focus',run)});
+/* a note stands at its own words, not at the beginning of the paragraph, and keeps within the column: below them, or above where the line below would be hidden */
+$$('#sheet .note').forEach(n=>{const e=n.parentElement,c=e.closest('li,.foot'),put=()=>{const p=n.offsetParent;if(!p)return;const q=[...e.getClientRects()].filter(r=>r.width>1),a=p.getBoundingClientRect(),b=c.getBoundingClientRect(),k=b.width/c.offsetWidth,up=e.dataset.egg=='cc',r=up?q[0]:q[q.length-1];
+ n.style.left=(b.left-a.left)/k+Math.max(-6,Math.min((r.left-b.left)/k-6,c.offsetWidth-n.offsetWidth))+'px';n.style.top=(up?(r.top-a.top)/k-n.offsetHeight-2:(r.bottom-a.top)/k+1)+'px'};
+ for(const t of['pointerenter','focus','click'])e.addEventListener(t,put)});
 /* the dot of the i is the ball: the letter gives it up while the ball is in play */
 /* the whole sentence sets it off, and it happens at the word (.at); where a sentence has several, each word has its own */
 $$('#sheet [data-egg="tennis"] .at').forEach(e=>{e.innerHTML='tenn<span class="ti"><b>i</b><u aria-hidden="true">ı</u><i aria-hidden="true"></i></span>s';e.addEventListener('click',()=>{})});

@@ -13,7 +13,7 @@ RYM,LB,DB='https://rateyourmusic.com/~ruaruaxu','https://letterboxd.com/ruaruaxu
 # plain words; some of them do something when they are pointed at (eggs.js). My lists are linked further on in the same line
 # what a surprise alludes to, said while it plays (checked 2026-12-30)
 NOTE={'longvac':'“When nothing goes right, take it as a vacation sent by the gods.” (Sena, Episode 2)<br>And a ball dropped from the third floor bounces all the way back. (Episode 1)','yiyi':'Yang-Yang photographs the backs of people’s heads, which they cannot see','mitty':'The longboard ride in Iceland',
-'velvet':'The banana on the cover of <i>The Velvet Underground &amp; Nico</i>','nmh':'♪ <i>In the Aeroplane Over the Sea</i>','anger':'♪ A song by Oasis, on <i>(What’s the Story) Morning Glory?</i>','begin':'Don’t think that real life has yet to begin'}
+'velvet':'The banana on the cover of <i>The Velvet Underground &amp; Nico</i>','nmh':'♪ <i>In the Aeroplane Over the Sea</i>','anger':'♪ A song by Oasis, on <i>(What’s the Story) Morning Glory?</i>','begin':'Don’t think that real life has yet to begin','cc':'You are welcome to borrow from this design, but not for profit. Please say where it comes from.'}
 def fav(k,t): return f'<span class="fav" data-egg="{k}">{t}'+(f'<span class="note" aria-hidden="true">{NOTE[k]}</span>' if k in NOTE else '')+'</span>'
 FILMS=[fav('lotr','The Lord of the Rings'),fav('yiyi','Yi Yi'),fav('mitty','The Secret Life of Walter Mitty')]
 TV=fav('longvac','<span lang="ja">ロングバケーション</span>')
@@ -66,13 +66,13 @@ lis=lambda h:re.findall(r'<li>.*?</li>',h,re.S)
 def dated(L): return ''.join(re.sub(r'<li>(<time.*?</time>) <span>(.*)</span></li>',r'<dt>[\1]</dt><dd>\2</dd>',tidy(x)) for x in L)
 # the last line of the page. Its date is the day of the build
 TODAY=datetime.date.today()
-FOOT=f'<p class="foot">© {TODAY.year} Wenrui Xu. Last updated {TODAY:%B} {TODAY.day}, {TODAY.year}. {fav("begin",chr(60)+"span lang=zh-Hans>不要以为真正的生活还未开始。</span>")} {fav("anger","Don’t look back in anger")}.</p>'
+FOOT=f'<p class="foot">© {TODAY.year} Wenrui Xu. Design and code under {fav("cc",chr(60)+"a style=white-space:nowrap href=https://github.com/ruaruaxu/ruaruaxu.github.io/blob/main/LICENSE>CC BY-NC 4.0</a>")}. Last updated {TODAY:%B} {TODAY.day}, {TODAY.year}.<br>{fav("begin",chr(60)+"span lang=zh-Hans>不要以为真正的生活还未开始。</span>")} {fav("anger","Don’t look back in anger")}.</p>'
 def main():
     T=tidy; D=T(DO); k=D.index(' My methodological'); r=D.index(' My recent work'); body=re.sub('</?b>','',D[k+1:r]);
     keep=lambda h:re.sub(r'(<a [^>]*>)([^<]{1,24})(</a>)',lambda m:m[1]+m[2].replace(' ','\u00a0')+m[3],T(h)); links=' '.join(f'<a class="br" href="{h}">[{n}]</a>' for n,h in PROFILES[1:] if n not in('ORCID','ResearchGate'))
     pubs=''.join(pub(x,shot(q) if q.get('image') else '',q.get('new')) for x,q in zip(lis(MAIN),P['main'])); news=dated(NEWS[:5])
     return f'''<h1>Wenrui Xu <span lang="zh-Hans">徐文睿</span></h1>
-<p class="nav"><span class="nb">wenruixu(at)outlook(dot)com</span> {links} <a class="br" href="{CV}"><b>[CV]</b></a></p>
+<p class="nav"><span class="nb">wenruixu(at)outlook(dot)com<button id="tone" type="button">[Dark]</button></span> {links} <a class="br" href="{CV}"><b>[CV]</b></a></p>
 <p class="sign">{sign()}</p>
 <div class="hi"><p>{T(HELLO)}</p><p>{D[:k]}</p><p>{body}</p><span class="mine">{me()}</span></div>
 <p>{D[r+1:]}</p>
@@ -139,12 +139,14 @@ def b64s():
     return th+''.join(f'<script type="text/plain" id="p-{f[:-5]}">{b64(IMG+f)}</script>' for f in sorted(os.listdir(IMG)) if f.endswith('.webp'))
 JS=''.join(f"<script>{rd(f)}</script>" for f in ('map.js','site.js','sea.js','photo.js','leaf.js','boot.js','eggs.js'))
 BODY=main()
+# before anything is painted: the version that the visitor chose, or that of the system
+TONE="{let t;try{t=localStorage.tone}catch(e){}if(t?t=='dark':matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.classList.add('dark')}"
 page=f'''<!DOCTYPE html>
-<!-- Designed and built by Wenrui Xu. You are welcome to borrow from the design and the code. Please say where it comes from:
+<!-- Designed and built by Wenrui Xu. You are welcome to borrow from the design and the code for noncommercial use. Please say where it comes from:
      "Design based on wenruixu.com by Wenrui Xu", with a link to https://wenruixu.com. The photographs, texts and design works are not included.
      The terms: https://github.com/ruaruaxu/ruaruaxu.github.io/blob/main/LICENSE -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Wenrui Xu 徐文睿</title>
-<style>{css}</style></head><body>
+<script>{TONE}</script><style>{css}</style></head><body>
 <canvas id="sea" aria-label="A map of the world. The arrow keys move it."></canvas><div id="pins"></div><div id="marks"></div>
 <div id="world"><div id="stick"><main id="sheet">{BODY}<i id="thread"></i><svg id="seam" aria-hidden="true"><defs><linearGradient id="dusk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"></linearGradient></defs><path/><path/></svg></main></div></div>
 <div id="pull" aria-hidden="true"><span class="to l">←</span> <span class="kp">Drag the ocean</span> <span class="em">🌊</span> <span class="to">→</span></div><div id="leaf" hidden><section class="paper"></section></div><div id="piles"></div><div id="one" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Photograph"><img alt=""><div class="cap"></div></div><div id="read" aria-hidden="true"><i></i></div><button id="more" type="button"><span class="kp">Keep scrolling</span> <span class="em" aria-hidden="true">🌏</span><br><span aria-hidden="true">↓</span></button><div id="tools"><span id="zoom"><button type="button" data-z="-1" aria-label="Zoom out"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 6H12"/></svg></button><button type="button" data-z="1" aria-label="Zoom in"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 6H12M6 0V12"/></svg></button></span><a id="all" href="#photographs" style="display:none">[All photographs]</a><a id="earth" href="#globe" style="display:none">[Back to Earth]</a><button id="back" type="button">[Back to the page]</button><div id="out" aria-hidden="true"><span class="kp">Zoom out to the globe</span> <span class="em">🌍</span></div></div>

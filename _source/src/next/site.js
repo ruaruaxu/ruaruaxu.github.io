@@ -6,7 +6,7 @@ const cv=$('#sea'),g=cv.getContext('2d',{alpha:false}),sheet=$('#sheet'),stick=$
 let BOT=.44;const pullAt=y=>clamp((y-E)/PULL,0,1),slide=p=>H*.26*(1-Math.exp(-p*PULL/(H*.26)));
 /* how far the small sheet drifts, in degrees east and north, and at what depth it has arrived */
 const DRIFT=[45,-30,.5];
-const Q=1.25,LONC=175.2,TOPLAT=36,ENDLAT=-10,GLAT=8,BLUE='#00e';
+const Q=1.25,LONC=175.2,TOPLAT=36,ENDLAT=-10,GLAT=8;
 const HOME={hefei:[117.23,31.82],shanghai:[121.47,31.23],beijing:[116.41,39.9],berkeley:[-122.26,37.87]},LEGS=[great(HOME.hefei,HOME.shanghai,8),great(HOME.shanghai,HOME.beijing,16),great(HOME.beijing,HOME.berkeley,180)];
 
 /* Everything that moves is a number in S, and go() moves it. */
@@ -55,13 +55,13 @@ function cam(){const y=scrollY,t=clamp(y/E,0,1),p=pull=sea.on?S.far:Math.max(pul
 function greek(){const o=[],b=sheet.getBoundingClientRect(),k=b.width/sheet.offsetWidth,r=document.createRange(),w=document.createTreeWalker(sheet,NodeFilter.SHOW_TEXT);let n;
  while(n=w.nextNode()){const p=n.parentElement;if(!n.data.trim()||p.closest('[hidden],svg,.o,.note'))continue;const link=!!p.closest('a,button'),big=!!p.closest('h1'),re=/\S+/g;let m;while(m=re.exec(n.data)){r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);for(const q of r.getClientRects())o.push([(q.left-b.left)/k-b.width/k/2,(q.right-b.left)/k-b.width/k/2,((q.top+q.bottom)/2-b.top)/k-Hp/2,big?2:1,link])}}
  return o}
-function paper(m,dark){const k=m.k,flat=m.z<1,sx=k/v.s,sy=k/v.s/v.q,rel=w180(flat?(m.X-v.x)/v.s:LONC-v.lon),lat0=flat?v.lat-(m.Y+k*Hp/2-v.y)/v.s/v.q:GLAT,w=(CW+2*GUT)/2,half=w*sx,ink='#000';if(!words)words=greek();
+function paper(m,dark){const k=m.k,flat=m.z<1,sx=k/v.s,sy=k/v.s/v.q,rel=w180(flat?(m.X-v.x)/v.s:LONC-v.lon),lat0=flat?v.lat-(m.Y+k*Hp/2-v.y)/v.s/v.q:GLAT,w=(CW+2*GUT)/2,half=w*sx,ink=INK.ink;if(!words)words=greek();
  /* where the map is cut, opposite the middle of the window, the card is cut with it: one part goes on at each side */
  for(const o of[-360,0,360]){const r=rel+o;if(r-half>180||r+half<-180)continue;const cut=l=>clamp(l,-179.999,179.999),ll=(a,b)=>P(v.lon+cut(r+a*sx),lat0-b*sy),out=a=>Math.abs(r+a*sx)>180,edge=[];
   for(let i=0;i<=30;i++)edge.push([-w,mix(-Hp/2,Hp/2,i/30)]);for(let i=1;i<8;i++)edge.push([mix(-w,w,i/8),Hp/2]);for(let i=30;i>=0;i--)edge.push([w,mix(-Hp/2,Hp/2,i/30)]);for(let i=7;i>0;i--)edge.push([mix(-w,w,i/8),-Hp/2]);
   /* what has turned behind the horizon is drawn onto the rim, as the land is */
-  const R=v.s/D/v.c,line=[];let vis=0;for(const[a,b]of[...edge,edge[0]]){const q=ll(a,b);if(q[2]>0){vis++;rim(line,[q[0],q[1]],v,R)}else{const h=Math.atan2((v.y-q[1])/v.q,q[0]-v.x);rim(line,[v.x+R*Math.cos(h),v.y-v.q*R*Math.sin(h),h],v,R)}}if(!vis)continue;g.beginPath();for(const q of line)g.lineTo(q[0],q[1]);g.closePath();g.fillStyle=dark?INK.ncard:'#fff';g.fill();g.lineWidth=.6;g.strokeStyle=ink;g.stroke();
-  /* toward the edge of the globe the words fade before they run together */const A_=g.globalAlpha;g.globalAlpha=A_*ramp(.05,.3,ll(0,0)[2]);for(const[link,big]of[[0,1],[0,2],[1,1]]){g.beginPath();for(const d of words){if(!!d[4]!=!!link||d[3]!=big||out(d[0])&&out(d[1]))continue;const a=ll(d[0],d[2]),b=ll(d[1],d[2]);if(a[2]<=0||b[2]<=0)continue;g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1])}g.lineWidth=Math.max(.5,k*8*big);g.strokeStyle=link?(dark?INK.nroute:BLUE):ink;g.stroke()}g.globalAlpha=A_}}
+  const R=v.s/D/v.c,line=[];let vis=0;for(const[a,b]of[...edge,edge[0]]){const q=ll(a,b);if(q[2]>0){vis++;rim(line,[q[0],q[1]],v,R)}else{const h=Math.atan2((v.y-q[1])/v.q,q[0]-v.x);rim(line,[v.x+R*Math.cos(h),v.y-v.q*R*Math.sin(h),h],v,R)}}if(!vis)continue;g.beginPath();for(const q of line)g.lineTo(q[0],q[1]);g.closePath();g.fillStyle=dark?INK.ncard:INK.paper;g.fill();g.lineWidth=.6;g.strokeStyle=ink;g.stroke();
+  /* toward the edge of the globe the words fade before they run together */const A_=g.globalAlpha;g.globalAlpha=A_*ramp(.05,.3,ll(0,0)[2]);for(const[link,big]of[[0,1],[0,2],[1,1]]){g.beginPath();for(const d of words){if(!!d[4]!=!!link||d[3]!=big||out(d[0])&&out(d[1]))continue;const a=ll(d[0],d[2]),b=ll(d[1],d[2]);if(a[2]<=0||b[2]<=0)continue;g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1])}g.lineWidth=Math.max(.5,k*8*big);g.strokeStyle=link?(dark?INK.nroute:INK.blue):ink;g.stroke()}g.globalAlpha=A_}}
 let trip=null,last_=null;
 /* On the resting page the line leaves the true great circle a little and goes through the page, along the gap between my name and the first
    sentence: almost level over the text, with a shoulder in each margin. As soon as the map is moved or shrinks it eases back to the real way. */
@@ -88,14 +88,14 @@ function rope(n){const N=LEGS[2].length/2-1,f=string(n);g.lineWidth=lw;
  const k=clamp(S.route-2,0,1);if(!k)return;g.beginPath();let on=0,pv=0;for(let i=0;i<=N*k;i++){const q=f(i);if(q[2]<0||on&&Math.abs(q[3]-pv)>180&&S.hang<.5){on=q[2]>=0;if(on)g.moveTo(q[0],q[1])}else{on?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);on=1}pv=q[3]}g.stroke()}
 /* the ink: color comes into the map as you move over it, and it is all there when the globe is */
 const inkNow=m=>Math.max(ramp(.2,1,S.ink)/* a hand that only passes leaves no trace */,ramp(.08,.5,m.p),S.hang);
-function frame(n){const m=cam(),o=sun(),ink=inkNow(m),dark=1-S.hang;P=proj(v);seam.set(m);g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.fillStyle='#fff';g.fillRect(0,0,W,H);g.lineJoin='round';g.lineCap='butt';
- const shore=coastPath(P,v,W,H);let land,night;if(ink>.004){g.globalAlpha=ink;g.fillStyle=water.fill(g,v,dpr);g.fill(seaShape(P,v));land=landShape(v,W,H);g.fillStyle=INK.land;g.fill(land,'evenodd');g.globalAlpha=1}
- g.strokeStyle='#000';g.lineWidth=.65;g.stroke(shore);g.strokeStyle=BLUE;rope(n);
- if(ink*dark>.004){night=nightShape(P,v,o);g.save();g.clip(night);g.globalAlpha=ink*dark;g.fillStyle=INK.nsea;g.fillRect(0,0,W,H);g.fillStyle=water.p;g.fillRect(0,0,W,H);g.fillStyle=INK.nland;g.fill(land,'evenodd');g.globalAlpha=1;g.strokeStyle='#000';g.lineWidth=.65;g.stroke(shore);g.strokeStyle=INK.nroute;if(ink>.5||dark<1){g.globalAlpha=ramp(.3,.8,ink)*dark;lw=2;rope(n);lw=1}g.restore();g.globalAlpha=1}
+function frame(n){const m=cam(),o=sun(),ink=inkNow(m),dark=1-S.hang;P=proj(v);seam.set(m);g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.fillStyle=INK.paper;g.fillRect(0,0,W,H);g.lineJoin='round';g.lineCap='butt';
+ const shore=coastPath(P,v,W,H);let land,night;if(ink>.004){g.globalAlpha=ink;const w=seaShape(P,v);if(INK.sea){g.fillStyle=INK.sea;g.fill(w)}g.fillStyle=water.fill(g,v,dpr);g.fill(w);land=landShape(v,W,H);g.fillStyle=INK.land;g.fill(land,'evenodd');g.globalAlpha=1}
+ g.strokeStyle=INK.ink;g.lineWidth=.65;g.stroke(shore);g.strokeStyle=INK.blue;rope(n);
+ if(ink*dark>.004){night=nightShape(P,v,o);g.save();g.clip(night);g.globalAlpha=ink*dark;g.fillStyle=INK.nsea;g.fillRect(0,0,W,H);g.fillStyle=water.p;g.fillRect(0,0,W,H);g.fillStyle=INK.nland;g.fill(land,'evenodd');g.globalAlpha=1;g.strokeStyle=INK.ink;g.lineWidth=.65;g.stroke(shore);g.strokeStyle=INK.nroute;if(ink>.5||dark<1){g.globalAlpha=ramp(.3,.8,ink)*dark;lw=2;rope(n);lw=1}g.restore();g.globalAlpha=1}
  /* away from its own size the page is an abstract card; at night it turns over, and its blue links are yellow */
  /* the card is whole under the page before the words begin to fade, so the map never shows through */
  const as=m.p>0||S.chip>0||S.hang>0?1:0,/* it leaves when one album is opened */gone=1-ramp(0,.4,S.row),card=as*(1-ramp(.42,.6,m.k)),under=as*gone*(1-ramp(.6,.72,m.k));if(under>0){g.globalAlpha=under;paper(m,0);if(night){g.save();g.clip(night);g.globalAlpha=under*Math.max(ink*dark,.001);paper(m,1);g.restore()}g.globalAlpha=1}m.card=card;last_=m;
- if(m.b>.7&&S.hang<.3){g.globalAlpha=ramp(.7,1,m.b);g.strokeStyle='#000';g.lineWidth=1;g.beginPath();g.arc(v.x,v.y,v.s/D/v.c,0,7);g.stroke();g.globalAlpha=1}
+ if(m.b>.7&&S.hang<.3){g.globalAlpha=ramp(.7,1,m.b);g.strokeStyle=INK.ink;g.lineWidth=1;g.beginPath();g.arc(v.x,v.y,v.s/D/v.c,0,7);g.stroke();g.globalAlpha=1}
 {const N=LEGS[2].length/2-1;seam.draw(m,string(n),N,clamp(S.route-2,0,1),ink*dark)}
  const X0=L0+CW/2,Y0=H*BOT+Math.max(0,E-scrollY)-Hp,tx=m.X-X0,ty=m.Y-Y0,off=Math.abs(tx)>.01||Math.abs(ty)>.01||m.k!=1;
  sheet.style.transform=off?`translate(${tx}px,${ty}px) scale(${m.k})`:'';sheet.style.opacity=(1-card)*gone;{/* the edge of the card is there as soon as the page leaves its own size */const e=as?Math.max(ramp(1,.9,m.k),S.chip):0;sheet.style.outline=e>.01?`${(.7/m.k).toFixed(2)}px solid rgba(0,0,0,${e.toFixed(2)})`:''}sheet.style.visibility=(1-card)*gone<.01?'hidden':'';
