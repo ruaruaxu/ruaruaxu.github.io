@@ -1,4 +1,4 @@
-import sys,json,re,base64,os,io,shutil
+import sys,json,re,base64,os,io,shutil,datetime
 sys.path.insert(0,'src/next'); from content import *
 rd=lambda f:open('src/next/'+f).read(); J=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':'))
 t=open('build/assets/coast.js').read(); COAST=re.search(r'COAST_HI=(\[.*?\]);',t,re.S).group(1)
@@ -13,7 +13,7 @@ RYM,LB,DB='https://rateyourmusic.com/~ruaruaxu','https://letterboxd.com/ruaruaxu
 # plain words; some of them do something when they are pointed at (eggs.js). My lists are linked further on in the same line
 # what a surprise alludes to, said while it plays (checked 2026-12-30)
 NOTE={'longvac':'“When nothing goes right, take it as a vacation sent by the gods.” (Sena, Episode 2)<br>And a ball dropped from the third floor bounces all the way back. (Episode 1)','yiyi':'Yang-Yang photographs the backs of people’s heads, which they cannot see','mitty':'The longboard ride in Iceland',
-'velvet':'The banana on the cover of <i>The Velvet Underground &amp; Nico</i>','nmh':'♪ <i>In the Aeroplane Over the Sea</i>'}
+'velvet':'The banana on the cover of <i>The Velvet Underground &amp; Nico</i>','nmh':'♪ <i>In the Aeroplane Over the Sea</i>','anger':'♪ A song by Oasis, on <i>(What’s the Story) Morning Glory?</i>','begin':'Don’t think that real life has yet to begin'}
 def fav(k,t): return f'<span class="fav" data-egg="{k}">{t}'+(f'<span class="note" aria-hidden="true">{NOTE[k]}</span>' if k in NOTE else '')+'</span>'
 FILMS=[fav('lotr','The Lord of the Rings'),fav('yiyi','Yi Yi'),fav('mitty','The Secret Life of Walter Mitty')]
 TV=fav('longvac','<span lang="ja">ロングバケーション</span>')
@@ -64,6 +64,9 @@ def shot(p,L=None,to='figure'):
     return f'<a class="shot" href="#{to}/{len(L)}"><img width="{im.width}" height="{im.height}" alt="{html.escape(p.get("image_alt") or "Figure from the paper: "+curl(p["title"]))}" src="data:image/webp;base64,{base64.b64encode(b.getvalue()).decode()}"></a>'
 lis=lambda h:re.findall(r'<li>.*?</li>',h,re.S)
 def dated(L): return ''.join(re.sub(r'<li>(<time.*?</time>) <span>(.*)</span></li>',r'<dt>[\1]</dt><dd>\2</dd>',tidy(x)) for x in L)
+# the last line of the page. Its date is the day of the build
+TODAY=datetime.date.today()
+FOOT=f'<p class="foot">© {TODAY.year} Wenrui Xu. Last updated {TODAY:%B} {TODAY.day}, {TODAY.year}. {fav("begin",chr(60)+"span lang=zh-Hans>不要以为真正的生活还未开始。</span>")} {fav("anger","Don’t look back in anger")}.</p>'
 def main():
     T=tidy; D=T(DO); k=D.index(' My methodological'); r=D.index(' My recent work'); body=re.sub('</?b>','',D[k+1:r]);
     keep=lambda h:re.sub(r'(<a [^>]*>)([^<]{1,24})(</a>)',lambda m:m[1]+m[2].replace(' ','\u00a0')+m[3],T(h)); links=' '.join(f'<a class="br" href="{h}">[{n}]</a>' for n,h in PROFILES[1:] if n not in('ORCID','ResearchGate'))
@@ -85,7 +88,8 @@ def main():
 <p>I also enjoy city walking and photography. Here are some <a class="br" href="#photographs">[<span class="em" aria-hidden="true">📷</span>photographs]</a> I took along the way, also on <a href="https://500px.com/p/ruaruaxu/galleries/personal-best">500px</a>.</p>
 <h2>Misc</h2>
 <ul>{''.join(f'<li>{T(x)}</li>' for x in MISC)}</ul>
-<p class="psst"><b><span class="em" aria-hidden="true">💻</span> Psst, you missed a lot!</b><br>Open this page on a computer and drag the ocean.</p>'''
+<p class="psst"><b><span class="em" aria-hidden="true">💻</span> Psst, you missed a lot!</b><br>Open this page on a computer and drag the ocean.</p>
+{FOOT}'''
 # A design variant may replace page.css, main.py (its own main()) and add extra.js: python3 src/next/build.py <key>
 KEY_=sys.argv[1] if len(sys.argv)>1 and not sys.argv[1].startswith('-') else ''
 VD=f'variants/{KEY_}/' if KEY_ else ''; css=open(VD+'page.css').read() if VD and os.path.exists(VD+'page.css') else rd('page.css'); css=css.replace('NAME_WOFF2','data:font/woff2;base64,'+base64.b64encode(open('src/next/name.woff2','rb').read()).decode());

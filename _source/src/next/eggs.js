@@ -52,7 +52,7 @@ const title=document.title;document.addEventListener('visibilitychange',()=>{doc
  const see=new IntersectionObserver(L=>{if(S.open>.1||S.hang>.1)return;for(const l of L)if(l.isIntersecting){const a=l.target,i=D_.indexOf(a);see.unobserve(a);setTimeout(()=>a.classList.add('peek'),500+i*350);setTimeout(()=>a.classList.remove('peek'),3300+i*350)}},{rootMargin:'0px 0px -10% 0px'});D_.forEach(a=>see.observe(a))}
 /* nothing says that the words can do something. Once, after the doors have shown themselves, one of those in the window does its part by itself,
    a different one each time; not if the reader has found one already */
-{const A=$$('#sheet .fav,#sheet .egg').filter(e=>e.dataset.egg&&e.dataset.egg!='cheer');let found=0;A.forEach(e=>e.addEventListener('pointerenter',v=>{if(v.isTrusted)found=1}));
+{const A=$$('#sheet .fav,#sheet .egg').filter(e=>e.dataset.egg&&e.dataset.egg!='cheer'&&e.closest('li'));let found=0;A.forEach(e=>e.addEventListener('pointerenter',v=>{if(v.isTrusted)found=1}));
  const play=e=>{const k=e.dataset.egg,r=e.getClientRects()[0],ev=t=>e.dispatchEvent(new PointerEvent(t,{clientX:r.left+r.width/2,clientY:r.top+r.height/2})),end=ms=>setTimeout(()=>{e.classList.remove('on');ev('pointerleave')},ms);
   if(k=='rua'){const t=e.textContent;for(let i=1;i<6;i++)setTimeout(()=>{if(!found)e.textContent+='rua'},i*170);setTimeout(()=>{if(!found)e.textContent=t},1900);return}
   e.classList.add('on');ev('pointerenter');if(k=='piano')$$('.kw i',e).slice(0,14).forEach((i,n)=>setTimeout(()=>i.dispatchEvent(new PointerEvent('pointerover',{bubbles:true,clientX:i.getBoundingClientRect().left,clientY:i.getBoundingClientRect().top+4})),200+n*120));end(k=='piano'?2300:k=='oasis'?2400:k=='tennis'?2600:1900)};
