@@ -14,7 +14,7 @@ function emote(e,ch,how,ev,ms=1500){const R=[...e.getClientRects()],r=ev&&R.find
  const at=(x,y,o,k,t,a=0,b=1)=>({transform:`translate(-50%,-85%) translate(${(across?x*r.width:x*f).toFixed(1)}px,${(y*f).toFixed(1)}px) rotate(${a}deg) scale(${k})`,opacity:o,filter:`brightness(${b})`,offset:t});
  if(still){i.style.transform=at(across?.5:0,0,1,1,0).transform;setTimeout(()=>i.remove(),1100);return}
  i.animate(POP[how].map(p=>at(...p)),{duration:ms,easing:'ease-out',fill:'both'}).onfinish=()=>i.remove()}
-for(const[k,ch,how,ms]of[['velvet','🍌','rock'],['nmh','✈️','fly',1900],['mitty','🛹','slide',1900],['yiyi','📷','flash'],['guitar','🎸','rock'],['spicy','🌶️','rock'],['ski','⛷️','ski',2000],['plan','🗓️','up']])$$(`#sheet [data-egg="${k}"]`).forEach(e=>{let t=0;e.addEventListener('pointerenter',v=>{const n=performance.now();if(n-t<(ms||1500))return;t=n;const at=$('.at',e);emote(at||e,ch,how,at?null:v,ms);/* and somebody on a board behind */if(k=='ski')setTimeout(()=>emote(e,'🏂',how,v,ms),480)});e.addEventListener('click',()=>{})});
+for(const[k,ch,how,ms]of[['velvet','🍌','rock'],['nmh','✈️','fly',1900],['mitty','🛹','slide',1900],['yiyi','📷','flash'],['guitar','🎸','rock'],['spicy','🌶️','rock'],['ski','⛷️','ski',2000]])$$(`#sheet [data-egg="${k}"]`).forEach(e=>{let t=0;e.addEventListener('pointerenter',v=>{const n=performance.now();if(n-t<(ms||1500))return;t=n;const at=$('.at',e);emote(at||e,ch,how,at?null:v,ms);/* and somebody on a board behind */if(k=='ski')setTimeout(()=>emote(e,'🏂',how,v,ms),480)});e.addEventListener('click',()=>{})});
 /* phones show what happens on hover only for things that can be tapped */
 $$('#sheet .fav').forEach(e=>e.addEventListener('click',()=>{}));
 /* there is one ring */
