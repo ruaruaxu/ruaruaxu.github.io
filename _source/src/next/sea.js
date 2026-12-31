@@ -50,7 +50,9 @@ const sea={on:0,gone:0,aim:1,fresh:0,v:[0,0],goal:null,ink:0,
   if(way>0&&d>0){T=LAB.now;const g_=this.own&&under(W/2,y);if(g_){const s=s0*Math.exp(d),A=[...ALB,...MK,...Object.values(LAB)],off=p=>{const q=P(p.lon,p.lat);return q[2]>0&&q[1]>0&&q[1]<H?Math.abs(q[0]-W/2):W};
    if(A.some(p=>Math.abs(w180(p.lon-g_[0]))*s<W*.3&&Math.abs(g_[1]-p.lat)*s*Q<H*.3))T=null;else{const p=A.reduce((a,b)=>off(b)<off(a)?b:a);if(off(p)<W*.1)T=p}}}
   this.shrink();this.to(d,W/2,y,0,T)},
- to(d,x,y,aim=1,T=null){/* one turn of the wheel keeps to the place it began on, also past the flat world, which stands where it must *//* or a place is brought to the middle on the way (end) */this.end=T&&[x,y];if(T){this.held=[T.lon,T.lat];const q=P(T.lon,T.lat);if(!still&&q[2]>.1)[x,y]=q}else if(this.goal===null||Math.hypot(x-this.px,y-this.py)>4)this.held=under(x,y);this.aim=aim;this.goal=clamp(d,-1,Math.log(5));this.px=x;this.py=y;if(still){this.dive(this.goal,x,y,aim);this.goal=null}wake()},
+ to(d,x,y,aim=1,T=null){const busy=this.goal!==null;/* one turn of the wheel keeps to the place it began on, also past the flat world, which stands where it must *//* or a place is brought to the middle on the way (end) */this.end=T&&[x,y];if(T){this.held=[T.lon,T.lat];const q=P(T.lon,T.lat);if(!still&&q[2]>.1)[x,y]=q}else if(this.goal===null||Math.hypot(x-this.px,y-this.py)>4)this.held=under(x,y);this.aim=aim;this.goal=clamp(d,-1,Math.log(5));this.px=x;this.py=y;
+  /* a button sets off gently and arrives gently, in the same time on every screen; pressed again on the way, it keeps its pace */
+  this.way=aim?null:{t:performance.now(),c:this.depth(),x,y,ms:1000+350*Math.abs(this.goal-this.depth()),e:busy?out:k=>k*k*(3-2*k)};if(still){this.dive(this.goal,x,y,aim);this.goal=null}wake()},
  /* what I have designed belongs with the cities I have lived in, and is written by the same rules: a name wherever there is room, and the year when near. The cities come first.
     A city is a dot, a work a small square. When near, a work shows one picture, with its name under it (photo.apart) */
  near:false,
@@ -68,7 +70,9 @@ for(const el of[marks,$('#piles')])el.addEventListener('scroll',()=>{el.scrollLe
 addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const d=mouse.on?Math.hypot(e.clientX-mouse.x,e.clientY-mouse.y):0;mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=1;if(sea.on)return wake();const t=e.target;if(t.closest&&t.closest('#sea,#piles,#marks,#pins')){if(S.open<.5)sea.ink=Math.min(1,sea.ink+Math.min(d,60)/460)}else sea.ink=0;wake()},{passive:true});
 document.documentElement.addEventListener('mouseleave',()=>{mouse.on=0;if(!sea.on)sea.ink=0;wake()});
 live.push(()=>{const d=sea.ink-S.ink;if(Math.abs(d)<.004){S.ink=sea.ink;return 0}S.ink+=still?d:clamp(d*.07,-.03,.045);return 1});
-live.push(()=>{if(sea.goal===null)return 0;const c=sea.depth(),d=sea.goal-c;if(sea.end){const k=Math.abs(d)<.002?1:.2;sea.px+=(sea.end[0]-sea.px)*k;sea.py+=(sea.end[1]-sea.py)*k}if(Math.abs(d)<.002){sea.dive(sea.goal,sea.px,sea.py,sea.aim);sea.goal=null;return 0}let n=c+d*.2;if(c*n<0)n=c>0?-1e-4:0;sea.dive(n,sea.px,sea.py,sea.aim);return 1});
+live.push(()=>{if(sea.goal===null)return 0;const w=sea.way,c=sea.depth();if(w){const k=Math.min(1,(performance.now()-w.t)/w.ms),e=w.e(k);if(sea.end){sea.px=mix(w.x,sea.end[0],e);sea.py=mix(w.y,sea.end[1],e)}
+ if(k==1){sea.dive(sea.goal,sea.px,sea.py,sea.aim);sea.goal=sea.way=null;return 0}let n=mix(w.c,sea.goal,e);if(c*n<0)n=c>0?-1e-4:0;sea.dive(n,sea.px,sea.py,sea.aim);return 1}
+ const d=sea.goal-c;if(sea.end){const k=Math.abs(d)<.002?1:.2;sea.px+=(sea.end[0]-sea.px)*k;sea.py+=(sea.end[1]-sea.py)*k}if(Math.abs(d)<.002){sea.dive(sea.goal,sea.px,sea.py,sea.aim);sea.goal=null;return 0}let n=c+d*.2;if(c*n<0)n=c>0?-1e-4:0;sea.dive(n,sea.px,sea.py,sea.aim);return 1});
 /* one hand on the water */
 const hand=new Map;let drag=null,pinch=0,quiet=0,rolled=0;addEventListener('scroll',()=>{rolled=performance.now();if(sea.on&&scrollY>E+1)scrollTo(0,E);/* scrolled all the way out: from here the wheel is a zoom */if(!sea.on&&(scrollY-E)/PULL>.985&&S.hang<.01&&!S.open)visit('#map')},{passive:true});
 for(const b of $$('#zoom button'))b.onclick=()=>sea.step(+b.dataset.z,H*.49);
