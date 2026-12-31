@@ -1659,7 +1659,7 @@
   image_large: "/assets/img/portfolio/huanggang-border-planning/riverfront-aerial.webp"
   alt: "Riverfront aerial of the Huanggang border planning proposal by Wenrui Xu"
   description: "Shenzhen–Hong Kong border, China.\n2023 graduation design by Wenrui Xu. Huanggang border-area planning and the Fulin port, cross-border hotel, and education complex."
-  count: 10
+  count: 8
   aspect: "2560 / 1191"
   layout_span: 2
   photos:
@@ -1691,14 +1691,6 @@
       description: "Shenzhen–Hong Kong border, China.\nThe elevated hotel and apartment volume creates layered sheltered spaces. The autonomous-shuttle loop attaches to the hotel and passes through the education-center volume."
       aspect: "2560 / 1338"
       image: "/assets/img/portfolio/fulin-port-complex/street-interface.webp"
-    - title: "Sunken Street — Connecting Below Ground"
-      description: "Shenzhen–Hong Kong border, China.\nThe second basement connects to the industrial park across the road. A continuous commercial frontage at the first basement leads toward Fulin metro station by the Shenzhen River."
-      aspect: "2560 / 1558"
-      image: "/assets/img/portfolio/fulin-port-complex/sunken-street.webp"
-    - title: "Shuttle Station — A Visible Transfer Point"
-      description: "Shenzhen–Hong Kong border, China.\nThe suspended loop becomes a continuous visual element within the education center and makes the transfer connection legible."
-      aspect: "2560 / 1440"
-      image: "/assets/img/portfolio/fulin-port-complex/shuttle-station.webp"
     - title: "Education Atrium — Daylight and Movement"
       description: "Shenzhen–Hong Kong border, China.\nSkylight and a continuous climbing route organize the cross-border education atrium. The shuttle loop marks the connection to the ground-floor port inspection starting point."
       aspect: "2472 / 2560"

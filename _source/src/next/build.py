@@ -27,7 +27,7 @@ f'I watch 100+ movies each year. <span class="cite" tabindex="0">Movies let us l
 f'I don’t have time to read as many books each year, but here are <a class="hid" href="#books"><span class="o" aria-hidden="true">[<span class="em" aria-hidden="true">📖</span></span>my favorite books<span class="o" aria-hidden="true">]</span></a>, and I’d love any recommendations on <a href="https://goodreads.com/ruaruaxu">Goodreads</a> or <a href="{DB}">Douban</a>!',
 '<span class="egg" data-egg="tennis">I am so addicted to <span class="at">tennis</span>, and I was a member of the Tsinghua School of Architecture Tennis Team.</span> <span class="egg" data-egg="ski">I also ski and snowboard</span>, and I made two little tools that anyone can use, one to <a class="ent" href="https://wenruixu.com/tennis/"><span class="o" aria-hidden="true">[<span class="em" aria-hidden="true">🎾</span></span>find a free tennis court<span class="o" aria-hidden="true">]</span></a> and one to <a class="ent" href="https://wenruixu.com/tahoe/"><span class="o" aria-hidden="true">[<span class="em" aria-hidden="true">🎿</span></span>plan the drive to Tahoe<span class="o" aria-hidden="true">]</span></a>.',
 '<span class="egg" data-egg="piano">I’ve been learning piano since I was 22 (I can play Chopin’s Waltz in A Minor now! Hope I can play Debussy’s La Fille aux Cheveux de Lin and Liszt’s Liebesträume one day!).</span> <span class="egg" data-egg="guitar">I also play <span class="at">guitar</span> and have long hoped to start a band, though it still hasn’t happened yet.</span>',
-'I enjoy making plans far more than is reasonable, so I built <a class="ent" href="https://personalos.wenruixu.com/"><span class="o" aria-hidden="true">[<span class="em" aria-hidden="true">🗓️</span></span>WenruiOS<span class="o" aria-hidden="true">]</span></a> to run my own time and money. Following the plans is another matter.',
+'I enjoy making plans far more than is reasonable, so I built <a class="ent" href="https://personalos.wenruixu.com/"><span class="o" aria-hidden="true">[<span class="em" aria-hidden="true">🗓️</span></span>Personal OS<span class="o" aria-hidden="true">]</span></a> to run my own time and money. Following the plans is another matter.',
 'I am a <span class="egg" data-egg="spicy">“No spicy, no joy”</span> person, and my “spiritual hometown” is <span data-egg="spicy">Sichuan</span>.','My nickname is <span class="egg" data-egg="rua">ruarua</span> or <span class="egg" data-egg="rua">rua</span>.']
 import io
 def tidy(s):
@@ -107,10 +107,17 @@ def cov(d):
     n='d-xicheng-cover'   # the photograph of the finished building, without the slide around it
     if not os.path.exists(IMG+n+'.webp'): im=Image.open(ROOT+[a for a in PORT if a['title'].startswith('Honglian')][0]['photos'][2]['image'].lstrip('/')).convert('RGB'); W,H=im.size; im=im.crop((int(W*.21),int(H*.094),int(W*.976),int(H*.936))); im.thumbnail((1200,1200)); im.save(IMG+n+'.webp',quality=78,method=6)
     return (n,)+Image.open(IMG+n+'.webp').size
-# one small picture of every work, for the map
+# one small picture of every work, for the map. A work of several apps is a pile of their screens instead: the first lies on top;
+# number of the picture, width, middle and top in hundredths of a print, how it is turned, and what is cut out of it (from, height to width)
+STACK={'wenruios':[(2,27,42,62,5,0,3),(3,98,3,40,2.5,.055,.74),(1,100,-2,0,-2,0,.625)]}
 for d in DESIGN:
     n,w,h=cov(d); f=TH+'work-'+d['id']+'.webp'; d['hw']=round(100*h/w)
     if not os.path.exists(f): im=Image.open(IMG+n+'.webp').convert('RGB'); im.thumbnail((240,240),Image.LANCZOS); im.save(f,quality=72,method=6)
+    if d['id'] in STACK:
+        d['stack']=STACK[d['id']]
+        for k,(j,*_) in enumerate(d['stack']):
+            f=TH+f"work-{d['id']}-{k+1}.webp"
+            if not os.path.exists(f): im=Image.open(IMG+d['ph'][j-1]['i']+'.webp').convert('RGB'); y=round(im.height*_[4]); im=im.crop((0,y,im.width,min(im.height,y+round(im.width*_[5])))); im.thumbnail((280,280),Image.LANCZOS); im.save(f,quality=76,method=6)
 # the logo of a tool, for the moon: logos/<id>.svg or .webp
 LOGO={f.split('.')[0]:'data:image/'+('svg+xml' if f.endswith('svg') else 'webp')+';base64,'+base64.b64encode(open('src/next/logos/'+f,'rb').read()).decode() for f in sorted(os.listdir('src/next/logos'))}
 def artists():
@@ -151,7 +158,7 @@ page=f'''<!DOCTYPE html>
 <script>{TONE}</script><style>{css}</style></head><body>
 <canvas id="sea" aria-label="A map of the world. The arrow keys move it."></canvas><div id="pins"></div><div id="marks"></div>
 <div id="world"><div id="stick"><main id="sheet">{BODY}<i id="thread"></i><svg id="seam" aria-hidden="true"><defs><linearGradient id="dusk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"></linearGradient></defs><path/><path/></svg></main></div></div>
-<div id="pull" aria-hidden="true"><span class="to l">←</span> <span class="kp">Drag the ocean</span> <span class="em">🌊</span> <span class="to">→</span></div><div id="leaf" hidden><section class="paper"></section></div><div id="piles"></div><div id="one" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Photograph"><img alt=""><div class="cap"></div></div><div id="read" aria-hidden="true"><i></i></div><button id="more" type="button"><span class="kp">Keep scrolling</span> <span class="em" aria-hidden="true">🌏</span><br><span aria-hidden="true">↓</span></button><div id="tools"><span id="zoom"><button type="button" data-z="-1" aria-label="Zoom out"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 6H12"/></svg></button><button type="button" data-z="1" aria-label="Zoom in"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 6H12M6 0V12"/></svg></button></span><a id="all" href="#photographs" style="display:none">[All photographs]</a><a id="earth" href="#globe" style="display:none">[Back to Earth]</a><button id="back" type="button">[Back to the page]</button><div id="out" aria-hidden="true"><span class="kp">Zoom out to the globe</span> <span class="em">🌍</span></div></div>
+<div id="pull" aria-hidden="true"><span class="to l">←</span> <span class="kp">Drag the ocean</span> <span class="em">🌊</span> <span class="to">→</span></div><div id="leaf" hidden><section class="paper"></section></div><div id="piles"></div><div id="one" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Photograph"><img alt=""><div class="cap"></div></div><div id="read" aria-hidden="true"><i></i></div><button id="more" type="button"><span class="kp">Keep scrolling</span> <span class="em" aria-hidden="true">🌏</span><br><span aria-hidden="true">↓</span></button><div id="tools"><span id="zoom"><button type="button" data-z="-1" aria-label="Zoom out"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 6H12"/></svg></button><button type="button" data-z="1" aria-label="Zoom in"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 6H12M6 0V12"/></svg></button></span><a id="all" href="#photographs" style="display:none">[All photographs]</a><a id="earth" href="#globe" style="display:none">[Back to Earth]</a><button id="back" type="button">[Back to the page]</button><div id="prog" aria-hidden="true"><span></span><i><b></b></i></div><div id="parts" role="navigation" aria-label="Parts of this work"></div><div id="out" aria-hidden="true"><span class="kp">Zoom out to the globe</span> <span class="em">🌍</span></div></div>
 {TPL}<script type="application/json" id="status">{rd('status.json')}</script><script>const COAST={COAST},ALB={J(ALB)},OLD={J(OLD)},DESIGN={J(DESIGN)},LOGO={J(LOGO)},FIGS={J(FIGS)},LFIGS={J(LFIGS)};</script>{b64s()}{JS}<script>{extra}</script></body></html>'''
 if '--site' in sys.argv:
     # the version to publish: the same page, with its pictures as separate files that load only when they are needed
@@ -162,7 +169,7 @@ if '--site' in sys.argv:
     out=page.replace('<meta name="robots" content="noindex">',head,1).replace(b64s(),'',1); i=out.index('const blobs={};function pic(n){'); j=out.index('\n',i)
     out=out[:i]+f"const pic=n=>n?'{AS}'+(n[0]=='t'?'th/':'img/')+n.slice(2)+'.webp':'';"+out[j:]
     assert 'noindex' not in out and 'type="text/plain"' not in out
-    need={'img/':{p['i'] for a in ALB for p in a['ph']}|{q['i'] for d in DESIGN for q in d['ph']}|{cov(d)[0] for d in DESIGN}|{q['i'] for q in FIGS+LFIGS},'th/':{k for a in ALB for k in a['th']}|{'work-'+d['id'] for d in DESIGN}}
+    need={'img/':{p['i'] for a in ALB for p in a['ph']}|{q['i'] for d in DESIGN for q in d['ph']}|{cov(d)[0] for d in DESIGN}|{q['i'] for q in FIGS+LFIGS},'th/':{k for a in ALB for k in a['th']}|{'work-'+d['id'] for d in DESIGN}|{f'work-{i}-{k+1}' for i,s in STACK.items() for k in range(len(s))}}
     for d,f in (('img/',IMG),('th/',TH)):
         os.makedirs(DST+AS+d,exist_ok=True)
         if os.path.abspath(f)!=os.path.abspath(DST+AS+d): [shutil.copy(f+x+'.webp',DST+AS+d+x+'.webp') for x in need[d]]

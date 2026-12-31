@@ -84,30 +84,30 @@
       image: src/next/photos/shanxi-2.webp
       source_url: https://caup.tongji.edu.cn/0a/a0/c33362a330400/page.htm
 # A work without a place on the map. Words and pictures come from its public repository, ruaruaxu/personal-os; all data in them are invented.
-- title: WenruiOS
+- title: Personal OS
   year: 2026
   kind: Little tools that anyone can use
   place: ''
   source_url: https://github.com/ruaruaxu/personal-os
   blog_url: https://personalos.wenruixu.com/
-  blog_label: Open WenruiOS
+  blog_label: Open Personal OS
   description: |
-    WenruiOS
+    Personal OS
     Two apps I designed to run my own time and money. The public copy is filled with invented data and a joke fortune of $88,888,888.88.
   photos:
-    - title: Time
+    - title: Timeline
       description: |
-        Time
+        Timeline
         A whole semester on one page. Days run down, projects run across, and deadlines catch fire as they approach.
       image: src/next/photos/wenruios-time.webp
-    - title: Money
+    - title: Accounts
       description: |
-        Money
+        Accounts
         A double-entry ledger in dollars and yuan. It tracks net worth, spending, investments and cards, and forecasts cash from upcoming bills and pay.
       image: src/next/photos/wenruios-money.webp
-    - title: Time on a phone
+    - title: Today, on a phone
       image: src/next/photos/wenruios-time-phone.webp
-    - title: Money on a phone
+    - title: Accounts, on a phone
       image: src/next/photos/wenruios-money-phone.webp
 # Two more works without a place. The pages are public repositories, ruaruaxu/tennis and ruaruaxu/tahoe; the pictures show real data from December 30, 2026.
 - title: Berkeley Tennis Courts
@@ -169,10 +169,10 @@
         Site Plan
         The walkway, in red, takes the shape of a Y.
       image: src/next/photos/seaming-plan.webp
-    - title: Beyond the Greenland
+    - title: Green Deck
       description: |
-        Beyond the Greenland
-        From here on, my own block. A garden covers the parking. The footbridge that joins the block to its neighbors looks down on it.
+        Green Deck
+        A garden covers the parking. The footbridge that joins the block to its neighbors looks down on it.
       image: src/next/photos/greenland-deck.webp
     - title: Station Plaza
       description: |
