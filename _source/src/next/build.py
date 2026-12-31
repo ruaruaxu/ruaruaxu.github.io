@@ -140,6 +140,9 @@ def b64s():
 JS=''.join(f"<script>{rd(f)}</script>" for f in ('map.js','site.js','sea.js','photo.js','leaf.js','boot.js','eggs.js'))
 BODY=main()
 page=f'''<!DOCTYPE html>
+<!-- Designed and built by Wenrui Xu. You are welcome to borrow from the design and the code. Please say where it comes from:
+     "Design based on wenruixu.com by Wenrui Xu", with a link to https://wenruixu.com. The photographs, texts and design works are not included.
+     The terms: https://github.com/ruaruaxu/ruaruaxu.github.io/blob/main/LICENSE -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Wenrui Xu 徐文睿</title>
 <style>{css}</style></head><body>
 <canvas id="sea" aria-label="A map of the world. The arrow keys move it."></canvas><div id="pins"></div><div id="marks"></div>

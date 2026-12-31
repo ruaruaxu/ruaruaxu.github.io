@@ -21,6 +21,7 @@
 - 彩蛋要一看就懂，而且来自那个词本身。全站不播放声音。字母自己能演的不用 emoji（Blur、Oasis、Radiohead、指环、琴键），演不了的弹出一个 emoji（`eggs.js` 的 `emote`）。平时都是普通黑字，不做成链接。
 - 影评、乐评、游记、blog、绘画等以后放进 “Things I make”。有了内容再加入口，不放空栏目。Misc 只写喜好。
 - 已删除且不恢复：Guestbook、Blog 页、Contact 板块、微信、ORCID、ResearchGate、Notion 链接。
+- 许可：网站的设计和代码用 CC BY 4.0，可以借鉴，但要署名并链接到 wenruixu.com；照片、个人文字和设计作品保留权利。写在 `LICENSE` 和网页源代码开头，取代原来的 CC0。
 - 照片和设计作品都挂在同一根绳子上，都是先看全部、再看一个：照片一个目的地一叠，作品一件一张；点开作品先看说明纸，再看图，图说写在图下面。WenruiOS 只用公开仓库 `ruaruaxu/personal-os` 的文字和图片，不碰私人数据。没有地点的作品放在月球上：它挂在地球旁边，大小按真实比例，明暗是当天的月相，点月球看全部作品。网球和 Tahoe 两个网页分别由公开仓库 `ruaruaxu/tennis`、`ruaruaxu/tahoe` 维护。
 - 作者顺序、共同贡献和通讯作者标记、论文状态以用户确认为准。不公开设计作品的原始 PDF / PPT。
 
