@@ -1,7 +1,7 @@
 /* sea.js: move off the text and the map takes on color. Drag it, or turn the wheel: in, to the places; out, to the globe. */
 const marks=$('#marks'),MK=[],mouse={x:-999,y:-999,on:0};
 /* at: where the picture of a work lies beside its place, before it makes room for others */
-const WAT={xicheng:[.4,-.7],changning:[1.1,-.2],yuyao:[.9,.7],nanjing:[-.2,-.8],jinzhai:[-.9,.6],shenzhen:[-1.1,-.2],huocheng:[0,.7],lhatse:[0,.7]};
+const WAT={xicheng:[.4,-.7],changning:[1.1,-.2],yuyao:[.9,.7],nanjing:[-.2,-.8],jinzhai:[-.9,.6],shenzhen:[-1.1,-.2],huocheng:[0,.7],lhatse:[0,.7],songjiang:[-.9,.5],yangpu:[.7,-.9]};
 for(const d of DESIGN)if(d.on)MK.push({k:'design',th:'t-work-'+d.id,b:d.hw,at:WAT[d.id],lon:d.lon,lat:d.lat,t:d.on[0],y:d.on[1],h:'#design/'+d.id,off:{xicheng:[12,-9],changning:[12,-9]}[d.id]||[0,0]});
 for(const m of MK){const e=m.e=document.createElement('a');e.className='mk '+m.k;if(m.h)e.href=m.h;e.draggable=false;e.setAttribute('aria-label',m.t+', '+m.y);e.innerHTML='<i></i><img alt="" draggable="false"><span></span>';e.lastChild.innerHTML=m.t+yr(m.y);marks.append(e);e.addEventListener('focus',()=>sea.reach(e,m))}
 /* Works without a place are not on the earth: they lie on the moon, which hangs beside the globe in its true size against it (.27). Its

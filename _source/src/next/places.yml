@@ -146,3 +146,77 @@
       image: src/next/photos/tahoe.webp
     - title: On a phone
       image: src/next/photos/tahoe-phone.webp
+# Two studio works at Tongji University, from the booklet of the group and the two boards. The authors are named once, at the beginning (the owner, 2026-12-30).
+# The original files stay with the owner. Added 2026-12-30.
+- title: '岸线缝合 / Seaming Frontier'
+  year: 2022
+  kind: Urban and Architectural Design
+  place: Songjiang, Shanghai, China
+  source_url: ''
+  description: |
+    Songjiang, Shanghai, China
+    Urban design studio for the area around Songjiang University Town station (fall 2022), by a team of six: 王乐浔, 胡宇琳, 傅雨凡, 周奕辰, 刘星琦, and me.
+    The university town, the industrial area, and the river lie apart here. A Y-shaped walkway on the second floor joins them with the station, around a digital art center.
+    I designed one of its nine blocks, Beyond the Greenland. The ground is given to roads and parking, and public life moves up to a green deck between offices for digital artists and apartments for makers.
+  photos:
+    - title: From Above
+      description: |
+        From Above
+        The walkway, in yellow, runs from the station to the river and across it.
+      image: src/next/photos/seaming-aerial.webp
+    - title: Site Plan
+      description: |
+        Site Plan
+        The walkway, in red, takes the shape of a Y.
+      image: src/next/photos/seaming-plan.webp
+    - title: Beyond the Greenland
+      description: |
+        Beyond the Greenland
+        From here on, my own block. A garden covers the parking. The footbridge that joins the block to its neighbors looks down on it.
+      image: src/next/photos/greenland-deck.webp
+    - title: Station Plaza
+      description: |
+        Station Plaza
+        Escalators come up from the street under a woven canopy. People shop, commute, or just look for something to eat after work.
+      image: src/next/photos/greenland-plaza.webp
+    - title: Flowing Garden
+      description: |
+        Flowing Garden
+        The deck and the ground under the apartments form one continuous garden, and the wide steps in the middle hold community events.
+      image: src/next/photos/greenland-garden.webp
+    - title: Second Floor
+      description: |
+        Second Floor
+        The level of the deck, with the garden of the offices on the left and that of the apartments on the right.
+      image: src/next/photos/greenland-second-floor.webp
+    - title: Section
+      description: |
+        Section
+        Parking lies at the bottom, the garden above it, and shared offices and libraries under the apartments.
+      image: src/next/photos/greenland-section.webp
+- title: '溪行叠谷 / Stream & Valley'
+  year: 2022
+  kind: Architectural Design
+  place: Yangpu, Shanghai, China
+  source_url: ''
+  description: |
+    Yangpu, Shanghai, China
+    Urban complex studio design (spring 2022) with 罗韵竹: an office tower, a hotel, shops, and a community center.
+    A walkway winds through like a stream and joins the homes in the north with the main road in the south. Around a sunken plaza the shops climb like a valley.
+  photos:
+    - title: From Above
+      image: src/next/photos/stream-valley-aerial.webp
+    - title: From the Street
+      image: src/next/photos/stream-valley-street.webp
+    - title: Eight Steps
+      description: |
+        Eight Steps
+        Two towers on a podium become a stream and a valley.
+      image: src/next/photos/stream-valley-steps.webp
+    - title: First Floor
+      description: |
+        First Floor
+        Four plazas follow one another: community, stream, valley, and city.
+      image: src/next/photos/stream-valley-first-floor.webp
+    - title: Sections
+      image: src/next/photos/stream-valley-sections.webp

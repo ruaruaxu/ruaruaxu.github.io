@@ -16,7 +16,7 @@ const thumbs=r=>$$('img[data-th]',r).forEach(i=>{i.src=pic(i.dataset.th)||i.data
 const photo={set:'photographs',get list(){return this.set=='design'?PW:PL},cur:null,row:null,b:null,a:null,uf:.5,ready:0,
  load(){if(!this.ready){this.ready=1;thumbs(pilesEl)}},
  get WW(){return Math.max(W,1280)},
- get kl(){return this.WW*KL*(this.set=='design'?1.6:1)},
+ /* the prints of the works never touch, however many there are */get kl(){return this.set=='design'?Math.min(this.WW*KL*1.6,(.89/(PW.length-1)*this.WW-14)/100):this.WW*KL},
  /* the piles share the line evenly, however many there are; the page lies on the sea below, under the middle between west and east */
  sx(sl){return this.set=='design'?(.055+sl*.89/(PW.length-1))*this.WW-S.lx:(.04+(sl<PAGE?sl:sl==PAGE?PAGE-.5:sl-1)*.92/(LINE.length-1))*this.WW-S.lx},
  by(dx){set({lx:clamp(S.lx-dx,0,this.WW-W)})},
