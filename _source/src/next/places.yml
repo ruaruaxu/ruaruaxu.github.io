@@ -137,12 +137,12 @@
   blog_label: Open the page
   description: |
     Berkeley to Tahoe
-    When to leave Berkeley for a ski day. It checks the snow forecast for the hour you would reach the pass, along with road closures, chain controls and new snow at seven resorts.
+    When to leave Berkeley for a ski day. It estimates where you will need chains at the hour you get there, and shows closures and chain control right now.
   photos:
-    - title: A line means go
+    - title: The box is your drive
       description: |
-        A line means go
-        Solid when the pass is clear, dotted when it snows, and gone under a storm warning.
+        The box is your drive
+        The dots are where chains are likely, so drag it to a day with a solid line.
       image: src/next/photos/tahoe.webp
     - title: On a phone
       image: src/next/photos/tahoe-phone.webp
