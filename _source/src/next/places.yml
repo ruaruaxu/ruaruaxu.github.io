@@ -86,7 +86,7 @@
 # A work without a place on the map. Words and pictures come from its public repository, ruaruaxu/personal-os; all data in them are invented.
 - title: WenruiOS
   year: 2026
-  kind: Little tools I made for myself
+  kind: Little tools that anyone can use
   place: ''
   source_url: https://github.com/ruaruaxu/personal-os
   blog_url: https://personalos.wenruixu.com/
@@ -112,7 +112,7 @@
 # Two more works without a place. The pages are public repositories, ruaruaxu/tennis and ruaruaxu/tahoe; the pictures show real data from December 30, 2026.
 - title: Berkeley Tennis Courts
   year: 2026
-  kind: Little tools I made for myself
+  kind: Little tools that anyone can use
   place: ''
   source_url: https://github.com/ruaruaxu/tennis
   blog_url: https://wenruixu.com/tennis/
@@ -130,7 +130,7 @@
       image: src/next/photos/tennis-phone.webp
 - title: Berkeley to Tahoe
   year: 2026
-  kind: Little tools I made for myself
+  kind: Little tools that anyone can use
   place: ''
   source_url: https://github.com/ruaruaxu/tahoe
   blog_url: https://wenruixu.com/tahoe/

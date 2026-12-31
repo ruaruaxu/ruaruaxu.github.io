@@ -7,13 +7,14 @@ const POP={up:[[0,.2,0,.3,0],[0,-.15,1,1.15,.2],[0,0,1,1,.32],[0,0,1,1,.8],[0,-.
  flash:[[0,.2,0,.3,0],[0,0,1,1,.22],[0,0,1,1,.42],[0,0,1,1.25,.48,0,2.6],[0,0,1,1,.6],[0,0,1,1,.84],[0,-.1,0,.8,1]],
  rise:[[0,.3,0,.5,0],[.12,-.2,1,.85,.25,8],[-.1,-.8,1,.9,.65,-8],[.05,-1.3,0,.9,1,6]],
  fly:[[0,.25,0,.8,0],[.12,.05,1,1,.12],[.88,-.45,1,1,.86],[1,-.6,0,.9,1]],
+ ski:[[0,-.75,0,1,0],[.08,-.68,1,1,.08,14],[.28,-.4,1,1,.28,-10],[.5,-.42,1,1,.5,14],[.72,-.12,1,1,.72,-10],[.92,-.02,1,1,.92,6],[1,0,0,1,1]],
  slide:[[0,.12,0,1,0],[.1,.12,1,1,.1],[.5,.12,1,1,.5],[.62,-.4,1,1,.62,-18],[.74,.12,1,1,.74],[.9,.12,1,1,.9],[1,.12,0,1,1]]};
-function emote(e,ch,how,ev,ms=1500){const R=[...e.getClientRects()],r=ev&&R.find(q=>ev.clientY>=q.top-2&&ev.clientY<=q.bottom+2)||R[0],across=how=='fly'||how=='slide',f=parseFloat(getComputedStyle(e).fontSize),i=document.createElement('i');if(!r)return;
+function emote(e,ch,how,ev,ms=1500){const R=[...e.getClientRects()],r=ev&&R.find(q=>ev.clientY>=q.top-2&&ev.clientY<=q.bottom+2)||R[0],across=how=='fly'||how=='slide'||how=='ski',f=parseFloat(getComputedStyle(e).fontSize),i=document.createElement('i');if(!r)return;
  i.className='pop';i.textContent=ch;i.setAttribute('aria-hidden','true');i.style.fontSize=f*.95+'px';i.style.left=(across?r.left:how=='rise'?r.left+r.width/2:clamp(ev?ev.clientX:r.left+r.width/2,r.left+f*.5,r.right-f*.5))+'px';i.style.top=r.top+'px';document.body.append(i);
  const at=(x,y,o,k,t,a=0,b=1)=>({transform:`translate(-50%,-85%) translate(${(across?x*r.width:x*f).toFixed(1)}px,${(y*f).toFixed(1)}px) rotate(${a}deg) scale(${k})`,opacity:o,filter:`brightness(${b})`,offset:t});
  if(still){i.style.transform=at(across?.5:0,0,1,1,0).transform;setTimeout(()=>i.remove(),1100);return}
  i.animate(POP[how].map(p=>at(...p)),{duration:ms,easing:'ease-out',fill:'both'}).onfinish=()=>i.remove()}
-for(const[k,ch,how,ms]of[['velvet','🍌','rock'],['nmh','✈️','fly',1900],['mitty','🛹','slide',1900],['yiyi','📷','flash'],['guitar','🎸','rock'],['spicy','🌶️','rock']])$$(`#sheet [data-egg="${k}"]`).forEach(e=>{let t=0;e.addEventListener('pointerenter',v=>{const n=performance.now();if(n-t<(ms||1500))return;t=n;const at=$('.at',e);emote(at||e,ch,how,at?null:v,ms)});e.addEventListener('click',()=>{})});
+for(const[k,ch,how,ms]of[['velvet','🍌','rock'],['nmh','✈️','fly',1900],['mitty','🛹','slide',1900],['yiyi','📷','flash'],['guitar','🎸','rock'],['spicy','🌶️','rock'],['ski','⛷️','ski',2000],['plan','🗓️','up']])$$(`#sheet [data-egg="${k}"]`).forEach(e=>{let t=0;e.addEventListener('pointerenter',v=>{const n=performance.now();if(n-t<(ms||1500))return;t=n;const at=$('.at',e);emote(at||e,ch,how,at?null:v,ms);/* and somebody on a board behind */if(k=='ski')setTimeout(()=>emote(e,'🏂',how,v,ms),480)});e.addEventListener('click',()=>{})});
 /* phones show what happens on hover only for things that can be tapped */
 $$('#sheet .fav').forEach(e=>e.addEventListener('click',()=>{}));
 /* there is one ring */
