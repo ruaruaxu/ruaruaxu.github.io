@@ -43,7 +43,7 @@
 | 网站图标 | `assets/img/icon.png`，取自同一幅书法的“徐”字并加粗；换图后把 `build.py` 里的 `?v=2` 加一，浏览器才会更新 |
 | 首页论文后面的 “new!” | `_data/publications.yml` 的 `main` 部分，给那篇加 `new: true`；不再新了就删掉这一行 |
 | 首页文字、People、Working papers | `_source/src/next/text/` |
-| 艺术家、专辑、影视、图书 | `_source/src/next/` 的 `artists.txt`（名字后加 `*` 表示看过现场）、`albums.txt`、`movies.txt`、`books.txt`。来自用户豆瓣的三个“我最爱”清单 |
+| 艺术家、专辑、影视、图书 | `_source/src/next/` 的 `artists.txt`（名字后加 `*` 表示看过现场）、`albums.txt`、`directors.txt`（电影页的导演，按文件里的顺序显示）、`movies.txt`、`books.txt`。来自用户豆瓣的三个“我最爱”清单 |
 | 新的设计作品 | 在 `_data/portfolio.yml` 或 `_source/src/next/places.yml` 加一条，在 `content.py` 的 `DES` 加名字和坐标，要上地图再加 `ONMAP`；没有地点的作品坐标写 `None`，挂在绳子最后 |
 | 新的拍摄地点 | 小图放进 `_source/src/next/photos/`，在 `places.yml` 加相册，在 `content.py` 的 `PICK` 加一条，在 `ORDER` 加一个目的地，或加进已有的目的地 |
 
