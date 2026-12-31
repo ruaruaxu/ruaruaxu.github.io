@@ -93,7 +93,8 @@ def people():
         l=l.strip()
         if l.startswith('- '):
             if not ul: out.append('<ul>'); ul=True
-            out.append('<li>'+mdl(l[2:])+'</li>'); continue
+            # {how we met} after a name is a note beside it
+            out.append('<li>'+re.sub(r'(<a [^>]*>[^<]*</a>|(?<=^)[^\[{<]+?|(?<=, )[^\[{<,]+?)\{([^}]*)\}',r'<span class="fav">\1<span class="note" aria-hidden="true">\2</span></span>',mdl(l[2:]))+'</li>'); continue
         if ul: out.append('</ul>'); ul=False
         if l.startswith('### '): out.append('<h3>'+l[4:]+'</h3>')
         elif l: out.append('<p>'+mdl(l)+'</p>')

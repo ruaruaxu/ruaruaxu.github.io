@@ -1,7 +1,7 @@
 /* leaf.js: the second layer. The underline of the link you clicked runs on to the right, and the next sheet hangs from it. */
 const leaf={el:$('#leaf'),thread:$('#thread'),key:null,has:a=>['publications','music','movies','books','people'].includes(a),
  fill(id){const p=$('.paper',this.el),h=$('#t-'+id).innerHTML;
-  p.innerHTML='<button type="button" class="close">[Close]</button>'+h;$('.close',p).onclick=leaveTo;this.pics(p);this.el.scrollTop=0;return p},
+  p.innerHTML='<button type="button" class="close">[Close]</button>'+h;$('.close',p).onclick=leaveTo;this.pics(p);notes(p);this.el.scrollTop=0;return p},
  pics(p){const see=new IntersectionObserver(L=>{for(const l of L)if(l.isIntersecting){l.target.src=pic('p-'+l.target.dataset.img);see.unobserve(l.target)}},{root:this.el,rootMargin:'600px'});$$('img[data-img]',p).forEach(i=>see.observe(i))},
  async show(id,sub,n){if(id=='publications'){n=sub;sub=''}const key=id+'/'+(sub||'');
   if(this.key!=key){const was=this.key,p=this.fill(id);this.key=key;
@@ -23,3 +23,9 @@ addEventListener('scroll',()=>leaf.follow(),{passive:true});
 live.push(()=>{if(leaf.key&&!desk)leaf.el.style.transform=`translateX(${(1-S.open)*W}px)`;else if(leaf.el.style.transform&&(desk||!leaf.key&&!S.open))leaf.el.style.transform='';else if(!desk&&S.open)leaf.el.style.transform=`translateX(${(1-S.open)*W}px)`;return 0});
 addEventListener('scroll',()=>{if(leaf.key&&pullAt(scrollY)>.03&&!gliding_())visit('')},{passive:true});
 leaf.el.addEventListener('scroll',()=>leaf.follow(),{passive:true});
+/* a note stands at its own words, not at the beginning of the paragraph, and keeps within the column. Where the words break into two lines, it stands at the
+   piece under the pointer: below it, or above where it would hide the rest of the words or the line below */
+function notes(root){$$('.note',root).forEach(n=>{const e=n.parentElement,c=e.closest('li,.foot'),put=v=>{const p=n.offsetParent;if(!p)return;/* one piece for each line, also where the letters change in it */const q=[];for(const r of e.getClientRects()){const l=q[q.length-1];if(r.width<=1)continue;if(l&&Math.abs(l.bottom-r.bottom)<r.height/2){l.right=Math.max(l.right,r.right);l.left=Math.min(l.left,r.left);l.top=Math.min(l.top,r.top);l.bottom=Math.max(l.bottom,r.bottom)}else q.push({left:r.left,right:r.right,top:r.top,bottom:r.bottom})}const a=p.getBoundingClientRect(),b=c.getBoundingClientRect(),k=b.width/c.offsetWidth,cc=e.dataset.egg=='cc',at=q.findIndex(r=>v.clientX>=r.left-2&&v.clientX<=r.right+2&&v.clientY>=r.top-2&&v.clientY<=r.bottom+2),r=at>=0?q[at]:cc?q[0]:q[q.length-1],
+  x=Math.max(-6,Math.min((r.left-b.left)/k-6,c.offsetWidth-n.offsetWidth)),l=b.left+x*k,next=q[q.indexOf(r)+1],up=cc||next&&next.left<l+n.offsetWidth*k&&next.right>l;
+ n.style.left=(b.left-a.left)/k+x+'px';n.style.top=(up?(r.top-a.top)/k-n.offsetHeight-2:(r.bottom-a.top)/k+1)+'px'};
+ for(const t of['pointerenter','pointermove','focusin','click'])e.addEventListener(t,put)})}
