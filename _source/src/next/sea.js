@@ -125,13 +125,14 @@ const near=(x,y,r=9)=>{if(S.hang>.01||pull>.02||S.at>.5||S.open>.5)return-1;cons
 function onPaper(x,y){if(last_&&(last_.card>.5||S.chip>.5)&&v.c<=.99&&(S.hang<.01||S.hang>.9&&S.row<.1)){const w=(CW/2+GUT)*last_.k,t=(y-last_.Y)/(last_.k*Hp),turn=360*v.s;let dx=x-last_.X;dx-=turn*Math.round(dx/turn);return Math.abs(dx)<w&&t>0&&t<1?t:-1}
  if(v.c>.99&&S.hang<.01){const h1=2*R1*Math.sin(34*D),dx=(x-v.x)/R1,dy=-(y-v.y)/R1,r=Math.hypot(dx,dy);if(r>=1)return-1;const c=Math.asin(r),f0=v.lat*D,la=Math.asin(Math.cos(c)*Math.sin(f0)+(r?dy*Math.sin(c)*Math.cos(f0)/r:0))/D,lo=v.lon+Math.atan2(dx*Math.sin(c),r*Math.cos(f0)*Math.cos(c)-dy*Math.sin(f0)*Math.sin(c))/D,k=h1/Hp,hw=(CW+2*GUT)/2*k/v.s+1,hh=Hp/2*k/v.s;if(Math.abs(w180(lo-LONC))>hw||Math.abs(la-GLAT)>hh+1)return-1;return clamp(.5-(la-GLAT)/hh/2,0,1)}
  return-1}
-function hover(e){const f=near(e.clientX,e.clientY,S.bunt>.5?26:8);cv.style.cursor=f>=0||onPaper(e.clientX,e.clientY)>=0?'pointer':'';photo.bunt(f>=0,f)}
+function hover(e){const f=near(e.clientX,e.clientY,S.bunt>.5?26:8);cv.style.cursor=f>=0||onPaper(e.clientX,e.clientY)>=0?'pointer':'';photo.bunt(f>=0&&!sea.on)}
 cv.addEventListener('pointerleave',()=>photo.bunt(0));
 /* The small page works like a map of the page: click a part of it and you land there. */
 function tap(e){const x=e.clientX,y=e.clientY,p=onPaper(x,y);if(p>=0){const t=clamp(p*Hp+TOP-H*.32,0,E);if(S.hang>.5){photo.at0=null;scrollTo(0,t);visit('')}else if(sea.on){visit('');glide(t,1100)}else glide(t,1700);return}if(near(x,y,12)>=0)visit('#photographs')}
 /* nobody can see that the ocean moves: a few words beside the pointer say so. They come and go with the color of the water, every time, so
-   they too are only for a hand that plays with it. Near the end of the page the other hint has the word */
+   they too are only for a hand that plays with it. At the line they make way for the prints, and
+   near the end of the page the other hint has the word */
 {const el=$('#pull');let here=0,was=0;
  addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons||!e.target.closest||!e.target.closest('#sea,#piles,#marks,#pins'))return;here=1;
   const w=el.offsetWidth,x=e.clientX+16+w>W-8?e.clientX-w-12:e.clientX+16;el.style.transform=`translate(${x}px,${Math.min(e.clientY+14,H-34)}px)`},{passive:true});
- live.push(()=>{const o=here&&!sea.on&&S.open<=.02&&S.hang<=.02&&!one.on?ramp(.2,1,S.ink)*(1-ramp(E-H*.25,E-H*.15,scrollY)):0;if(o!=was)el.style.opacity=was=o;return 0})}
+ live.push(()=>{const o=here&&!sea.on&&S.open<=.02&&S.hang<=.02&&!one.on?ramp(.2,1,S.ink)*(1-S.bunt)*(1-ramp(E-H*.25,E-H*.15,scrollY)):0;if(o!=was)el.style.opacity=was=o;return 0})}
