@@ -128,7 +128,9 @@ function visit(h,replace){if(!replace&&h===hash())return;history[replace?'replac
 function up(){if(going)return;const h=hash();if(trail.length>1){going=1;history.back()}else visit(h.includes('/')?h.replace(/\/[^/]*$/,''):'',1)}
 /* back to the page: one step back if that is where the reader came from */
 function leaveTo(){if(going)return;if(trail[trail.length-2]===''){going=1;history.back()}else visit('')}
-function home(){const h=hash();if(scrollY>E+2){if(hangs(h)){photo.at0=null;scrollTo(0,E)}else glide(E,1500)}if(h)leaveTo()}
+/* Who has scrolled past the end of the page has read it, and comes back to its beginning; everybody else to the line they left. The map keeps
+   its place while the page behind it is turned back */
+function home(){const h=hash();if(sea.read||scrollY>E+2){photo.at0=null;const l=sea.la0(),f=Math.max(S.far,sea.on?0:pullAt(scrollY));scrollTo(0,0);set({far:f,oy:sea.on?S.oy+(l-sea.la0())*s0*S.z*Q:S.oy});if(!h)sea.leave()}if(h)leaveTo()}
 addEventListener('hashchange',route);addEventListener('popstate',route);back.onclick=home;
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;from=a;if(trail[trail.length-2]===decodeURIComponent(a.hash)){e.preventDefault();history.back()}});
 addEventListener('keydown',e=>{if(e.key!='Escape')return;if(hash())up();else if(one.on)one.hide();else if(pull>.3)home()});

@@ -385,7 +385,9 @@ function visit(h,replace){if(!replace&&h===hash())return;history[replace?'replac
 function up(){if(going)return;const h=hash();if(trail.length>1){going=1;history.back()}else visit(h.includes('/')?h.replace(/\/[^/]*$/,''):'',1)}
 /* back to the page: one step back if that is where the reader came from */
 function leaveTo(){if(going)return;if(trail[trail.length-2]===''){going=1;history.back()}else visit('')}
-function home(){const h=hash();if(scrollY>E+2){if(hangs(h)){photo.at0=null;scrollTo(0,E)}else glide(E,1500)}if(h)leaveTo()}
+/* Who has scrolled past the end of the page has read it, and comes back to its beginning; everybody else to the line they left. The map keeps
+   its place while the page behind it is turned back */
+function home(){const h=hash();if(sea.read||scrollY>E+2){photo.at0=null;const l=sea.la0(),f=Math.max(S.far,sea.on?0:pullAt(scrollY));scrollTo(0,0);set({far:f,oy:sea.on?S.oy+(l-sea.la0())*s0*S.z*Q:S.oy});if(!h)sea.leave()}if(h)leaveTo()}
 addEventListener('hashchange',route);addEventListener('popstate',route);back.onclick=home;
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;from=a;if(trail[trail.length-2]===decodeURIComponent(a.hash)){e.preventDefault();history.back()}});
 addEventListener('keydown',e=>{if(e.key!='Escape')return;if(hash())up();else if(one.on)one.hide();else if(pull>.3)home()});
@@ -421,8 +423,8 @@ const HALF=.6;
 const STOPS=[-1,-.5,1.2];
 const sea={on:0,gone:0,aim:1,fresh:0,v:[0,0],goal:null,ink:0,
  enter(){if(this.on)return;const p=pullAt(scrollY);this.on=1;this.own=0;this.t0=performance.now();this.ink=1;this.goal=null;this.gone=0;root.classList.add('atsea');gliding++;glide.busy=0;go({at:1},900);
-  if(p){this.fresh=1;set({far:p,chip:0,ox:0,oy:0,z:1,slon:0,slat:0});scrollTo(0,E);if(p>.9)this.to(-1,W/2,H/2)}else{this.fresh=0;if(!desk&&!S.oy)go({oy:Math.max(0,(90-this.la0())*s0*Q-cy)},900)}},
- leave(){if(!this.on&&!S.ox&&!S.oy&&!S.far)return;this.on=0;this.ink=0;this.goal=null;this.m=null;root.classList.remove('atsea');this.v=[0,0];if(scrollY>E)scrollTo(0,E);const o={ox:0,oy:0,z:1,at:0,far:0,chip:0};if(S.hang>.98)set({...o,slon:0,slat:0,ink:0});else go(o,1100)},
+  if(p){this.read=1;this.fresh=1;set({far:p,chip:0,ox:0,oy:0,z:1,slon:0,slat:0});scrollTo(0,E);if(p>.9)this.to(-1,W/2,H/2)}else{this.fresh=0;if(!desk&&!S.oy)go({oy:Math.max(0,(90-this.la0())*s0*Q-cy)},900)}},
+ leave(){if(!this.on&&!S.ox&&!S.oy&&!S.far)return;this.on=0;this.read=0;this.ink=0;this.goal=null;this.m=null;root.classList.remove('atsea');this.v=[0,0];if(scrollY>E)scrollTo(0,E);const o={ox:0,oy:0,z:1,at:0,far:0,chip:0};if(S.hang>.98)set({...o,slon:0,slat:0,ink:0});else go(o,1100)},
  la0:()=>mix(TOPLAT,ENDLAT,clamp(scrollY/E,0,1)),
  by(dx,dy){const u=s0*Q*S.z,per=360*s0*S.z;let x=S.ox+dx;if(x>per/2)x-=per;if(x<-per/2)x+=per;const la=this.la0(),hi=(84-la)*u-cy,lo=H-cy-(la+78)*u;/* a world shorter than the window stands in its middle, once the page is out of the way */const mid=(lo+hi)/2,h=lo>hi?S.chip:0;set({ox:x,oy:clamp(S.oy+dy,mix(Math.min(lo,0),mid,h),mix(Math.max(hi,0),mid,h))})},
  /* from now on the center of the window is what is kept */

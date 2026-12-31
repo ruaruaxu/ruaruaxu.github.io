@@ -25,8 +25,8 @@ const HALF=.6;
 const STOPS=[-1,-.5,1.2];
 const sea={on:0,gone:0,aim:1,fresh:0,v:[0,0],goal:null,ink:0,
  enter(){if(this.on)return;const p=pullAt(scrollY);this.on=1;this.own=0;this.t0=performance.now();this.ink=1;this.goal=null;this.gone=0;root.classList.add('atsea');gliding++;glide.busy=0;go({at:1},900);
-  if(p){this.fresh=1;set({far:p,chip:0,ox:0,oy:0,z:1,slon:0,slat:0});scrollTo(0,E);if(p>.9)this.to(-1,W/2,H/2)}else{this.fresh=0;if(!desk&&!S.oy)go({oy:Math.max(0,(90-this.la0())*s0*Q-cy)},900)}},
- leave(){if(!this.on&&!S.ox&&!S.oy&&!S.far)return;this.on=0;this.ink=0;this.goal=null;this.m=null;root.classList.remove('atsea');this.v=[0,0];if(scrollY>E)scrollTo(0,E);const o={ox:0,oy:0,z:1,at:0,far:0,chip:0};if(S.hang>.98)set({...o,slon:0,slat:0,ink:0});else go(o,1100)},
+  if(p){this.read=1;this.fresh=1;set({far:p,chip:0,ox:0,oy:0,z:1,slon:0,slat:0});scrollTo(0,E);if(p>.9)this.to(-1,W/2,H/2)}else{this.fresh=0;if(!desk&&!S.oy)go({oy:Math.max(0,(90-this.la0())*s0*Q-cy)},900)}},
+ leave(){if(!this.on&&!S.ox&&!S.oy&&!S.far)return;this.on=0;this.read=0;this.ink=0;this.goal=null;this.m=null;root.classList.remove('atsea');this.v=[0,0];if(scrollY>E)scrollTo(0,E);const o={ox:0,oy:0,z:1,at:0,far:0,chip:0};if(S.hang>.98)set({...o,slon:0,slat:0,ink:0});else go(o,1100)},
  la0:()=>mix(TOPLAT,ENDLAT,clamp(scrollY/E,0,1)),
  by(dx,dy){const u=s0*Q*S.z,per=360*s0*S.z;let x=S.ox+dx;if(x>per/2)x-=per;if(x<-per/2)x+=per;const la=this.la0(),hi=(84-la)*u-cy,lo=H-cy-(la+78)*u;/* a world shorter than the window stands in its middle, once the page is out of the way */const mid=(lo+hi)/2,h=lo>hi?S.chip:0;set({ox:x,oy:clamp(S.oy+dy,mix(Math.min(lo,0),mid,h),mix(Math.max(hi,0),mid,h))})},
  /* from now on the center of the window is what is kept */
