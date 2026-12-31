@@ -87,7 +87,12 @@ cv.addEventListener('pointermove',e=>{if(!drag)return hover(e);if(drag.late)retu
  /* on a globe not yet turned, a finger moving down leads back to the page, and the rest of the flick that led here does not turn it */
  if(drag.k=='touch'&&drag.m=='sea'&&sea.fresh&&Math.abs(drag.Y)>Math.abs(drag.X)*1.5&&(drag.Y>0||performance.now()-sea.t0<1000)){sea.v=[0,0];if(drag.Y>60){drag=null;home()}return}
  sea.v=[mix(sea.v[0],dx,.5),mix(sea.v[1],dy,.5)];drag.t=performance.now();push(drag.m,dx,dy,drag.k)});
-function push(m,dx,dy,kind){if(m=='line')photo.by(dx);else{if(!sea.on)visit('#map');sea.goal=null;sea.fresh=0;sea.pan(dx,dy);sea.gone+=Math.hypot(dx,dy);sea.own=1;if(sea.gone>PULLED)sea.shrink()}}
+/* once the ocean has been dragged and the hand rests, a few words under the buttons say that the map can also be made smaller. They are said once,
+   and leave as soon as the map is zoomed */
+let told=0,rest=0;
+function outward(){if(told)return;clearTimeout(rest);rest=setTimeout(()=>{if(told||!sea.on||S.hang>.01)return;if(hand.size)return outward();told=1;const d=sea.depth();if(Math.abs(d)>.1)return;const el=$('#out'),t0=performance.now();el.classList.add('yes');
+ const w=setInterval(()=>{if(sea.on&&S.hang<.01&&!S.open&&Math.abs(sea.depth()-d)<.06&&performance.now()-t0<8000)return;clearInterval(w);el.classList.remove('yes')},120)},650)}
+function push(m,dx,dy,kind){if(m=='line')photo.by(dx);else{if(!sea.on)visit('#map');sea.goal=null;sea.fresh=0;sea.pan(dx,dy);sea.gone+=Math.hypot(dx,dy);sea.own=1;if(sea.gone>PULLED){sea.shrink();outward()}}}
 function release(e){hand.delete(e.pointerId);pinch=0;if(!drag||hand.size)return;const d=drag;drag=null;cv.classList.remove('held');cv.blur();if(e.type=='pointercancel')sea.v=[0,0];else if(d.d<5)tap(e);else if(performance.now()-d.t<60&&!still){sea.m=d.m;sea.kind=d.k}else sea.v=[0,0];wake()}
 cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',release);
 live.push(()=>{if(drag||!sea.m)return 0;const a=sea.v;if(Math.hypot(...a)<.15||sea.m!=mode()){sea.m=null;return 0}push(sea.m,a[0],a[1],sea.kind);sea.v=[a[0]*.94,a[1]*.94];return 1});
