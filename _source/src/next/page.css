@@ -1,6 +1,6 @@
 /* the same sizes as size() in site.js, so that the page can be read in its place while the rest is still loading, or without scripts */
 /* paper, ink and the blue of a link, by day and by night; the grays of the map are in map.js */
-:root{--w:#fff;--k:#000;--b:#00e;--lit:#fff;--shade:#dfdfdf;--crater:#000}:root.dark{--w:#000;/* white letters on pure black glare */--k:#e6e6e6;--b:#8ab4ff;--lit:#fff;--shade:#1c1c1c;--crater:#8a8a8a;color-scheme:dark}
+:root{--w:#fff;--k:#000;--b:#00e;--lit:#fff;--shade:#dfdfdf;--crater:#000}:root.dark{--w:#000;--k:#fff;--b:#8ab4ff;--lit:#fff;--shade:#1c1c1c;--crater:#8a8a8a;color-scheme:dark}
 :root{--f:clamp(16px,1.02vw,20px);--u:calc(var(--f)*1.45);--cw:54.03vw;--l:22.985vw;--g:calc(var(--f)*1.1);--pt:calc(var(--f)*2.2)}
 @media(max-width:1119px){:root{--f:17px;--u:25px;--cw:min(100vw - 40px,578px);--l:calc((100vw - var(--cw))/2);--g:20px;--pt:19px}#world{padding-top:min(26px + .3966*(100vw - 100.35px),45vh)}}
 @font-face{font-family:Song;font-weight:400;src:local("Source Han Serif SC"),local("SourceHanSerifSC-Regular"),local("Noto Serif SC"),local("Noto Serif CJK SC"),local("Songti SC Regular"),local("STSongti-SC-Regular"),local("SimSun");size-adjust:90%}
