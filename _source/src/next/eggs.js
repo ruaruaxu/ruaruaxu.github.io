@@ -51,7 +51,7 @@ const nowEl=LAB.now.e.lastChild;nowEl.style.pointerEvents='auto';nowEl.addEventL
 /* the portrait was taken in Siena */
 const me=$('.me');if(me){me.style.cursor='pointer';me.addEventListener('click',()=>visit('#photographs/florence-siena'))}
 /* the tab keeps Berkeley time while you are away */
-const title=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?$('#now').textContent.replace(/\.$/,'')+' in '+here.place:title});
+const title=document.title,tab=()=>{const t=document.hidden?$('#now').textContent.replace(/\.$/,'')+' in '+here.place:title;if(document.title!=t)document.title=t};document.addEventListener('visibilitychange',()=>{clock();tab()});/* and it goes on while the tab is away */setInterval(()=>{if(document.hidden){clock();tab()}},1e4);
 /* the three doors in Misc: they show themselves once when they come into view, and again whenever the pointer is anywhere on their lines */
 {const D_=$$('#sheet .hid');[...D_,...$$('#sheet .ent')].forEach(a=>{const li=a.closest('li');li.addEventListener('pointerenter',e=>{if(e.pointerType!='touch')a.classList.add('open_')});li.addEventListener('pointerleave',()=>a.classList.remove('open_'))});
  /* every door shows itself, always: otherwise nobody would think of pointing at it */
