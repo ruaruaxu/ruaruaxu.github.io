@@ -35,11 +35,11 @@ function size(){/* a new window keeps the map and the reading where they were */
 const blend=(a,b,h)=>({lon:a.lon+w180(b.lon-a.lon)*h,lat:mix(a.lat,b.lat,h),s:Math.exp(mix(Math.log(a.s),Math.log(b.s),h)),c:mix(a.c,b.c,h),x:mix(a.x,b.x,h),y:mix(a.y,b.y,h),q:mix(a.q,b.q,h)});
 /* On the map only the hand moves the view (S.far): a trackpad lets the page run on by itself after the map is reached, and that must not count.
    Once the map has been moved, the extra slide of the page is left out too, or every step would push the view a little farther south */
-function cam(){const y=scrollY,t=clamp(y/E,0,1),p=pull=sea.on?S.far:Math.max(pullAt(y),S.far),d=sea.on&&!sea.fresh?0:slide(p),z=ramp(.06,.5,p),b=ramp(.5,.86,p),sW=Math.min(W/352,H/205),m=S.z,ox=S.ox+S.open*openX,oy=S.oy;
+function cam(){const y=scrollY,t=clamp(y/E,0,1),p=pull=sea.on?S.far:Math.max(pullAt(y),S.far),d=sea.on&&!sea.fresh?0:slide(p),z=ramp(.06,.5,p),b=ramp(.5,.86,p),/* the world laid flat fills the window: it is drawn a little taller, as the map behind the page is. On a phone it would be a narrow strip of the world, so there it is seen whole */r_=2*H/W,all=r_<1.52,sW=all?W/359.6:Math.min(W/352,H/205),qW=all?Math.max(1,r_*1.002):1,m=S.z,ox=S.ox+S.open*openX,oy=S.oy;
  v={lon:LONP,lat:mix(TOPLAT,ENDLAT,t)+(ENDLAT-TOPLAT)*d/E,s:s0*m,c:0,x:W/2+ox,y:cy+oy,q:Q};let k=m,X=W/2+(L0+CW/2-W/2)*m+ox,Y=cy+(H*BOT+Math.max(0,E-y)-d-Hp-cy)*m+oy;
  v.lon=w180(v.lon-(v.x-W/2)/v.s);v.x=W/2;   // the map is cut opposite the middle of the window
  if(p>0){const y1=H*.49,turn=sea.on?1:ramp(.6,.95,p);v.lat+=(v.y-y1)/(v.s*v.q);v.y=y1;const lon1=LONC+S.slon*turn,lat1=clamp(GLAT+S.slat*turn,-85,85);
-  v.s=mix(Math.exp(mix(Math.log(v.s),Math.log(sW),z)),R1*D,b);v.lat=mix(v.lat,lat1,z);v.lon=v.lon+w180(lon1-v.lon)*z;v.q=mix(Q,1,z);v.c=b>0?.0001+b*.9999:0;
+  v.s=mix(Math.exp(mix(Math.log(v.s),Math.log(sW),z)),R1*D,b);/* no edge of it comes into the window */let lat2=lat1;if(all&&!(sea.on&&!sea.fresh)){const u=sW*qW,hi=90-y1/u,lo=-90+(H-y1)/u;lat2=lo>hi?(lo+hi)/2:clamp(lat1,lo,hi)}v.lat=mix(mix(v.lat,lat2,z),lat1,b);v.lon=v.lon+w180(lon1-v.lon)*z;v.q=mix(mix(Q,qW,z),1,ramp(0,.6,b));v.c=b>0?.0001+b*.9999:0;
   const h1=2*R1*Math.sin(34*D),B0=Y+k*Hp;k=Math.exp(mix(Math.log(k),Math.log(h1/Hp),z));X=mix(X,v.x+w180(LONC-v.lon)*v.s,z);Y=mix(B0,v.y+(v.lat-GLAT)*v.s*v.q+h1/2,z)-k*Hp}
  /* closer than the page's own size the page would cover Japan: there it stays the small sheet it is on the globe, and grows with the map */
  if(S.chip>0){const h=S.chip,k1=v.s*2*Math.sin(34*D)/D/Hp,

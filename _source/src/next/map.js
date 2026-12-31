@@ -21,7 +21,7 @@ const isNight=(lon,lat,o=sun())=>Math.sin(lat*D)*Math.sin(o.lat*D)+Math.cos(lat*
 /* ---- the filled map, in the way of an engraved chart: water is ruled with fine slanting lines, land is left white, night is a gray wash.
    The only color is the blue line, which turns yellow where it crosses the night ---- */
 const INKS=[{paper:'#fff',ink:'#000',blue:'#00e',rule:'#a9a9a9',sea:'',land:'#fff',nsea:'#cbcbcb',nland:'#dfdfdf',ncard:'#ececec',nroute:'#cf9b00'},
- /* the dark version: day is a gray and night is black, so that night is still the darker of the two */{paper:'#000',ink:'#fff',blue:'#8ab4ff',rule:'#484848',sea:'#121212',land:'#272727',nsea:'#000',nland:'#0e0e0e',ncard:'#000',nroute:'#e8b930'}],
+ /* the dark version: day is a gray and night is black, so that night is still the darker of the two */{paper:'#000',ink:'#fff',blue:'#8ab4ff',rule:'#565656',sea:'#1e1e1e',land:'#3c3c3c',nsea:'#000',nland:'#0e0e0e',ncard:'#000',nroute:'#e8b930'}],
  INK={...INKS[+document.documentElement.classList.contains('dark')]};
 /* the ruling is a small tile; it travels with the map when the map is moved and keeps its spacing when the map is scaled */
 const water={x:0,y:0,p:null,d:0,fill(g,v,dpr){const n=6;if(this.d!=dpr){this.d=dpr;const c=document.createElement('canvas'),k=c.width=c.height=Math.round(n*dpr),t=c.getContext('2d');t.strokeStyle=INK.rule;t.lineWidth=Math.max(1,.55*dpr);t.beginPath();for(const o of[-k,0,k]){t.moveTo(o-1,k+1);t.lineTo(o+k+1,-1)}t.stroke();this.p=g.createPattern(c,'repeat');this.k=n/k}

@@ -111,6 +111,8 @@ def cov(d):
 for d in DESIGN:
     n,w,h=cov(d); f=TH+'work-'+d['id']+'.webp'; d['hw']=round(100*h/w)
     if not os.path.exists(f): im=Image.open(IMG+n+'.webp').convert('RGB'); im.thumbnail((240,240),Image.LANCZOS); im.save(f,quality=72,method=6)
+# the logo of a tool, for the moon: logos/<id>.svg or .webp
+LOGO={f.split('.')[0]:'data:image/'+('svg+xml' if f.endswith('svg') else 'webp')+';base64,'+base64.b64encode(open('src/next/logos/'+f,'rb').read()).decode() for f in sorted(os.listdir('src/next/logos'))}
 def artists():
     """artists.txt, sorted; "name = key" sorts a name under another spelling"""
     L=[];NB={}
@@ -150,7 +152,7 @@ page=f'''<!DOCTYPE html>
 <canvas id="sea" aria-label="A map of the world. The arrow keys move it."></canvas><div id="pins"></div><div id="marks"></div>
 <div id="world"><div id="stick"><main id="sheet">{BODY}<i id="thread"></i><svg id="seam" aria-hidden="true"><defs><linearGradient id="dusk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"></linearGradient></defs><path/><path/></svg></main></div></div>
 <div id="pull" aria-hidden="true"><span class="to l">←</span> <span class="kp">Drag the ocean</span> <span class="em">🌊</span> <span class="to">→</span></div><div id="leaf" hidden><section class="paper"></section></div><div id="piles"></div><div id="one" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Photograph"><img alt=""><div class="cap"></div></div><div id="read" aria-hidden="true"><i></i></div><button id="more" type="button"><span class="kp">Keep scrolling</span> <span class="em" aria-hidden="true">🌏</span><br><span aria-hidden="true">↓</span></button><div id="tools"><span id="zoom"><button type="button" data-z="-1" aria-label="Zoom out"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 6H12"/></svg></button><button type="button" data-z="1" aria-label="Zoom in"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 6H12M6 0V12"/></svg></button></span><a id="all" href="#photographs" style="display:none">[All photographs]</a><a id="earth" href="#globe" style="display:none">[Back to Earth]</a><button id="back" type="button">[Back to the page]</button><div id="out" aria-hidden="true"><span class="kp">Zoom out to the globe</span> <span class="em">🌍</span></div></div>
-{TPL}<script type="application/json" id="status">{rd('status.json')}</script><script>const COAST={COAST},ALB={J(ALB)},OLD={J(OLD)},DESIGN={J(DESIGN)},FIGS={J(FIGS)},LFIGS={J(LFIGS)};</script>{b64s()}{JS}<script>{extra}</script></body></html>'''
+{TPL}<script type="application/json" id="status">{rd('status.json')}</script><script>const COAST={COAST},ALB={J(ALB)},OLD={J(OLD)},DESIGN={J(DESIGN)},LOGO={J(LOGO)},FIGS={J(FIGS)},LFIGS={J(LFIGS)};</script>{b64s()}{JS}<script>{extra}</script></body></html>'''
 if '--site' in sys.argv:
     # the version to publish: the same page, with its pictures as separate files that load only when they are needed
     DST=os.environ.get('SITE_OUT','handoff/site').rstrip('/')+'/'; AS='assets/pacific/'
