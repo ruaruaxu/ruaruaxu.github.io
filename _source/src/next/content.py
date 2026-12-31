@@ -69,7 +69,7 @@ _o='a framework for interpreting Earth embeddings with sparse representations an
 NEWS[0]=NEWS[0].replace(_o,'which uses sparse autoencoders and LLM agents to create interpretable Earth embeddings with little loss of information!')   # wording asked for by Wenrui, 2026-12-30
 assert NEWS[0].count('interactive website</a>.')==1
 NEWS[0]=NEWS[0].replace('interactive website</a>.','interactive website</a>, or try <a class="nb" href="https://pypi.org/project/saearth/"><b>pip install saearth</b></a>.')
-NEWS.insert(0,'<li><time datetime="2027-02">2027.02</time> <span>I will attend <a href="https://www.aag.org/events/aag2027/">AAG 2027</a> in New York, February 8–12. Happy to meet and chat if you will be there!</span></li>')   # upcoming; dates from aag.org, checked 2026-12-30
+NEWS.insert(0,'<li><time datetime="2027-02">2027.02</time> <span>I will attend <a href="https://www.aag.org/events/aag2027/">AAG 2027</a> in New York, February 8–12. Happy to meet and chat if you will be there! <i class="new">new!</i></span></li>')   # upcoming; dates from aag.org, checked 2026-12-30
 # ---------------------------------------------------------------- homepage text
 idx=open(TEXT+'index.md').read()
 def mdl(s):
@@ -151,6 +151,9 @@ PARTS={'shenzhen':[('跨界融城','Huanggang Border',[1,3,4]),('高线驿站','
 'yuyao':[('','Landscape',[1,2]),('','Architecture',[3,4])],
 'jinzhai':[None,('','Market',[2,3]),('','Finance',[4,5,6,7]),('','Strategy',[8])],
 'wenruios':[('','Time',[1,3]),('','Money',[2,4])]}
+# The line of all works has parts as well. They follow one another roughly from west to east, as the works do within each of them
+GROUPS=[('Community',['huocheng','lhatse']),('Architecture & Planning',['shenzhen','jinzhai','xicheng','nanjing','yuyao','songjiang','changning','yangpu']),('Apps',['wenruios','tennis','tahoe'])]
+assert sorted(x for _,g in GROUPS for x in g)==sorted(d[1] for d in DES)
 DESIGN=[]
 for pre,i,en,zh,lo,la in DES:
     # Nanjing: confirmed by the owner, 2026-12-30
@@ -168,7 +171,7 @@ for pre,i,en,zh,lo,la in DES:
             for x in parts[g][:2]:
                 if x and ti.startswith(x+' — '): ti=ti[len(x)+3:]
         ph.append(dict(t=ti,i=nme,w=w,h=h,p=' '.join(t),**({} if g is None else {'g':g})))
-    DESIGN.append(dict(id=i,name=en,zh='' if zh==a['title'] else zh,title=a['title'],year=a['year'],kind=a['kind'],place=place,lines=lines,link=DIRECT.get(a.get('blog_url'),a.get('blog_url')),lab=a.get('blog_label'),lon=lo,lat=la,ph=ph,on=ONMAP.get(i),**({'parts':[x[:2] for x in parts]} if parts else {})))
+    DESIGN.append(dict(id=i,name=en,zh='' if zh==a['title'] else zh,title=a['title'],year=a['year'],kind=a['kind'],place=place,lines=lines,link=DIRECT.get(a.get('blog_url'),a.get('blog_url')),lab=a.get('blog_label'),lon=lo,lat=la,ph=ph,on=ONMAP.get(i),grp=next(k for k,(_,g) in enumerate(GROUPS) if i in g),**({'parts':[x[:2] for x in parts]} if parts else {})))
 if __name__=='__main__':
     print(len(ALB),sum(len(a['ph']) for a in ALB),sum(1 for a in ALB for p in a['ph'] if 'r' in p),len(DESIGN),sum(len(a['ph']) for a in DESIGN))
     print(HELLO);print(DO);print(THANKS);print(PEOPLE[:700]);print(NEWS[1]);print(MAIN[:900])
