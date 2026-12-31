@@ -47,7 +47,7 @@ const me=$('.me');if(me){me.style.cursor='pointer';me.addEventListener('click',(
 /* the tab keeps Berkeley time while you are away */
 const title=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?$('#now').textContent.replace(/\.$/,'')+' in '+here.place:title});
 /* the three doors in Misc: they show themselves once when they come into view, and again whenever the pointer is anywhere on their lines */
-{const D_=$$('#sheet .hid');D_.forEach(a=>{const li=a.closest('li');li.addEventListener('pointerenter',e=>{if(e.pointerType!='touch')a.classList.add('open_')});li.addEventListener('pointerleave',()=>a.classList.remove('open_'))});
+{const D_=$$('#sheet .hid');[...D_,...$$('#sheet .ent')].forEach(a=>{const li=a.closest('li');li.addEventListener('pointerenter',e=>{if(e.pointerType!='touch')a.classList.add('open_')});li.addEventListener('pointerleave',()=>a.classList.remove('open_'))});
  /* every door shows itself, always: otherwise nobody would think of pointing at it */
  const see=new IntersectionObserver(L=>{if(S.open>.1||S.hang>.1)return;for(const l of L)if(l.isIntersecting){const a=l.target,i=D_.indexOf(a);see.unobserve(a);setTimeout(()=>a.classList.add('peek'),500+i*350);setTimeout(()=>a.classList.remove('peek'),3300+i*350)}},{rootMargin:'0px 0px -10% 0px'});D_.forEach(a=>see.observe(a))}
 /* nothing says that the words can do something. Once, after the doors have shown themselves, one of those in the window does its part by itself,
